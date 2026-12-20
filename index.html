@@ -1,0 +1,1328 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fff7ed">
+<meta name="description" content="Study Streak — điểm danh học tập, thời khóa biểu, nhắc giờ, quiz và phần thưởng nhẹ nhàng.">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Study Streak">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+<title>Study Streak — Học đều, nghỉ đúng lúc</title>
+<style>
+  :root{
+    --ink:#24221f;--muted:#77716a;--paper:#fffdf9;--bg:#f7f3ec;--line:#eee6da;
+    --orange:#f47735;--orange-dark:#dc5e20;--gold:#ffbf46;--peach:#fff0e3;
+    --green:#3f8768;--green-soft:#eaf5ed;--blue:#567eaa;--blue-soft:#edf4fb;
+    --purple:#8064a6;--purple-soft:#f2eef8;--shadow:0 14px 40px rgba(66,46,25,.08);
+    --radius:22px;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:radial-gradient(circle at 90% 0%,#fff0df 0,transparent 28%),var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.5}
+  button,select,input,textarea{font:inherit}
+  button{cursor:pointer}
+  .shell{width:min(1120px,calc(100% - 32px));margin:0 auto;padding:26px 0 50px}
+  .topbar{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:25px}
+  .brand{display:flex;align-items:center;gap:11px;font-weight:850;letter-spacing:-.04em;font-size:18px}
+  .brandmark{display:grid;place-items:center;width:40px;height:40px;border-radius:14px;background:linear-gradient(145deg,#ffb24b,#f16d31);color:#fff;font-size:21px;box-shadow:0 7px 16px #ed8a4c44}
+  .topnote{font-size:12px;color:var(--muted);background:#ffffff9c;border:1px solid var(--line);padding:8px 12px;border-radius:999px}
+  .hero{display:grid;grid-template-columns:1.25fr .75fr;gap:18px;align-items:stretch;margin-bottom:18px}
+  .hero-copy,.streak-card,.panel,.stat{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+  .hero-copy{padding:30px 32px;position:relative;overflow:hidden}
+  .eyebrow{font-size:11px;font-weight:850;letter-spacing:.13em;text-transform:uppercase;color:var(--orange-dark)}
+  h1{font-size:clamp(29px,4vw,43px);line-height:1.09;letter-spacing:-.055em;margin:10px 0 12px;max-width:600px}
+  .hero-copy p{max-width:590px;color:var(--muted);margin:0;font-size:15px}
+  .spark{position:absolute;right:20px;bottom:-30px;font-size:130px;opacity:.06;transform:rotate(-12deg);pointer-events:none}
+  .streak-card{padding:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:linear-gradient(155deg,#fffaf4,#fff3e6)}
+  .streak-label{font-size:11px;letter-spacing:.14em;font-weight:900;color:#9b6136}
+  .badge-ring{width:166px;height:166px;margin:11px auto 8px;border-radius:50%;padding:9px;background:conic-gradient(from 220deg,#ff8d36,#ffd16c,#ff8d36,#ed6128,#ff8d36);box-shadow:0 10px 30px #ef853e44,inset 0 2px 5px #fff9;position:relative}
+  .badge-inner{height:100%;width:100%;border-radius:50%;background:radial-gradient(circle at 50% 27%,#fff8e6,#ffe0a3 65%,#ffc66b);border:4px solid #fff7e8;display:flex;flex-direction:column;justify-content:center;align-items:center;box-shadow:inset 0 0 0 2px #ef943d55}
+  .badge-flame{font-size:25px;line-height:1;margin-bottom:1px;filter:drop-shadow(0 2px 1px #d36b2a44)}
+  .day-number{font-size:58px;line-height:.95;font-weight:950;letter-spacing:-.07em;color:#9b431a;text-shadow:0 2px 0 #fff8}
+  .day-word{font-size:13px;font-weight:950;letter-spacing:.18em;color:#9b431a;margin-top:5px}
+  .streak-sub{font-size:12px;color:#916b4e}
+  .nav{display:flex;gap:8px;flex-wrap:wrap;padding:7px;background:#eee7dd;border-radius:16px;margin:0 0 18px}
+  .nav button{border:0;background:transparent;color:#706960;padding:10px 15px;border-radius:11px;font-weight:750;font-size:13px;transition:.18s}
+  .nav button.active{background:#fff;color:#29251f;box-shadow:0 3px 10px #4e3a2412}
+  .view{display:none}.view.active{display:block;animation:fade .22s ease}
+  @keyframes fade{from{opacity:.45;transform:translateY(4px)}to{opacity:1;transform:none}}
+  .grid-main{display:grid;grid-template-columns:1.15fr .85fr;gap:18px}
+  .panel{padding:23px}
+  .panel h2{font-size:19px;letter-spacing:-.03em;margin:0 0 7px}
+  .panel-intro{font-size:13px;color:var(--muted);margin:0 0 18px}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:17px 0}
+  .stat{padding:14px;border-radius:16px;box-shadow:none}
+  .stat strong{display:block;font-size:25px;letter-spacing:-.05em}
+  .stat span{font-size:11px;color:var(--muted);font-weight:700}
+  .calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin-top:15px}
+  .cal-day{text-align:center;font-size:10px;color:var(--muted)}
+  .cal-dot{width:34px;height:34px;margin:5px auto 0;border-radius:50%;border:1px solid var(--line);background:#faf7f1;display:grid;place-items:center;font-size:11px;font-weight:800;color:#aaa198}
+  .cal-dot.done{background:#fff0df;border-color:#ffc58e;color:#b84e1d}
+  .cal-dot.today{outline:2px solid #f18a48;outline-offset:2px}
+  .notice{padding:14px 15px;border-radius:15px;background:var(--green-soft);border:1px solid #d7eadc;color:#315e49;font-size:13px;margin-bottom:15px}
+  .notice strong{display:block;margin-bottom:2px}
+  .notice.first{background:linear-gradient(110deg,#fff0de,#fff8e8);border-color:#ffddb6;color:#8e4b20}
+  .mini-row{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);font-size:13px}
+  .mini-row:last-child{border-bottom:0}.mini-row span{color:var(--muted)}
+  .btn{border:0;border-radius:13px;padding:12px 17px;font-weight:800;transition:transform .15s,box-shadow .15s,opacity .15s}
+  .btn:active{transform:translateY(1px)}
+  .btn-primary{background:linear-gradient(135deg,#f68b43,#e9662d);color:#fff;box-shadow:0 7px 17px #e66e3433}
+  .btn-soft{background:#fff0e2;color:#a64b1e;border:1px solid #ffddbd}
+  .btn-plain{background:#f5f1eb;color:#615a51;border:1px solid var(--line)}
+  .btn:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
+  .btn-row{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}
+  .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .field{display:flex;flex-direction:column;gap:6px}
+  .field.full{grid-column:1/-1}
+  label{font-size:12px;font-weight:800;color:#5c554d}
+  select,input,textarea{width:100%;padding:12px 13px;border:1px solid #e8dfd3;background:#fffdfa;border-radius:12px;color:var(--ink);outline:none}
+  select:focus,input:focus,textarea:focus{border-color:#f0a06b;box-shadow:0 0 0 3px #f7a56b24}
+  textarea{resize:vertical;min-height:83px}
+  .selection-summary{background:#f8f4ed;border:1px dashed #dfd1c0;border-radius:14px;padding:13px 15px;margin-top:15px;font-size:13px;color:#655d53}
+  .selection-summary strong{color:#302a24}
+  .unlock-box{display:flex;align-items:flex-start;gap:12px;background:#f8f5f0;border:1px solid var(--line);border-radius:16px;padding:15px;margin:14px 0}
+  .checkmark{appearance:none;width:22px;height:22px;flex:0 0 22px;margin:1px 0 0;border-radius:7px;border:1.5px solid #cfc3b5;background:#fff;cursor:pointer}
+  .checkmark:checked{background:#4c956d;border-color:#4c956d;box-shadow:inset 0 0 0 4px #fff}
+  .unlock-box strong{display:block;font-size:13px}.unlock-box small{display:block;color:var(--muted);font-size:12px;margin-top:3px}
+  .random-controls{display:flex;gap:10px;align-items:end;flex-wrap:wrap}
+  .random-controls .field{min-width:185px;flex:1}
+  .result{display:none;margin-top:18px;border-radius:18px;padding:20px;border:1px solid #f4d2b5;background:linear-gradient(145deg,#fff8f0,#fffdfa)}
+  .result.show{display:block;animation:fade .25s ease}
+  .result-tag{display:inline-block;padding:5px 9px;border-radius:999px;background:#ffe8d5;color:#a44b20;font-size:10px;font-weight:900;letter-spacing:.08em;text-transform:uppercase}
+  .result h3{font-size:20px;letter-spacing:-.03em;margin:10px 0 5px}.result p{color:#6e6358;font-size:14px;margin:0 0 9px}
+  .result .duration{font-size:12px;color:#9b6035;font-weight:800}
+  .question-box{margin-top:14px;border-top:1px solid #f0dfce;padding-top:14px}
+  .question-box h4{margin:0 0 10px;font-size:14px}
+  .answers{display:grid;gap:8px}
+  .answer{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:11px;background:#fff;border:1px solid #eadfd3;cursor:pointer;font-size:13px}
+  .answer input{width:auto;margin:3px 0 0;accent-color:#e87536}
+  .feedback{display:none;margin-top:11px;padding:12px;border-radius:12px;font-size:13px}
+  .feedback.show{display:block}.feedback.correct{background:#eaf5ed;color:#285b40}.feedback.wrong{background:#fff0e6;color:#925027}
+  .empty-state{border:1px dashed #dacbb8;background:#fcf8f2;border-radius:16px;padding:20px;color:var(--muted);font-size:13px;text-align:center;margin-top:15px}
+  .pill{display:inline-flex;align-items:center;gap:6px;border-radius:99px;padding:6px 10px;background:#f3eee6;color:#73685c;font-size:11px;font-weight:800}
+  .footer{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;color:#938a7f;font-size:11px;margin-top:22px;padding:0 4px}
+
+  .schedule-toolbar{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center;margin:14px 0 16px}
+  .reminder-box{background:#fff8ef;border:1px solid #f3dfc9;border-radius:16px;padding:15px;display:flex;flex-direction:column;gap:10px}
+  .reminder-box h3{font-size:15px;margin:0;color:#70431f}
+  .reminder-actions{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+  .reminder-actions select{width:auto;min-width:150px;padding:9px 11px}
+  .reminder-status{font-size:12px;color:#746658;margin:0}
+  .next-session{background:linear-gradient(110deg,#fff0df,#fff9ef);border:1px solid #f5d8bd;border-radius:16px;padding:15px 17px;margin-bottom:16px}
+  .next-session .label{font-size:10px;text-transform:uppercase;letter-spacing:.12em;font-weight:900;color:#a75b27}
+  .next-session strong{display:block;font-size:17px;margin-top:3px}
+  .next-session span{font-size:12px;color:#806b58}
+  .schedule-wrap{overflow-x:auto;border:1px solid #e8dfd3;border-radius:15px;background:#fff;max-width:100%}
+  .schedule-table{width:100%;min-width:900px;border-collapse:separate;border-spacing:0;table-layout:fixed}
+  .schedule-table th,.schedule-table td{padding:13px 10px;text-align:center;border-right:1px solid #e5e0d9;border-bottom:1px solid #e5e0d9;vertical-align:middle;font-size:13px;line-height:1.35}
+  .schedule-table thead th{background:#273344;color:#fff;font-size:13px;font-weight:850;position:sticky;top:0;z-index:1}
+  .schedule-table th:first-child{width:155px}
+  .schedule-table tbody th{background:#f7f3ed;color:#51483e;font-size:12px;font-weight:850}
+  .schedule-table tbody td{font-weight:700;color:#26231f;min-height:72px}
+  .schedule-table tr:last-child th,.schedule-table tr:last-child td{border-bottom:0}
+  .schedule-table th:last-child,.schedule-table td:last-child{border-right:0}
+  .schedule-table .school{background:#f0f2f5;color:#394b5d}
+  .schedule-table .math{background:#f8e3b5}
+  .schedule-table .physics{background:#f3c8b3}
+  .schedule-table .chemistry{background:#cce0ca}
+  .schedule-table .biology{background:#dfd5ed}
+  .schedule-table .vact{background:#c8d9ec}
+  .schedule-table .english{background:#365465;color:#fff}
+  .schedule-table .customStudy{background:#e9edf9;color:#304c79}
+  .schedule-table .customPersonal{background:#f5e8f4;color:#69476b}
+  .schedule-table .customBreak{background:#e5f2e9;color:#37684d}
+  .schedule-table .rest{background:#f2f0eb;color:#797168;font-weight:600}
+  .schedule-table .blank{background:#fbfaf8;color:#aaa39a;font-weight:500}
+  .schedule-footnote{font-size:12px;color:#7b7167;margin:12px 2px 0}
+  .schedule-toast{position:fixed;right:18px;top:18px;z-index:1000;width:min(390px,calc(100% - 36px));padding:15px 45px 15px 16px;background:#263547;color:#fff;border-radius:15px;box-shadow:0 15px 40px #18233344;display:none}
+  .schedule-toast.show{display:block;animation:fade .2s ease}
+  .schedule-toast strong{display:block;font-size:13px;margin-bottom:3px}
+  .schedule-toast span{font-size:12px;color:#e2eaf1}
+  .schedule-toast button{position:absolute;right:10px;top:8px;border:0;background:transparent;color:#fff;font-size:21px}
+  @media(max-width:760px){.schedule-toolbar{grid-template-columns:1fr}.schedule-table{min-width:850px}.reminder-actions select{flex:1}}
+
+
+  .custom-plan-box{margin:18px 0;padding:17px;border:1px solid #e9dfd2;border-radius:17px;background:#fffdfa}
+  .custom-plan-box h3{font-size:16px;margin:0 0 5px}
+  .custom-plan-box .hint{font-size:12px;color:var(--muted);margin:0 0 14px}
+  .custom-plan-form{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px;align-items:end}
+  .custom-plan-form .field.wide{grid-column:span 2}
+  .custom-events{display:grid;gap:8px;margin-top:14px}
+  .custom-event{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:#fff}
+  .custom-event strong{display:block;font-size:13px}
+  .custom-event small{display:block;color:var(--muted);font-size:11px;margin-top:2px}
+  .custom-event-actions{display:flex;gap:6px;flex-shrink:0}
+  .custom-event-actions button{border:1px solid var(--line);background:#f8f4ed;border-radius:9px;padding:6px 9px;font-size:11px;font-weight:800;color:#675b4c}
+  .custom-event-actions button.delete{color:#a04433;background:#fff1ed;border-color:#f4d4cb}
+  .reward-card{margin-top:18px;padding:18px;border-radius:17px;border:1px solid #f1dfb9;background:linear-gradient(145deg,#fff9e9,#fffdfa)}
+  .reward-card h3{font-size:16px;margin:0 0 5px;color:#76501d}
+  .reward-card p{font-size:12px;color:#786c58;margin:0 0 12px}
+  .reward-result{display:none;margin-top:13px;padding:14px;border-radius:13px;background:#fff;border:1px solid #f0dfbd}
+  .reward-result.show{display:block;animation:fade .2s ease}
+  .reward-result strong{display:block;font-size:15px;color:#80541d}
+  .reward-result span{display:block;font-size:13px;color:#716654;margin-top:4px}
+  .reward-add{display:flex;gap:8px;align-items:end;margin-top:12px}
+  .reward-add .field{flex:1}
+  .date-field.hidden,.day-field.hidden{display:none!important}
+  @media(max-width:760px){.custom-plan-form{grid-template-columns:1fr 1fr}.custom-plan-form .field.wide{grid-column:1/-1}.custom-event{align-items:flex-start}.reward-add{align-items:stretch;flex-direction:column}}
+
+  .hidden{display:none!important}
+  @media(max-width:760px){.shell{width:min(100% - 22px,620px);padding-top:15px}.hero{grid-template-columns:1fr}.hero-copy{padding:24px}.streak-card{padding:17px}.badge-ring{width:144px;height:144px}.day-number{font-size:51px}.grid-main{grid-template-columns:1fr}.panel{padding:19px}.topnote{display:none}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.nav{gap:4px}.nav button{flex:1;padding:10px 7px;font-size:12px}.stats{gap:7px}.stat{padding:11px}.stat strong{font-size:22px}}
+
+  .connection-banner{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px 14px;margin:-9px 0 16px;border:1px solid var(--line);border-radius:14px;background:#fffdf9;font-size:12px;color:#6e655a}
+  .connection-state{display:inline-flex;align-items:center;gap:7px;font-weight:800}
+  .connection-dot{width:8px;height:8px;border-radius:50%;background:#c7b9a6;display:inline-block}
+  .connection-dot.online{background:#36966b;box-shadow:0 0 0 3px #36966b20}
+  .connection-dot.offline{background:#d18a3c}
+  .update-banner{display:none;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 16px;padding:13px 15px;border-radius:15px;background:#263547;color:#fff}
+  .update-banner.show{display:flex}
+  .update-banner span{font-size:13px}
+  .update-banner button{border:0;border-radius:10px;padding:9px 13px;font-weight:850;background:#ffcc83;color:#533015}
+  .settings-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+  .settings-card{border:1px solid var(--line);border-radius:17px;padding:17px;background:#fffdfa}
+  .settings-card h3{font-size:16px;margin:0 0 6px}
+  .settings-card p{font-size:12px;color:var(--muted);margin:0 0 14px}
+  .settings-card .field{margin-bottom:11px}
+  .settings-card .btn-row{margin-top:12px}
+  .status-line{font-size:12px;color:#6b6258;background:#f7f2ea;border:1px solid #eee3d5;border-radius:12px;padding:11px 12px;margin-top:12px;overflow-wrap:anywhere}
+  .status-line.good{background:#edf7f0;border-color:#d8eadc;color:#315e46}
+  .status-line.warn{background:#fff5e9;border-color:#f3dfc5;color:#875521}
+  .status-line.bad{background:#fff0ec;border-color:#f1d6ce;color:#944a3a}
+  .security-note{font-size:11px!important;line-height:1.5;color:#81776b!important;margin-top:10px!important}
+  .secondary-actions{display:flex;gap:8px;flex-wrap:wrap}
+  .small-muted{font-size:11px;color:#8a8074}
+  @media(max-width:760px){.settings-grid{grid-template-columns:1fr}}
+
+</style>
+</head>
+<body>
+<div class="shell">
+  <header class="topbar">
+    <div class="brand"><span class="brandmark">✦</span><span>STUDY STREAK</span></div>
+    <div class="topnote">Học đều · Nghỉ hợp lý · Tiến bộ bền vững</div>
+  </header>
+
+  <div class="connection-banner">
+    <span class="connection-state"><i class="connection-dot" id="networkDot"></i><span id="networkLabel">Đang kiểm tra kết nối…</span></span>
+    <span id="appVersionLabel">Study Streak Online · v1.0.0</span>
+  </div>
+  <div class="update-banner" id="updateBanner" role="status">
+    <span>✨ Có phiên bản Study Streak mới. Dữ liệu học tập của bạn vẫn được giữ nguyên.</span>
+    <button type="button" id="applyUpdateBtn">Cập nhật ngay</button>
+  </div>
+
+  <section class="hero">
+    <div class="hero-copy">
+      <div class="eyebrow">Hành trình học tập của bạn</div>
+      <h1>Mỗi ngày một chút,<br>tiến xa từng chút.</h1>
+      <p>Điểm danh để giữ nhịp học tập, chọn đúng phần cần ôn và dành thời gian hồi phục sau mỗi phiên học. Không cần hoàn hảo — chỉ cần quay lại.</p>
+      <div class="spark">✦</div>
+    </div>
+    <div class="streak-card">
+      <div class="streak-label">YOUR STUDY STREAK</div>
+      <div class="badge-ring" aria-label="Huy hiệu chuỗi học tập">
+        <div class="badge-inner">
+          <div class="badge-flame">🔥</div>
+          <div class="day-number" id="badgeDay">1</div>
+          <div class="day-word">DAY</div>
+        </div>
+      </div>
+      <div class="streak-sub" id="badgeCaption">Bắt đầu chuỗi hôm nay!</div>
+    </div>
+  </section>
+
+  <nav class="nav" aria-label="Điều hướng chính">
+    <button class="active" data-view="home">Tổng quan</button>
+    <button data-view="random">🎲 Random</button>
+    <button data-view="schedule">Thời khóa biểu</button>
+    <button data-view="topics">Chủ đề học</button>
+    <button data-view="quiz">Quiz vui</button>
+    <button data-view="settings">⚙ Cài đặt</button>
+  </nav>
+
+  <main>
+    <section class="view active" id="view-home">
+      <div id="dailyNotice" class="notice first hidden" role="status"></div>
+      <div class="grid-main">
+        <div class="panel">
+          <h2>Nhịp học tập của bạn</h2>
+          <p class="panel-intro">Chuỗi được tính theo ngày lịch tại thiết bị này. Mỗi ngày chỉ cộng tối đa một lần.</p>
+          <div class="stats">
+            <div class="stat"><strong id="currentStat">1</strong><span>Ngày hiện tại 🔥</span></div>
+            <div class="stat"><strong id="bestStat">1</strong><span>Kỷ lục cá nhân</span></div>
+            <div class="stat"><strong id="totalStat">1</strong><span>Ngày đã điểm danh</span></div>
+          </div>
+          <div class="mini-row"><b>Hôm nay</b><span id="todayLabel">Đã điểm danh</span></div>
+          <div class="mini-row"><b>Ngày gần nhất</b><span id="lastCheckLabel">—</span></div>
+          <div class="mini-row"><b>Mục tiêu nhỏ</b><span>Học tập trung, nghỉ khi cần</span></div>
+          <div class="btn-row"><button class="btn btn-soft" id="goRandom">Mở khu Random</button><button class="btn btn-plain" id="goTopics">Chọn phần cần ôn</button><button class="btn btn-plain" id="goSchedule">Xem thời khóa biểu</button></div>
+        </div>
+        <div class="panel">
+          <h2>7 ngày gần đây</h2>
+          <p class="panel-intro">Những ngày đã mở trang và điểm danh sẽ được đánh dấu.</p>
+          <div class="calendar" id="calendar"></div>
+          <div class="selection-summary" style="margin-top:20px"><strong>Gợi ý:</strong> Streak là lời nhắc nhẹ nhàng, không phải áp lực. Một ngày bỏ lỡ không xoá đi kiến thức bạn đã học.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="view" id="view-random">
+      <div class="panel">
+        <div class="eyebrow">Nạp lại năng lượng</div>
+        <h2>Random sau khi hoàn thành phiên học</h2>
+        <p class="panel-intro">Chọn một gợi ý nhẹ nhàng: nghỉ ngắn, quiz đời sống hoặc thử thách lớp 12. Bạn có thể bỏ qua bất cứ gợi ý nào không phù hợp.</p>
+        <div class="unlock-box">
+          <input class="checkmark" type="checkbox" id="doneCheck" aria-label="Tôi đã học xong phiên này">
+          <div><strong>Tôi đã học xong phiên này</strong><small>Đánh dấu khi bạn thực sự đã học xong. Nút Random sẽ được mở cho phiên này.</small></div>
+        </div>
+        <div class="random-controls">
+          <div class="field">
+            <label for="randomType">Kiểu gợi ý</label>
+            <select id="randomType">
+              <option value="all">Ngẫu nhiên tất cả</option>
+              <option value="rest">Nghỉ ngơi & hồi phục</option>
+              <option value="life">Quiz vui đời sống</option>
+              <option value="study">Thử thách chương trình lớp 12</option>
+            </select>
+          </div>
+          <button class="btn btn-primary" id="randomBtn" disabled>🎲 Random cho tôi</button>
+        </div>
+        <div class="empty-state" id="randomEmpty">Hoàn thành phiên học rồi đánh dấu ở trên để mở Random nhé. Bạn không cần làm thêm gì khi chưa học xong.</div>
+        <div class="result" id="randomResult" aria-live="polite">
+          <span class="result-tag" id="resultTag">Gợi ý ngẫu nhiên</span>
+          <h3 id="resultTitle"></h3>
+          <p id="resultText"></p>
+          <div class="duration" id="resultDuration"></div>
+          <div class="question-box hidden" id="randomQuestionArea">
+            <h4 id="randomQuestion"></h4>
+            <div class="answers" id="randomAnswers"></div>
+            <div class="feedback" id="randomFeedback"></div>
+          </div>
+          <div class="btn-row"><button class="btn btn-soft" id="anotherRandom">Thử một gợi ý khác</button><button class="btn btn-plain" id="resetDone">Kết thúc phiên Random</button></div>
+        </div>
+        <div class="reward-card">
+          <h3>🎁 Phần thưởng nhỏ sau khi học</h3>
+          <p>Chỉ mở khi bạn xác nhận đã hoàn thành phiên học. Phần thưởng được chọn theo hướng nhẹ nhàng, không tạo thêm áp lực.</p>
+          <button class="btn btn-soft" id="rewardBtn" disabled>🎁 Nhận một phần thưởng</button>
+          <div class="reward-result" id="rewardResult" aria-live="polite"><strong id="rewardTitle"></strong><span id="rewardText"></span></div>
+          <div class="reward-add">
+            <div class="field"><label for="customRewardInput">Thêm phần thưởng riêng của bạn</label><input id="customRewardInput" maxlength="80" placeholder="Ví dụ: chơi Rubik 10 phút"></div>
+            <button class="btn btn-plain" id="addCustomReward">Thêm vào danh sách</button>
+          </div>
+          <div class="custom-events" id="customRewardList"></div>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="view" id="view-schedule">
+      <div class="panel">
+        <div class="eyebrow">Lịch học hằng tuần</div>
+        <h2>Thời khóa biểu tự học</h2>
+        <p class="panel-intro">Lịch được đưa vào từ ảnh bạn gửi. Kéo ngang trên màn hình nhỏ để xem đủ các ngày trong tuần.</p>
+        <div class="next-session" id="nextSession">
+          <div class="label">Hoạt động tiếp theo</div>
+          <strong id="nextSessionTitle">Đang tính lịch…</strong>
+          <span id="nextSessionMeta"></span>
+        </div>
+        <div class="reminder-box">
+          <h3>🔔 Nhắc nhở học tập trên Chrome</h3>
+          <p class="reminder-status" id="reminderStatus">Nhắc nhở đang tắt. Bật lên và cho phép thông báo để nhận lời nhắc trước mỗi buổi học.</p>
+          <div class="reminder-actions">
+            <label for="reminderLead">Thời điểm nhắc</label>
+            <select id="reminderLead">
+              <option value="5">Trước 5 phút</option>
+              <option value="10">Trước 10 phút</option>
+              <option value="0">Đúng giờ bắt đầu</option>
+            </select>
+            <button class="btn btn-primary" id="enableReminders">Bật nhắc nhở</button>
+            <button class="btn btn-plain" id="disableReminders">Tắt</button>
+          </div>
+          <p class="reminder-status">Lưu ý: để nhận nhắc, hãy giữ trang này mở trong Chrome và cho phép thông báo. File chạy trực tiếp không thể gửi thông báo khi Chrome đã đóng hoặc máy đang tắt/ngủ.</p>
+        </div>
+        <div class="custom-plan-box">
+          <h3>＋ Thêm lịch học hoặc dự định của bạn</h3>
+          <p class="hint">Bạn có thể thêm nhiều mục mới, lặp lại hằng tuần hoặc chỉ diễn ra trong một ngày cụ thể. Các mục này cũng được tính vào phần “buổi tiếp theo” và nhắc giờ.</p>
+          <div class="custom-plan-form">
+            <div class="field"><label for="customMode">Kiểu lịch</label><select id="customMode"><option value="weekly">Lặp lại hằng tuần</option><option value="date">Một ngày cụ thể</option></select></div>
+            <div class="field day-field" id="customDayField"><label for="customDay">Thứ</label><select id="customDay"><option value="0">Thứ 2</option><option value="1">Thứ 3</option><option value="2">Thứ 4</option><option value="3">Thứ 5</option><option value="4">Thứ 6</option><option value="5">Thứ 7</option><option value="6">Chủ Nhật</option></select></div>
+            <div class="field date-field hidden" id="customDateField"><label for="customDate">Ngày</label><input id="customDate" type="date"></div>
+            <div class="field"><label for="customTime">Giờ bắt đầu</label><input id="customTime" type="time" value="16:00"></div>
+            <div class="field"><label for="customCategory">Loại hoạt động</label><select id="customCategory"><option value="study">Học tập</option><option value="review">Ôn tập</option><option value="personal">Dự định cá nhân</option><option value="break">Nghỉ ngơi / vận động nhẹ</option></select></div>
+            <div class="field wide"><label for="customTitle">Tên hoạt động</label><input id="customTitle" maxlength="90" placeholder="Ví dụ: Ôn lại chuyên đề tích phân"></div>
+            <div class="field"><button class="btn btn-primary" id="saveCustomEvent">＋ Thêm lịch</button></div>
+          </div>
+          <div class="custom-events" id="customEventList"><div class="empty-state">Chưa có lịch bổ sung. Bạn có thể thêm lịch ôn tập, đọc sách, vận động hoặc dự định cá nhân.</div></div>
+        </div>
+        <div class="schedule-wrap" aria-label="Thời khóa biểu tuần">
+          <table class="schedule-table" id="scheduleTable">
+            <thead><tr><th>Thời gian</th><th>Thứ 2</th><th>Thứ 3</th><th>Thứ 4</th><th>Thứ 5</th><th>Thứ 6</th><th>Thứ 7</th><th>Chủ Nhật</th></tr></thead>
+            <tbody id="scheduleBody"></tbody>
+          </table>
+        </div>
+        <p class="schedule-footnote">Học sâu 50 phút, nghỉ 10 phút · Điểm danh 2 trang viết tay · Lệnh /@ontap và /@goiy · Mục tiêu đi ngủ 23:30.</p>
+      </div>
+    </section>
+
+    <section class="view" id="view-topics">
+      <div class="panel">
+        <div class="eyebrow">Cá nhân hoá nội dung ôn tập</div>
+        <h2>Bạn muốn học phần nào tiếp theo?</h2>
+        <p class="panel-intro">Chọn môn, chủ đề, mục tiêu và sở thích. Lựa chọn được lưu trên trình duyệt để lần sau không phải chọn lại.</p>
+        <div class="form-grid">
+          <div class="field"><label for="subject">Môn học</label><select id="subject"></select></div>
+          <div class="field"><label for="chapter">Chương / chủ đề</label><select id="chapter"></select></div>
+          <div class="field"><label for="goal">Mục tiêu ôn tập</label>
+            <select id="goal">
+              <option value="foundation">M1 · Củng cố nền tảng, hiểu bản chất</option>
+              <option value="application">M2 · Luyện vận dụng và phản xạ</option>
+              <option value="advanced">M3 · Câu khó, vận dụng cao</option>
+              <option value="exam">M4 · Ôn tập tổng hợp / luyện đề</option>
+            </select>
+          </div>
+          <div class="field"><label for="interest">Sở thích muốn lồng ghép</label>
+            <select id="interest">
+              <option value="puzzle">Rubik, giải đố, cờ vua</option>
+              <option value="science">Công nghệ, lập trình, vũ trụ, khoa học</option>
+              <option value="creative">Thiết kế, âm nhạc, sáng tạo</option>
+              <option value="sport">Thể thao, vận động, đời sống</option>
+              <option value="other">Sở thích khác / không cần lồng ghép</option>
+            </select>
+          </div>
+          <div class="field full"><label for="weakness">Phần bạn đang vướng hoặc muốn ôn kỹ</label><textarea id="weakness" placeholder="Ví dụ: chưa hiểu ý nghĩa hình học của đạo hàm; hay nhầm điều kiện áp dụng tích phân..."></textarea></div>
+        </div>
+        <div class="btn-row"><button class="btn btn-primary" id="saveTopics">Lưu lựa chọn</button><button class="btn btn-plain" id="clearTopics">Xoá lựa chọn</button></div>
+        <div class="selection-summary" id="topicSummary"><strong>Thiết lập hiện tại:</strong> Chưa chọn chủ đề.</div>
+      </div>
+    </section>
+
+    <section class="view" id="view-quiz">
+      <div class="panel">
+        <div class="eyebrow">Một câu hỏi nhỏ, một chút tò mò</div>
+        <h2>Quiz vui & thử thách nhanh</h2>
+        <p class="panel-intro">Có thể chọn quiz đời sống hoặc câu hỏi lớp 12 theo môn đang chọn. Mỗi lượt chỉ một câu, kèm giải thích ngắn.</p>
+        <div class="random-controls">
+          <div class="field"><label for="quizMode">Chủ đề quiz</label>
+            <select id="quizMode"><option value="selected">Theo môn đang chọn</option><option value="life">Kiến thức đời sống</option><option value="all">Ngẫu nhiên</option></select>
+          </div>
+          <button class="btn btn-primary" id="newQuiz">Tạo câu hỏi</button>
+        </div>
+        <div class="result show" id="quizCard">
+          <span class="result-tag" id="quizTag">Sẵn sàng</span>
+          <h3 id="quizTitle">Bắt đầu bằng một câu hỏi ngắn nhé.</h3>
+          <p id="quizPrompt">Nhấn “Tạo câu hỏi” để nhận một câu hỏi phù hợp với lựa chọn của bạn.</p>
+          <div class="answers" id="quizAnswers"></div>
+          <div class="feedback" id="quizFeedback"></div>
+          <div class="btn-row"><button class="btn btn-soft" id="checkQuiz" disabled>Kiểm tra đáp án</button><button class="btn btn-plain" id="nextQuiz">Câu khác</button></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="view" id="view-settings">
+      <div class="panel">
+        <div class="eyebrow">Thiết lập ứng dụng</div>
+        <h2>Cài đặt, đồng bộ và sao lưu</h2>
+        <p class="panel-intro">Study Streak ưu tiên lưu cục bộ để bạn không mất dữ liệu khi mạng yếu. Khi kết nối Supabase, dữ liệu có thể đồng bộ an toàn giữa các thiết bị bằng tài khoản riêng.</p>
+        <div class="settings-grid">
+          <div class="settings-card">
+            <h3>☁ Đồng bộ đám mây (tùy chọn)</h3>
+            <p>Kết nối dự án Supabase của bạn. Mỗi tài khoản chỉ đọc và ghi dữ liệu của chính mình nhờ Row Level Security.</p>
+            <div class="field"><label for="cloudProjectUrl">Supabase Project URL</label><input id="cloudProjectUrl" type="url" placeholder="https://your-project.supabase.co" autocomplete="url"></div>
+            <div class="field"><label for="cloudPublishableKey">Publishable / anon key</label><input id="cloudPublishableKey" type="text" placeholder="sb_publishable_… hoặc anon key" autocomplete="off"></div>
+            <div class="btn-row"><button class="btn btn-plain" id="saveCloudConfig">Lưu cấu hình</button><button class="btn btn-plain" id="testCloudConfig">Kiểm tra kết nối</button></div>
+            <div class="field" style="margin-top:14px"><label for="cloudEmail">Email tài khoản</label><input id="cloudEmail" type="email" placeholder="email@example.com" autocomplete="email"></div>
+            <div class="field"><label for="cloudPassword">Mật khẩu Supabase</label><input id="cloudPassword" type="password" placeholder="Nhập mật khẩu tại đây" autocomplete="current-password"></div>
+            <div class="btn-row"><button class="btn btn-primary" id="cloudSignIn">Đăng nhập & đồng bộ</button><button class="btn btn-soft" id="cloudSignUp">Tạo tài khoản</button></div>
+            <div class="btn-row"><button class="btn btn-plain" id="cloudSyncNow" disabled>Đồng bộ ngay</button><button class="btn btn-plain" id="cloudSignOut" disabled>Đăng xuất</button></div>
+            <div class="status-line" id="cloudStatus" aria-live="polite">Chưa kết nối đám mây. Ứng dụng vẫn hoạt động bình thường trên thiết bị này.</div>
+            <p class="security-note">Chỉ nhập publishable/anon key. Tuyệt đối không nhập service_role key, mật khẩu cơ sở dữ liệu hoặc bí mật máy chủ vào ứng dụng trình duyệt. Không gửi mật khẩu cho ChatGPT hay người khác.</p>
+          </div>
+          <div class="settings-card">
+            <h3>📦 Sao lưu và chuyển thiết bị</h3>
+            <p>Xuất toàn bộ streak, lịch tự thêm, phần thưởng và chủ đề học thành một tệp JSON. Có thể nhập lại trên website mới.</p>
+            <div class="btn-row"><button class="btn btn-primary" id="exportBackup">Tải bản sao lưu</button></div>
+            <div class="field" style="margin-top:15px"><label for="importBackup">Khôi phục từ bản sao lưu JSON</label><input id="importBackup" type="file" accept=".json,application/json"></div>
+            <div class="status-line warn">Lưu ý: trình duyệt xem file HTML cũ và website mới là hai nơi lưu khác nhau. Hãy xuất JSON từ bản cũ (nếu còn mở được), sau đó nhập tệp này tại đây để mang dữ liệu sang.</div>
+            <div class="secondary-actions" style="margin-top:14px"><button class="btn btn-plain" id="installAppBtn" disabled>＋ Cài Study Streak vào Chrome</button></div>
+            <p class="small-muted" id="installStatus">Ứng dụng có thể cài khi được mở qua HTTPS trên trình duyệt hỗ trợ.</p>
+          </div>
+          <div class="settings-card">
+            <h3>🔔 Thông báo và quyền riêng tư</h3>
+            <p>Nhắc lịch trong ứng dụng hoạt động khi trang được mở. Thông báo nền khi đã đóng trình duyệt cần dịch vụ Push riêng ở máy chủ.</p>
+            <div class="status-line" id="notificationStatus">Đang kiểm tra quyền thông báo…</div>
+            <p class="security-note">Dữ liệu cục bộ nằm trong trình duyệt của thiết bị. Khi bật đồng bộ, dữ liệu được gửi đến dự án Supabase do bạn quản lý. Hãy dùng tài khoản riêng và không lưu thông tin nhạy cảm trong ghi chú học tập.</p>
+          </div>
+          <div class="settings-card">
+            <h3>🔄 Cập nhật ứng dụng</h3>
+            <p>Website kiểm tra phiên bản mới khi bạn mở ứng dụng hoặc quay lại tab. Nếu có bản mới, ứng dụng sẽ hiện nút cập nhật và giữ dữ liệu đã lưu.</p>
+            <div class="status-line good" id="updateStatus">Cập nhật tự động được bật khi chạy trên HTTPS và Service Worker được hỗ trợ.</div>
+            <div class="btn-row"><button class="btn btn-plain" id="checkUpdateBtn">Kiểm tra phiên bản mới</button></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="schedule-toast" id="scheduleToast" role="alert" aria-live="assertive"><button type="button" id="closeScheduleToast" aria-label="Đóng">×</button><strong id="toastTitle">Đến giờ học rồi!</strong><span id="toastText"></span></div>
+  <footer class="footer"><span>Study Streak Online · v1.0.0 · PWA offline-first</span><span>Streak và lịch lưu cục bộ; đồng bộ đám mây là tùy chọn.</span></footer>
+</div>
+
+<script>
+(() => {
+  'use strict';
+  const STORAGE_KEY = 'study-streak-companion-v1';
+  const CLOUD_CONFIG_KEY = 'study-streak-cloud-config-v1';
+  const CLOUD_SESSION_KEY = 'study-streak-cloud-session-v1';
+  const CLOUD_LINKED_PREFIX = 'study-streak-cloud-linked-v1:';
+  const APP_VERSION = '1.0.0';
+  let cloudSession = null;
+  let cloudConfig = null;
+  let cloudReady = false;
+  let cloudSyncTimer = null;
+  let cloudSyncBusy = false;
+  let suppressCloudQueue = false;
+  let serviceWorkerRegistration = null;
+  let deferredInstallPrompt = null;
+  const $ = (id) => document.getElementById(id);
+  const todayISO = () => {
+    const d = new Date();
+    return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+  };
+  const shiftISO = (iso, delta) => {
+    const [y,m,d] = iso.split('-').map(Number);
+    const date = new Date(y, m-1, d, 12, 0, 0);
+    date.setDate(date.getDate()+delta);
+    return `${date.getFullYear()}-${String(date.getMonth()+1).padStart(2,'0')}-${String(date.getDate()).padStart(2,'0')}`;
+  };
+  const prettyDate = (iso) => {
+    if (!iso) return '—';
+    const [y,m,d] = iso.split('-').map(Number);
+    return new Intl.DateTimeFormat('vi-VN',{day:'2-digit',month:'2-digit',year:'numeric'}).format(new Date(y,m-1,d,12));
+  };
+  const readStore = () => {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return null;
+      const value = JSON.parse(raw);
+      return value && typeof value === 'object' ? value : null;
+    } catch { return null; }
+  };
+  const initial = readStore() || {};
+  const state = {
+    streak: Number.isInteger(initial.streak) && initial.streak > 0 ? initial.streak : 0,
+    best: Number.isInteger(initial.best) && initial.best > 0 ? initial.best : 0,
+    total: Number.isInteger(initial.total) && initial.total > 0 ? initial.total : 0,
+    lastDate: typeof initial.lastDate === 'string' ? initial.lastDate : '',
+    dates: Array.isArray(initial.dates) ? initial.dates.filter(x => /^\d{4}-\d{2}-\d{2}$/.test(x)).slice(-400) : [],
+    greetedDate: typeof initial.greetedDate === 'string' ? initial.greetedDate : '',
+    topics: initial.topics && typeof initial.topics === 'object' ? initial.topics : {},
+    customEvents: Array.isArray(initial.customEvents) ? initial.customEvents.filter(x => x && typeof x.id==='string' && typeof x.title==='string' && typeof x.time==='string' && (x.mode==='weekly' || x.mode==='date')).slice(-100) : [],
+    customRewards: Array.isArray(initial.customRewards) ? initial.customRewards.filter(x => typeof x==='string' && x.trim()).slice(-50) : [],
+    updatedAt: Number.isFinite(Number(initial.updatedAt)) ? Number(initial.updatedAt) : 0
+  };
+  const save = () => {
+    state.updatedAt = Date.now();
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+    catch { console.warn('Không thể lưu dữ liệu trong localStorage.'); }
+    if (cloudReady && cloudSession && !suppressCloudQueue) queueCloudSync();
+  };
+
+  // Điểm danh tự động đúng một lần cho mỗi ngày lịch.
+  const today = todayISO();
+  let firstVisitToday = false;
+  if (state.lastDate !== today) {
+    firstVisitToday = true;
+    if (state.lastDate === shiftISO(today, -1)) state.streak = Math.max(0,state.streak) + 1;
+    else state.streak = 1;
+    state.best = Math.max(state.best, state.streak);
+    state.total += 1;
+    state.lastDate = today;
+    if (!state.dates.includes(today)) state.dates.push(today);
+    state.dates = state.dates.slice(-400);
+  }
+  const showGreeting = firstVisitToday && state.greetedDate !== today;
+  if (showGreeting) state.greetedDate = today;
+  save();
+
+  function renderStreak() {
+    $('badgeDay').textContent = state.streak;
+    $('badgeCaption').textContent = state.streak === 1 ? 'Bắt đầu chuỗi hôm nay!' : `Bạn đã giữ nhịp ${state.streak} ngày!`;
+    $('currentStat').textContent = state.streak;
+    $('bestStat').textContent = Math.max(state.best,state.streak);
+    $('totalStat').textContent = state.total;
+    $('todayLabel').textContent = state.lastDate === today ? 'Đã điểm danh ✓' : 'Chưa điểm danh';
+    $('lastCheckLabel').textContent = prettyDate(state.lastDate);
+    const notice = $('dailyNotice');
+    if (showGreeting) {
+      notice.classList.remove('hidden');
+      notice.innerHTML = `<strong>🔥 Day ${state.streak} — bạn đã điểm danh hôm nay!</strong>${state.streak === 1 ? 'Một khởi đầu mới. Hãy giữ nhịp theo cách vừa sức.' : `Chuỗi học tập của bạn đang là ${state.streak} ngày. Tiếp tục đều đặn, không cần học quá sức.`}`;
+    }
+    const weekdays = ['CN','T2','T3','T4','T5','T6','T7'];
+    const start = shiftISO(today,-6);
+    const cal = $('calendar');
+    cal.innerHTML = '';
+    for (let i=0;i<7;i++) {
+      const iso = shiftISO(start,i);
+      const [y,m,d] = iso.split('-').map(Number);
+      const date = new Date(y,m-1,d,12);
+      const cell = document.createElement('div'); cell.className = 'cal-day';
+      const label = document.createElement('div'); label.textContent = weekdays[date.getDay()];
+      const dot = document.createElement('div'); dot.className = 'cal-dot' + (state.dates.includes(iso) ? ' done' : '') + (iso===today ? ' today' : '');
+      dot.textContent = d;
+      cell.append(label,dot); cal.append(cell);
+    }
+  }
+  renderStreak();
+
+  // Điều hướng giữa các khu vực.
+  function showView(name) {
+    document.querySelectorAll('.view').forEach(v => v.classList.toggle('active',v.id===`view-${name}`));
+    document.querySelectorAll('.nav button').forEach(b => b.classList.toggle('active',b.dataset.view===name));
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+  document.querySelectorAll('.nav button').forEach(b => b.addEventListener('click',()=>showView(b.dataset.view)));
+  $('goRandom').addEventListener('click',()=>showView('random'));
+  $('goTopics').addEventListener('click',()=>showView('topics'));
+  $('goSchedule').addEventListener('click',()=>showView('schedule'));
+
+
+  // Thời khóa biểu được chép theo đúng ảnh người dùng cung cấp.
+  const scheduleRows = [
+    {label:'Sáng\n08:30–11:00',start:'08:30',items:[
+      ['Học trên trường','school'],['Học trên trường','school'],['Học trên trường','school'],['Học trên trường','school'],['Học trên trường','school'],['Học trên trường','school'],['Toán nâng cao\n& Luyện đề','math']]},
+    {label:'Chiều\n14:00–15:10',start:'14:00',items:[
+      ['—','blank'],['VACT\nTư duy Logic','vact'],['Hóa học\ncơ bản','chemistry'],['Giải đề\nToán HSA','math'],['Giải đề\nToán TSA','math'],['Hóa gỡ hổng\n& Công thức','chemistry'],['Nghỉ trưa','rest']]},
+    {label:'Chiều\n15:30–16:45',start:'15:30',items:[
+      ['—','blank'],['Toán bài tập\ncơ bản','math'],['Vật lí\nchuyên đề','physics'],['Sinh học\nlí thuyết','biology'],['VACT\nĐọc hiểu & Logic','vact'],['Hóa bài tập\nvận dụng','chemistry'],['Phụ giúp\ngia đình','rest']]},
+    {label:'Tối\n19:15–20:45',start:'19:15',items:[
+      ['Toán\nnâng cao','math'],['Vật lí\nnâng cao','physics'],['Hóa học\nvận dụng','chemistry'],['Toán\nchuyên đề','math'],['Vật lí\nnâng cao','physics'],['VACT\nPhân tích số liệu','vact'],['VACT\nTổng hợp & Luyện đề','vact']]},
+    {label:'Tối\n21:10–22:30',start:'21:10',items:[
+      ['Ôn Hóa\ntổng hợp','chemistry'],['Sinh học\ntrắc nghiệm','biology'],['VACT\nTư duy Logic','vact'],['Ôn Hóa &\nTrắc nghiệm','chemistry'],['Sinh học\nvận dụng','biology'],['Sinh học\nlí thuyết nhẹ','biology'],['Chữa lỗi tuần\n& Đề HSA, TSA','vact']]}
+  ];
+  const englishRow = {label:'Tiếng Anh\n22:45–23:30',start:'22:45',items:Array.from({length:7},()=>['Nghe, Nói, Phản xạ hằng ngày','english']),merged:true};
+  const fullScheduleRows = [...scheduleRows,englishRow];
+  const DAYS = ['Thứ 2','Thứ 3','Thứ 4','Thứ 5','Thứ 6','Thứ 7','Chủ Nhật'];
+  const REMINDER_KEY = 'study-streak-reminders-v1';
+  const readReminderPrefs = () => {
+    try { return JSON.parse(localStorage.getItem(REMINDER_KEY) || '{}') || {}; } catch { return {}; }
+  };
+  const reminderPrefs = Object.assign({enabled:false,lead:5,notified:{}},readReminderPrefs());
+  reminderPrefs.notified = reminderPrefs.notified && typeof reminderPrefs.notified==='object' ? reminderPrefs.notified : {};
+  function saveReminderPrefs(){
+    try { localStorage.setItem(REMINDER_KEY,JSON.stringify(reminderPrefs)); } catch {}
+  }
+  function dayIndex(date){ return (date.getDay()+6)%7; }
+  function customKindClass(category){ return category==='personal'?'customPersonal':category==='break'?'customBreak':'customStudy'; }
+  function renderSchedule(){
+    const body=$('scheduleBody'); body.innerHTML='';
+    const customRows=state.customEvents.filter(x=>x.mode==='weekly').map(ev=>{
+      const items=Array.from({length:7},()=>['—','blank']);
+      items[Number(ev.day)]=[ev.title,customKindClass(ev.category)];
+      return {label:`Tự thêm\n${ev.time}`,start:ev.time,items,custom:true};
+    });
+    const rows=[...fullScheduleRows,...customRows].sort((a,b)=>a.start.localeCompare(b.start));
+    rows.forEach((row)=>{
+      const tr=document.createElement('tr');
+      const th=document.createElement('th');
+      th.innerHTML=escapeHtml(row.label).replaceAll('\n','<br>');
+      tr.append(th);
+      if(row.merged){
+        const td=document.createElement('td');td.colSpan=7;td.className='english';
+        td.textContent='Tiếng Anh giao tiếp: Nghe, Nói, Phản xạ hằng ngày';tr.append(td);
+      } else {
+        row.items.forEach(([value,kind])=>{
+          const td=document.createElement('td');td.className=kind;
+          td.innerHTML=escapeHtml(value).replaceAll('\n','<br>');tr.append(td);
+        });
+      }
+      body.append(tr);
+    });
+  }
+
+  function dateKeyFor(date){return `${date.getFullYear()}-${String(date.getMonth()+1).padStart(2,'0')}-${String(date.getDate()).padStart(2,'0')}`;}
+  function studyEventsForDate(date){
+    const index=dayIndex(date);
+    const events=[];
+    fullScheduleRows.forEach((row,rowIndex)=>{
+      const [title,kind]=row.items[index];
+      if(kind==='blank'||kind==='rest') return;
+      events.push({title:title.replaceAll('\n',' '),time:row.start,rowIndex,kind});
+    });
+    const dateKey=dateKeyFor(date);
+    state.customEvents.forEach(ev=>{
+      const matches=ev.mode==='weekly' ? Number(ev.day)===index : ev.date===dateKey;
+      if(matches) events.push({title:ev.title,time:ev.time,rowIndex:`custom-${ev.id}`,kind:ev.category,id:ev.id,custom:true});
+    });
+    return events.sort((a,b)=>a.time.localeCompare(b.time));
+  }
+  function getNextSession(){
+    const now=new Date();
+    for(let offset=0;offset<=7;offset++){
+      const date=new Date(now.getFullYear(),now.getMonth(),now.getDate()+offset,0,0,0,0);
+      const index=dayIndex(date);
+      for(const event of studyEventsForDate(date)){
+        const [hh,mm]=event.time.split(':').map(Number);
+        const start=new Date(date.getFullYear(),date.getMonth(),date.getDate(),hh,mm,0,0);
+        if(start.getTime()>now.getTime()) return {date,start,event,index};
+      }
+    }
+    return null;
+  }
+  function renderNextSession(){
+    const next=getNextSession(); if(!next)return;
+    const when=next.date.toLocaleDateString('vi-VN',{weekday:'long',day:'2-digit',month:'2-digit'});
+    $('nextSessionTitle').textContent=next.event.title;
+    $('nextSessionMeta').textContent=`${DAYS[next.index]} · ${when} · Bắt đầu lúc ${next.event.time}`;
+  }
+  renderSchedule();
+  renderNextSession();
+
+  let editingCustomEventId='';
+  function renderCustomEvents(){
+    const host=$('customEventList'); host.innerHTML='';
+    if(!state.customEvents.length){
+      const empty=document.createElement('div');empty.className='empty-state';empty.textContent='Chưa có lịch bổ sung. Bạn có thể thêm lịch ôn tập, đọc sách, vận động hoặc dự định cá nhân.';host.append(empty);return;
+    }
+    const dayNames=['Thứ 2','Thứ 3','Thứ 4','Thứ 5','Thứ 6','Thứ 7','Chủ Nhật'];
+    state.customEvents.slice().sort((a,b)=>a.time.localeCompare(b.time)).forEach(ev=>{
+      const row=document.createElement('div');row.className='custom-event';
+      const details=document.createElement('div');
+      const title=document.createElement('strong');title.textContent=ev.title;
+      const meta=document.createElement('small');
+      meta.textContent=`${ev.mode==='weekly'?`${dayNames[Number(ev.day)]} hằng tuần`:prettyDate(ev.date)} · ${ev.time} · ${{study:'Học tập',review:'Ôn tập',personal:'Dự định cá nhân',break:'Nghỉ / vận động nhẹ'}[ev.category]||'Khác'}`;
+      details.append(title,meta);
+      const actions=document.createElement('div');actions.className='custom-event-actions';
+      const edit=document.createElement('button');edit.type='button';edit.textContent='Sửa';edit.addEventListener('click',()=>{
+        editingCustomEventId=ev.id;$('customMode').value=ev.mode;$('customDay').value=String(ev.day??0);$('customDate').value=ev.date||'';$('customTime').value=ev.time;$('customCategory').value=ev.category||'study';$('customTitle').value=ev.title;updateCustomModeUI();$('saveCustomEvent').textContent='Lưu thay đổi';$('customTitle').focus();
+      });
+      const del=document.createElement('button');del.type='button';del.className='delete';del.textContent='Xóa';del.addEventListener('click',()=>{
+        state.customEvents=state.customEvents.filter(x=>x.id!==ev.id);if(editingCustomEventId===ev.id)resetCustomForm();save();renderCustomEvents();renderSchedule();renderNextSession();
+      });
+      actions.append(edit,del);row.append(details,actions);host.append(row);
+    });
+  }
+  function updateCustomModeUI(){
+    const weekly=$('customMode').value==='weekly';
+    $('customDayField').classList.toggle('hidden',!weekly);$('customDateField').classList.toggle('hidden',weekly);
+  }
+  function resetCustomForm(){editingCustomEventId='';$('customMode').value='weekly';$('customDay').value='0';$('customDate').value='';$('customTime').value='16:00';$('customCategory').value='study';$('customTitle').value='';$('saveCustomEvent').textContent='＋ Thêm lịch';updateCustomModeUI();}
+  $('customMode').addEventListener('change',updateCustomModeUI);
+  $('saveCustomEvent').addEventListener('click',()=>{
+    const mode=$('customMode').value;const title=$('customTitle').value.trim();const time=$('customTime').value;const date=$('customDate').value;
+    if(!title){$('customTitle').focus();showScheduleToast('Thiếu tên hoạt động','Hãy nhập tên lịch học hoặc dự định bạn muốn thêm.');return;}
+    if(!time){$('customTime').focus();showScheduleToast('Thiếu giờ bắt đầu','Hãy chọn giờ bắt đầu cho hoạt động.');return;}
+    if(mode==='date'&&!date){$('customDate').focus();showScheduleToast('Thiếu ngày','Hãy chọn ngày diễn ra hoạt động.');return;}
+    const ev={id:editingCustomEventId||`custom-${Date.now()}-${Math.random().toString(36).slice(2,7)}`,mode,title,time,category:$('customCategory').value};
+    if(mode==='weekly')ev.day=Number($('customDay').value);else ev.date=date;
+    const existing=state.customEvents.findIndex(x=>x.id===ev.id);if(existing>=0)state.customEvents[existing]=ev;else state.customEvents.push(ev);
+    state.customEvents=state.customEvents.slice(-100);save();resetCustomForm();renderCustomEvents();renderSchedule();renderNextSession();showScheduleToast('Đã lưu lịch mới',`${title} · ${time}`);
+  });
+  updateCustomModeUI();renderCustomEvents();
+  if(!$('customDate').value)$('customDate').min=todayISO();
+
+  function setReminderStatus(message){ $('reminderStatus').textContent=message; }
+  function updateReminderUI(){
+    $('reminderLead').value=String(reminderPrefs.lead);
+    if(reminderPrefs.enabled){
+      const permission=('Notification' in window)?Notification.permission:'unsupported';
+      if(permission==='granted') setReminderStatus(`Nhắc nhở đang bật: Chrome sẽ nhắc ${reminderPrefs.lead===0?'đúng giờ':`trước ${reminderPrefs.lead} phút`} theo các lịch đã lưu.`);
+      else setReminderStatus(`Lịch nhắc trong trang đang bật, nhưng Chrome chưa cấp quyền thông báo hệ thống (${permission}). Hãy thử bật quyền hoặc dùng lời nhắc trên trang khi đang mở.`);
+      $('enableReminders').textContent='Đang bật ✓';
+    } else {
+      setReminderStatus('Nhắc nhở đang tắt. Bật lên và cho phép thông báo để nhận lời nhắc trước mỗi buổi học.');
+      $('enableReminders').textContent='Bật nhắc nhở';
+    }
+  }
+  $('reminderLead').addEventListener('change',()=>{
+    reminderPrefs.lead=Number($('reminderLead').value);saveReminderPrefs();updateReminderUI();
+  });
+  $('enableReminders').addEventListener('click',async()=>{
+    reminderPrefs.enabled=true;
+    if('Notification' in window && Notification.permission==='default'){
+      try { await Notification.requestPermission(); } catch {}
+    }
+    saveReminderPrefs();updateReminderUI();
+    if(('Notification' in window) && Notification.permission==='granted'){
+      try { new Notification('Study Streak',{body:'Đã bật nhắc nhở theo thời khóa biểu của bạn.'}); } catch {}
+    } else {
+      showScheduleToast('Đã bật lịch nhắc trong trang','Chrome chưa cấp thông báo hệ thống. Hãy giữ trang mở để xem nhắc nhở ngay trong website.');
+    }
+  });
+  $('disableReminders').addEventListener('click',()=>{
+    reminderPrefs.enabled=false;saveReminderPrefs();updateReminderUI();
+  });
+  updateReminderUI();
+
+  function showScheduleToast(title,message){
+    $('toastTitle').textContent=title;$('toastText').textContent=message;$('scheduleToast').classList.add('show');
+  }
+  $('closeScheduleToast').addEventListener('click',()=>$('scheduleToast').classList.remove('show'));
+  function fireStudyReminder(event,index,dateKey){
+    const lead=reminderPrefs.lead;
+    const stamp=`${dateKey}|${index}|${event.rowIndex}|${lead}`;
+    if(reminderPrefs.notified[stamp]) return;
+    reminderPrefs.notified[stamp]=true;
+    const keys=Object.keys(reminderPrefs.notified);
+    if(keys.length>120) keys.slice(0,keys.length-100).forEach(k=>delete reminderPrefs.notified[k]);
+    saveReminderPrefs();
+    const title=lead===0?'Đến giờ học rồi!':'Sắp đến giờ học!';
+    const body=`${event.title} · Bắt đầu lúc ${event.time}. Học sâu 50 phút, nghỉ 10 phút nhé.`;
+    if('Notification' in window && Notification.permission==='granted'){
+      try {
+        const n=new Notification(title,{body,tag:`study-${stamp}`});
+        n.onclick=()=>{window.focus();showView('schedule');n.close();};
+      } catch { showScheduleToast(title,body); }
+    } else if(!document.hidden) showScheduleToast(title,body);
+  }
+  function checkScheduleReminders(){
+    if(!reminderPrefs.enabled) return;
+    const now=new Date();
+    const index=dayIndex(now);
+    const dateKey=todayISO();
+    const currentMs=now.getTime();
+    for(const event of studyEventsForDate(now)){
+      const [hh,mm]=event.time.split(':').map(Number);
+      const target=new Date(now.getFullYear(),now.getMonth(),now.getDate(),hh,mm,0,0);
+      target.setMinutes(target.getMinutes()-Number(reminderPrefs.lead));
+      const diff=currentMs-target.getTime();
+      if(diff>=0 && diff<90000) fireStudyReminder(event,index,dateKey);
+    }
+  }
+  checkScheduleReminders();
+  setInterval(()=>{checkScheduleReminders();renderNextSession();},15000);
+
+
+  // Danh mục chủ đề học lớp 12.
+  const curriculum = {
+    math: {label:'Toán 12', chapters:['Ứng dụng đạo hàm và khảo sát hàm số','Vectơ và hệ tọa độ trong không gian Oxyz','Nguyên hàm và tích phân','Thống kê và xác suất','Số phức','Ôn tập tổng hợp Toán 12']},
+    physics: {label:'Vật lý 12', chapters:['Vật lý nhiệt','Khí lý tưởng','Từ trường và cảm ứng điện từ','Vật lý hạt nhân','Ôn tập tổng hợp Vật lý 12']},
+    chemistry: {label:'Hóa học 12', chapters:['Ester – Lipid','Carbohydrate','Hợp chất chứa nitrogen','Polymer','Pin điện và điện phân','Đại cương kim loại và kim loại chuyển tiếp','Ôn tập tổng hợp Hóa học 12']},
+    english: {label:'Tiếng Anh 12', chapters:['Ngữ pháp và từ vựng','Đọc hiểu','Đọc điền và sắp xếp đoạn văn','Viết và giao tiếp','Ôn tập tổng hợp']},
+    biology: {label:'Sinh học 12', chapters:['Di truyền học','Tiến hóa','Sinh thái học','Ôn tập tổng hợp Sinh học 12']},
+    informatics: {label:'Tin học 12', chapters:['Trí tuệ nhân tạo và dữ liệu','Mạng máy tính và Internet','Đạo đức, pháp luật và văn hóa số','Lập trình / Tin học ứng dụng']},
+    other: {label:'Môn khác', chapters:['Ghi chủ đề riêng ở phần cần ôn']}
+  };
+  const subject = $('subject'), chapter = $('chapter');
+  Object.entries(curriculum).forEach(([key,val])=>{const o=document.createElement('option');o.value=key;o.textContent=val.label;subject.append(o);});
+  function fillChapters(selected='') {
+    const list = curriculum[subject.value].chapters; chapter.innerHTML='';
+    list.forEach((name,i)=>{const o=document.createElement('option');o.value=name;o.textContent=name;chapter.append(o);});
+    if (selected && list.includes(selected)) chapter.value=selected;
+  }
+  subject.addEventListener('change',()=>fillChapters());
+  const savedTopics = state.topics;
+  subject.value = savedTopics.subject && curriculum[savedTopics.subject] ? savedTopics.subject : 'math';
+  fillChapters(savedTopics.chapter || 'Ứng dụng đạo hàm và khảo sát hàm số');
+  if (savedTopics.goal) $('goal').value=savedTopics.goal;
+  if (savedTopics.interest) $('interest').value=savedTopics.interest;
+  $('weakness').value=savedTopics.weakness || '';
+  function topicData() {
+    return {subject:subject.value,chapter:chapter.value,goal:$('goal').value,interest:$('interest').value,weakness:$('weakness').value.trim()};
+  }
+  const goalNames={foundation:'Củng cố nền tảng',application:'Luyện vận dụng',advanced:'Câu khó / vận dụng cao',exam:'Ôn tập tổng hợp'};
+  const interestNames={puzzle:'Rubik và giải đố',science:'Công nghệ và khoa học',creative:'Sáng tạo',sport:'Thể thao và đời sống',other:'Không cần lồng ghép'};
+  function renderTopicSummary() {
+    const t=topicData();
+    $('topicSummary').innerHTML=`<strong>Thiết lập hiện tại:</strong> ${curriculum[t.subject].label} · ${t.chapter}<br><span>Mục tiêu: ${goalNames[t.goal]} · Sở thích: ${interestNames[t.interest]}</span>${t.weakness?`<br><span>Đang vướng: ${escapeHtml(t.weakness)}</span>`:''}`;
+  }
+  function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+  renderTopicSummary();
+  $('saveTopics').addEventListener('click',()=>{state.topics=topicData();save();renderTopicSummary();$('saveTopics').textContent='Đã lưu ✓';setTimeout(()=>$('saveTopics').textContent='Lưu lựa chọn',1400);});
+  $('clearTopics').addEventListener('click',()=>{subject.value='math';fillChapters('Ứng dụng đạo hàm và khảo sát hàm số');$('goal').value='foundation';$('interest').value='puzzle';$('weakness').value='';state.topics={};save();renderTopicSummary();});
+
+  // Bộ câu hỏi ngắn: quiz đời sống và một số nội dung lớp 12.
+  const questionBank = [
+    {id:'m1',type:'study',subject:'math',chapter:'Ứng dụng đạo hàm và khảo sát hàm số',tag:'Toán 12',title:'Đạo hàm và tính đơn điệu',prompt:'Hàm số f(x) = x³ − 3x đồng biến trên những khoảng nào?',options:['(−1; 1)','(−∞; −1) và (1; +∞)','(−∞; +∞)','(−∞; −1) và (−1; 1)'],correct:1,explain:'Ta có f′(x)=3x²−3=3(x−1)(x+1). Đạo hàm dương khi x<−1 hoặc x>1, nên hàm số đồng biến trên hai khoảng đó.'},
+    {id:'p1',type:'study',subject:'physics',chapter:'Khí lý tưởng',tag:'Vật lý 12',title:'Khí lý tưởng',prompt:'Một lượng khí xác định được giữ ở nhiệt độ không đổi. Nếu thể tích giảm còn một nửa thì áp suất thay đổi thế nào?',options:['Giảm còn một nửa','Tăng gấp đôi','Không đổi','Tăng gấp bốn'],correct:1,explain:'Theo định luật Boyle, ở nhiệt độ không đổi: pV = hằng số. V giảm 2 lần thì p tăng 2 lần.'},
+    {id:'c1',type:'study',subject:'chemistry',chapter:'Ester – Lipid',tag:'Hóa học 12',title:'Ester hóa',prompt:'Phản ứng giữa axit axetic và ethanol tạo ra ester nào?',options:['Methyl acetate','Ethyl acetate','Ethyl formate','Methyl formate'],correct:1,explain:'CH₃COOH + C₂H₅OH ⇌ CH₃COOC₂H₅ + H₂O. Sản phẩm ester là ethyl acetate (ethyl ethanoate).'},
+    {id:'c2',type:'study',subject:'chemistry',chapter:'Pin điện và điện phân',tag:'Hóa học 12',title:'Điện phân dung dịch',prompt:'Trong điện phân dung dịch CuSO₄ với điện cực trơ, ion nào thường nhận electron tại cathode?',options:['SO₄²⁻','Cu²⁺','H⁺ luôn bị khử trước Cu²⁺','O²⁻'],correct:1,explain:'Tại cathode xảy ra quá trình khử. Ion Cu²⁺ có thể nhận electron: Cu²⁺ + 2e⁻ → Cu.'},
+    {id:'e1',type:'study',subject:'english',chapter:'Ngữ pháp và từ vựng',tag:'Tiếng Anh 12',title:'Từ vựng trong ngữ cảnh',prompt:'Choose the best word: “Small daily habits can have a significant _____ over time.”',options:['impact','impactful','impacted','impacting'],correct:0,explain:'“Have an impact” là cụm danh từ tự nhiên, nghĩa là tạo ra ảnh hưởng.'},
+    {id:'b1',type:'study',subject:'biology',chapter:'Di truyền học',tag:'Sinh học 12',title:'Di truyền học',prompt:'Đơn vị cơ bản mang thông tin di truyền trên phân tử DNA được gọi là gì?',options:['Enzyme','Gene','Ribosome','Màng sinh chất'],correct:1,explain:'Gene là một đoạn của phân tử DNA mang thông tin mã hóa cho sản phẩm chức năng.'},
+    {id:'m2',type:'study',subject:'math',chapter:'Vectơ và hệ tọa độ trong không gian Oxyz',tag:'Toán 12',title:'Tọa độ vectơ trong không gian',prompt:'Trong không gian Oxyz, cho A(1; −1; 2), B(3; 2; 0). Tọa độ vectơ AB là gì?',options:['(4; 1; 2)','(2; 3; −2)','(−2; −3; 2)','(2; −3; 2)'],correct:1,explain:'Ta lấy tọa độ điểm cuối trừ tọa độ điểm đầu: AB = (3−1; 2−(−1); 0−2) = (2; 3; −2).'},
+    {id:'m3',type:'study',subject:'math',chapter:'Nguyên hàm và tích phân',tag:'Toán 12',title:'Tích phân cơ bản',prompt:'Giá trị của tích phân ∫ từ 0 đến 2 của (3x² + 1) dx bằng bao nhiêu?',options:['6','8','10','12'],correct:2,explain:'Một nguyên hàm là F(x)=x³+x. Do đó I=F(2)−F(0)=(8+2)−0=10.'},
+    {id:'p2',type:'study',subject:'physics',chapter:'Từ trường và cảm ứng điện từ',tag:'Vật lý 12',title:'Lực từ tác dụng lên dây dẫn',prompt:'Một đoạn dây dài 0,5 m có dòng điện 2 A đặt vuông góc với từ trường đều B = 0,4 T. Độ lớn lực từ là bao nhiêu?',options:['0,1 N','0,2 N','0,4 N','0,8 N'],correct:2,explain:'F = BIL sin α. Với α=90°, F=0,4×2×0,5=0,4 N.'},
+    {id:'p3',type:'study',subject:'physics',chapter:'Vật lý nhiệt',tag:'Vật lý 12',title:'Nhiệt lượng',prompt:'Cần cung cấp nhiệt lượng bao nhiêu để làm nóng 0,5 kg nước thêm 10°C? Lấy c = 4200 J/(kg·°C), bỏ qua hao phí.',options:['2 100 J','4 200 J','21 000 J','42 000 J'],correct:2,explain:'Q = mcΔt = 0,5×4200×10 = 21 000 J.'},
+    {id:'c3',type:'study',subject:'chemistry',chapter:'Polymer',tag:'Hóa học 12',title:'Mắt xích polymer',prompt:'Mắt xích lặp lại trong phân tử poly(vinyl chloride) (PVC) là gì?',options:['(−CH₂−CHCl−)','(−CH₂−CH₂−)','(−CF₂−CF₂−)','(−CH₂−O−)'],correct:0,explain:'PVC được tạo từ monomer vinyl chloride CH₂=CHCl; mắt xích polymer là −CH₂−CHCl−.'},
+    {id:'l1',type:'life',tag:'Quiz đời sống',title:'Một chút vật lý quanh ta',prompt:'Vì sao tay nắm kim loại thường có cảm giác lạnh hơn tay nắm gỗ khi cả hai ở cùng nhiệt độ phòng?',options:['Kim loại luôn có nhiệt độ thấp hơn gỗ','Kim loại dẫn nhiệt tốt hơn, truyền nhiệt khỏi tay nhanh hơn','Gỗ tự tạo ra nhiệt','Kim loại hút lạnh từ không khí'],correct:1,explain:'Cả hai có thể ở cùng nhiệt độ, nhưng kim loại dẫn nhiệt tốt hơn nên nhiệt từ tay truyền đi nhanh hơn, tạo cảm giác lạnh.'},
+    {id:'l2',type:'life',tag:'Quiz đời sống',title:'Hiện tượng quen thuộc',prompt:'Vì sao mặt ngoài ly nước đá thường xuất hiện các giọt nước?',options:['Nước thấm xuyên qua thành ly','Hơi nước trong không khí ngưng tụ trên bề mặt lạnh','Đá biến thành hơi rồi bám bên ngoài','Ly tự tạo ra nước'],correct:1,explain:'Bề mặt ly lạnh làm hơi nước trong không khí gần đó ngưng tụ thành các giọt nước.'},
+    {id:'l3',type:'life',tag:'Quiz đời sống',title:'Âm thanh quanh ta',prompt:'Trong cùng điều kiện, âm thanh thường truyền nhanh nhất qua môi trường nào?',options:['Chất khí','Chất lỏng','Chất rắn','Chân không'],correct:2,explain:'Âm thanh cần môi trường vật chất để truyền. Trong nhiều trường hợp thông thường, âm truyền nhanh hơn trong chất rắn; âm không truyền được trong chân không.'},
+    {id:'l4',type:'life',tag:'Quiz đời sống',title:'Mẹo khoa học nhỏ',prompt:'Vì sao nắp kim loại của lọ thủy tinh đôi khi dễ mở hơn sau khi được làm ấm nhẹ bằng nước ấm?',options:['Kim loại co lại mạnh hơn thủy tinh','Nắp kim loại nở ra, có thể làm lỏng chỗ vặn','Nước ấm làm mất ma sát hoàn toàn','Thủy tinh tan nhẹ trong nước ấm'],correct:1,explain:'Kim loại thường nở ra khi được làm ấm. Sự nở vì nhiệt có thể làm nắp rộng hơn một chút và dễ vặn hơn.'},
+    {id:'l5',type:'life',tag:'Quiz vui',title:'Suy luận nhanh',prompt:'Một chiếc đồng hồ chạy nhanh 5 phút mỗi giờ. Sau 2 giờ thực, nó nhanh hơn bao nhiêu phút?',options:['5 phút','10 phút','15 phút','2 phút'],correct:1,explain:'Mỗi giờ đồng hồ nhanh thêm 5 phút. Sau 2 giờ thực, nó nhanh thêm 5 × 2 = 10 phút.'}
+  ];
+  const restIdeas = [
+    {title:'Nghỉ mắt và nhìn xa',text:'Rời màn hình, nhìn ra xa qua cửa sổ hoặc nhìn một vật ở cuối phòng. Thả lỏng vai và để mắt nghỉ một chút.',duration:'Gợi ý: 3–5 phút',tag:'Hồi phục nhẹ'},
+    {title:'Nằm nghỉ yên tĩnh',text:'Tìm tư thế thoải mái, đặt điện thoại sang một bên và nghỉ ngơi trong yên tĩnh. Không cần cố ngủ.',duration:'Gợi ý: 5–10 phút',tag:'Nạp lại năng lượng'},
+    {title:'Uống nước chậm rãi',text:'Đứng dậy lấy một cốc nước, uống từ từ và hít thở tự nhiên. Cho bản thân một khoảng chuyển tiếp giữa hai phiên học.',duration:'Gợi ý: 2–3 phút',tag:'Chăm sóc bản thân'},
+    {title:'Vận động thật nhẹ',text:'Đi lại thong thả trong phòng hoặc thực hiện vài động tác giãn cơ dễ chịu. Dừng lại nếu thấy không thoải mái.',duration:'Gợi ý: 3–5 phút',tag:'Vận động nhẹ'},
+    {title:'Nghe một bản nhạc dịu',text:'Chọn một bản nhạc nhẹ mà bạn thích, nghe mà không cần làm thêm việc gì.',duration:'Gợi ý: 1 bài nhạc',tag:'Thư giãn'},
+    {title:'Dọn một góc bàn học',text:'Cất vài món đồ không cần thiết, xếp lại sách vở và chuẩn bị không gian thoáng hơn cho lần học tiếp theo.',duration:'Gợi ý: 3 phút',tag:'Đổi nhịp'},
+    {title:'Giải một câu đố nhỏ',text:'Chơi một câu đố logic hoặc xoay Rubik nếu bạn thích. Dừng khi thấy đủ vui, không cần biến nó thành nhiệm vụ.',duration:'Gợi ý: 5–10 phút',tag:'Giải trí nhẹ'},
+    {title:'Ra chỗ thoáng khí',text:'Đi ra ban công hoặc nơi an toàn, thoáng đãng một lát. Quan sát xung quanh và để đầu óc tạm rời bài học.',duration:'Gợi ý: 3–5 phút',tag:'Đổi không khí'}
+  ];
+  const rewardIdeas = [
+    {title:'Một khoảng nghỉ không màn hình',text:'Ngồi hoặc nằm ở tư thế thoải mái, thả lỏng vai và để đầu óc nghỉ một chút. Không cần làm gì cả.',duration:'5–10 phút'},
+    {title:'Chơi Rubik hoặc giải đố yêu thích',text:'Chọn một thử thách vừa sức, chơi để vui chứ không cần tính thành tích.',duration:'5–10 phút'},
+    {title:'Nghe một bài nhạc dịu',text:'Chọn một bài bạn thích, ngồi thư giãn và không cần tranh thủ làm việc khác.',duration:'Một bài nhạc'},
+    {title:'Vẽ nguệch ngoạc một chút',text:'Vẽ bất cứ hình gì trên giấy — không cần đẹp, chỉ để đổi hoạt động.',duration:'5 phút'},
+    {title:'Uống món bạn thích',text:'Pha hoặc lấy một đồ uống phù hợp, uống chậm rãi và tận hưởng khoảng nghỉ.',duration:'3–5 phút'},
+    {title:'Ra ngoài quan sát thiên nhiên',text:'Đứng ở nơi an toàn, thoáng đãng và quan sát cây cối, bầu trời hoặc không gian xung quanh.',duration:'5 phút'},
+    {title:'Đọc vài trang sách / truyện',text:'Chọn thứ gì nhẹ nhàng bạn thích đọc, không cần đặt mục tiêu số trang.',duration:'5–10 phút'},
+    {title:'Trò chuyện với người thân',text:'Tạm rời bàn học và hỏi thăm hoặc kể một điều vui trong ngày.',duration:'5–10 phút'},
+    {title:'Sắp xếp góc học tập theo ý thích',text:'Chỉnh lại bàn học, đặt sách vở ngay ngắn hoặc thêm một chi tiết nhỏ khiến bạn thấy dễ chịu.',duration:'3–5 phút'},
+    {title:'Tự ghi nhận nỗ lực hôm nay',text:'Viết một dòng về điều bạn vừa hiểu rõ hơn hoặc việc bạn đã kiên trì hoàn thành.',duration:'2 phút'}
+  ];
+  const pick = arr => arr[Math.floor(Math.random()*arr.length)];
+  const pickDifferent = (arr, previousId, key='id') => {
+    if (!arr.length) return null;
+    const alternatives = previousId === '' ? arr : arr.filter(x => x[key] !== previousId);
+    return pick(alternatives.length ? alternatives : arr);
+  };
+  let lastRandomKey = '';
+  let currentRandomQuestion = null;
+  let currentQuiz = null;
+  let selectedRandomAnswer = null;
+  let selectedQuizAnswer = null;
+
+  function makeQuestionUI(q, prefix) {
+    const isRandom = prefix === 'random';
+    const answerHost = $(isRandom?'randomAnswers':'quizAnswers');
+    const questionHost = $(isRandom?'randomQuestion':'quizPrompt');
+    const feedback = $(isRandom?'randomFeedback':'quizFeedback');
+    answerHost.innerHTML=''; feedback.className='feedback'; feedback.textContent='';
+    if (isRandom) questionHost.textContent=q.prompt;
+    else $('quizPrompt').textContent=q.prompt;
+    q.options.forEach((option,i)=>{
+      const label=document.createElement('label');label.className='answer';
+      const input=document.createElement('input');input.type='radio';input.name=`${prefix}-answer`;input.value=i;
+      input.addEventListener('change',()=>{
+        if(isRandom) selectedRandomAnswer=i; else {selectedQuizAnswer=i;$('checkQuiz').disabled=false;}
+      });
+      const span=document.createElement('span');span.textContent=option;
+      label.append(input,span);answerHost.append(label);
+    });
+  }
+  function checkQuestion(q,prefix) {
+    const answer = prefix==='random' ? selectedRandomAnswer : selectedQuizAnswer;
+    const feedback = $(prefix==='random'?'randomFeedback':'quizFeedback');
+    if (answer===null || answer===undefined) return;
+    const correct=answer===q.correct;
+    feedback.className=`feedback show ${correct?'correct':'wrong'}`;
+    feedback.textContent=(correct?'Chính xác! ':'Chưa đúng, nhưng đây là cơ hội để hiểu rõ hơn. ')+q.explain;
+  }
+
+  // Random chỉ được mở sau thao tác xác nhận đã học xong trong phiên trang hiện tại.
+  let randomUnlocked=false;
+  $('doneCheck').addEventListener('change',e=>{
+    randomUnlocked=e.target.checked;
+    $('randomBtn').disabled=!randomUnlocked;
+    $('rewardBtn').disabled=!randomUnlocked;
+    $('randomEmpty').classList.toggle('hidden',randomUnlocked);
+    if(!randomUnlocked){$('randomResult').classList.remove('show');$('rewardResult').classList.remove('show');}
+  });
+  function renderRandomQuestion(q) {
+    currentRandomQuestion=q; selectedRandomAnswer=null;
+    $('randomQuestionArea').classList.remove('hidden');
+    makeQuestionUI(q,'random');
+    $('randomFeedback').className='feedback';
+    const btn=document.createElement('button');btn.className='btn btn-plain';btn.textContent='Kiểm tra đáp án';btn.type='button';
+    btn.addEventListener('click',()=>checkQuestion(q,'random'));
+    const old=$('randomQuestionArea').querySelector('.check-random'); if(old) old.remove();
+    btn.classList.add('check-random');$('randomQuestionArea').append(btn);
+  }
+  function getStudyQuestion() {
+    const t=topicData();
+    const exact=questionBank.filter(q=>q.type==='study' && q.subject===t.subject && q.chapter===t.chapter);
+    const bySubject=questionBank.filter(q=>q.type==='study' && q.subject===t.subject);
+    const fallback=questionBank.filter(q=>q.type==='study');
+    return pick(exact.length?exact:(bySubject.length?bySubject:fallback));
+  }
+  function getRandomItem(type) {
+    let item;
+    if(type==='rest') {
+      const alternatives = lastRandomKey ? restIdeas.filter(x=>x.title!==lastRandomKey) : restIdeas;
+      item={kind:'rest',data:pick(alternatives.length?alternatives:restIdeas)};
+    } else if(type==='life') {
+      const pool=questionBank.filter(q=>q.type==='life');
+      item={kind:'question',data:pickDifferent(pool,lastRandomKey)};
+    } else if(type==='study') {
+      const pool=questionBank.filter(q=>q.type==='study' && q.subject===topicData().subject);
+      const fallback=questionBank.filter(q=>q.type==='study');
+      item={kind:'question',data:pickDifferent(pool.length?pool:fallback,lastRandomKey)};
+    } else {
+      const bucket=pick(['rest','life','study']);
+      return getRandomItem(bucket);
+    }
+    lastRandomKey=item.kind==='rest'?item.data.title:item.data.id;
+    return item;
+  }
+  function drawRandom() {
+    if(!randomUnlocked) return;
+    const item=getRandomItem($('randomType').value);
+    $('randomResult').classList.add('show');$('randomEmpty').classList.add('hidden');
+    $('randomQuestionArea').classList.add('hidden');selectedRandomAnswer=null;
+    if(item.kind==='rest'){
+      $('resultTag').textContent=item.data.tag;
+      $('resultTitle').textContent=item.data.title;
+      $('resultText').textContent=item.data.text;
+      $('resultDuration').textContent=item.data.duration;
+    } else {
+      $('resultTag').textContent=item.data.tag;
+      $('resultTitle').textContent=item.data.title;
+      const selected=topicData();
+      const exactMatch=item.data.chapter===selected.chapter;
+      $('resultText').textContent=exactMatch
+        ? `Câu hỏi đang bám sát chủ đề bạn chọn: ${selected.chapter}.`
+        : 'Câu hỏi mẫu theo môn bạn chọn; ngân hàng hiện chưa có câu riêng cho đúng chương này.';
+      $('resultDuration').textContent='Gợi ý: 1–3 phút, không cần vội.';
+      renderRandomQuestion(item.data);
+    }
+  }
+  $('randomBtn').addEventListener('click',drawRandom);
+  $('anotherRandom').addEventListener('click',drawRandom);
+  $('resetDone').addEventListener('click',()=>{
+    $('doneCheck').checked=false;randomUnlocked=false;$('randomBtn').disabled=true;$('rewardBtn').disabled=true;
+    $('randomResult').classList.remove('show');$('rewardResult').classList.remove('show');$('randomEmpty').classList.remove('hidden');
+  });
+
+  function drawReward(){
+    if(!randomUnlocked)return;
+    const custom=state.customRewards.map((text,i)=>({title:text,text:'Đây là phần thưởng do chính bạn thêm vào. Hãy tận hưởng khoảng vui nho nhỏ này.',duration:'Theo thời lượng bạn đã chọn',key:`custom-${i}`}));
+    const pool=[...rewardIdeas,...custom];
+    const previous=$('rewardTitle').dataset.key||'';
+    const candidates=pool.filter((x,i)=>`${x.title}-${i}`!==previous);
+    const item=pick(candidates.length?candidates:pool);
+    const idx=pool.indexOf(item);
+    $('rewardTitle').textContent=`✨ ${item.title}`;
+    $('rewardTitle').dataset.key=`${item.title}-${idx}`;
+    $('rewardText').textContent=`${item.text} · ${item.duration}`;
+    $('rewardResult').classList.add('show');
+  }
+  $('rewardBtn').addEventListener('click',drawReward);
+  $('addCustomReward').addEventListener('click',()=>{
+    const value=$('customRewardInput').value.trim();if(!value){$('customRewardInput').focus();return;}
+    if(!state.customRewards.includes(value))state.customRewards.push(value);
+    state.customRewards=state.customRewards.slice(-50);save();$('customRewardInput').value='';renderCustomRewards();
+  });
+  function renderCustomRewards(){
+    const host=$('customRewardList');host.innerHTML='';
+    state.customRewards.forEach((value,index)=>{
+      const row=document.createElement('div');row.className='custom-event';
+      const label=document.createElement('div');const strong=document.createElement('strong');strong.textContent=`🎁 ${value}`;const small=document.createElement('small');small.textContent='Phần thưởng riêng';label.append(strong,small);
+      const del=document.createElement('button');del.type='button';del.className='delete';del.textContent='Xóa';del.addEventListener('click',()=>{state.customRewards.splice(index,1);save();renderCustomRewards();});
+      const actions=document.createElement('div');actions.className='custom-event-actions';actions.append(del);row.append(label,actions);host.append(row);
+    });
+  }
+  renderCustomRewards();
+
+  function drawQuiz() {
+    let mode=$('quizMode').value, pool;
+    if(mode==='life') pool=questionBank.filter(x=>x.type==='life');
+    else if(mode==='selected') {
+      const t=topicData();
+      const exact=questionBank.filter(x=>x.type==='study' && x.subject===t.subject && x.chapter===t.chapter);
+      const bySubject=questionBank.filter(x=>x.type==='study' && x.subject===t.subject);
+      pool=exact.length?exact:(bySubject.length?bySubject:questionBank.filter(x=>x.type==='study'));
+    } else pool=questionBank;
+    const q=pickDifferent(pool,currentQuiz?currentQuiz.id:'');
+    currentQuiz=q;selectedQuizAnswer=null;
+    $('quizTag').textContent=q.tag;
+    $('quizTitle').textContent=q.title;
+    $('quizPrompt').textContent=q.prompt;
+    $('quizAnswers').innerHTML='';
+    $('quizFeedback').className='feedback';$('quizFeedback').textContent='';
+    $('checkQuiz').disabled=true;
+    makeQuestionUI(q,'quiz');
+  }
+  $('newQuiz').addEventListener('click',drawQuiz);
+  $('nextQuiz').addEventListener('click',drawQuiz);
+  $('checkQuiz').addEventListener('click',()=>{if(currentQuiz)checkQuestion(currentQuiz,'quiz');});
+
+
+  // -------------------- ONLINE SYNC & PWA --------------------
+  const cloudStatus = (message, tone='') => {
+    const el=$('cloudStatus'); if(!el)return;
+    el.textContent=message;el.className='status-line'+(tone?' '+tone:'');
+  };
+  const readCloudConfig = () => {try{return JSON.parse(localStorage.getItem(CLOUD_CONFIG_KEY)||'null')}catch{return null}};
+  const readCloudSession = () => {try{return JSON.parse(localStorage.getItem(CLOUD_SESSION_KEY)||'null')}catch{return null}};
+  const storeCloudSession = (session) => {
+    cloudSession=session;
+    try { if(session)localStorage.setItem(CLOUD_SESSION_KEY,JSON.stringify(session)); else localStorage.removeItem(CLOUD_SESSION_KEY); } catch {}
+    updateCloudAuthUI();
+  };
+  const normaliseProjectUrl = (value) => String(value||'').trim().replace(/\/$/,'');
+  function getCloudHeaders(token) {
+    if(!cloudConfig?.url || !cloudConfig?.key) throw new Error('Hãy lưu Supabase Project URL và publishable/anon key trước.');
+    return {'apikey':cloudConfig.key,'Authorization':`Bearer ${token||cloudConfig.key}`,'Content-Type':'application/json'};
+  }
+  async function cloudRequest(path, options={}, allowRefresh=true) {
+    const headers={...getCloudHeaders(cloudSession?.access_token),...(options.headers||{})};
+    const response=await fetch(`${cloudConfig.url}${path}`,{...options,headers});
+    if(response.status===401 && allowRefresh && cloudSession?.refresh_token){
+      await refreshCloudSession();
+      return cloudRequest(path,options,false);
+    }
+    const raw=await response.text();let data=null;
+    try{data=raw?JSON.parse(raw):null}catch{data=raw;}
+    if(!response.ok){
+      const message=(data&&typeof data==='object'&&(data.msg||data.message||data.error_description||data.error))||`Yêu cầu thất bại (${response.status})`;
+      throw new Error(String(message).slice(0,260));
+    }
+    return data;
+  }
+  function setSessionFromResponse(data){
+    if(!data?.access_token||!data?.refresh_token)throw new Error('Máy chủ không trả về phiên đăng nhập. Hãy kiểm tra xác nhận email trong Supabase.');
+    const session={access_token:data.access_token,refresh_token:data.refresh_token,expires_at:Date.now()+Number(data.expires_in||3600)*1000,user:data.user||null};
+    storeCloudSession(session);return session;
+  }
+  async function refreshCloudSession(){
+    if(!cloudSession?.refresh_token)throw new Error('Phiên đăng nhập đã hết hạn. Hãy đăng nhập lại.');
+    const response=await fetch(`${cloudConfig.url}/auth/v1/token?grant_type=refresh_token`,{method:'POST',headers:{'apikey':cloudConfig.key,'Content-Type':'application/json'},body:JSON.stringify({refresh_token:cloudSession.refresh_token})});
+    const data=await response.json().catch(()=>({}));
+    if(!response.ok) {storeCloudSession(null);throw new Error(data.msg||data.message||'Phiên đăng nhập hết hạn. Vui lòng đăng nhập lại.');}
+    return setSessionFromResponse(data);
+  }
+  async function ensureCloudSession(){
+    if(!cloudSession)throw new Error('Bạn chưa đăng nhập tài khoản đồng bộ.');
+    if(!cloudSession.expires_at || Date.now()>cloudSession.expires_at-60000) await refreshCloudSession();
+    return cloudSession;
+  }
+  function updateCloudAuthUI(){
+    const signed=!!cloudSession?.access_token;
+    if($('cloudSyncNow'))$('cloudSyncNow').disabled=!signed;
+    if($('cloudSignOut'))$('cloudSignOut').disabled=!signed;
+    if(signed){
+      const email=cloudSession.user?.email||'tài khoản của bạn';
+      cloudStatus(`Đã đăng nhập: ${email}. Dữ liệu sẽ tự đồng bộ sau khi bạn thay đổi lịch, streak hoặc chủ đề học.`, 'good');
+    }
+  }
+  function queueCloudSync(){
+    if(!cloudReady||!cloudSession||!cloudConfig||suppressCloudQueue)return;
+    clearTimeout(cloudSyncTimer);
+    cloudSyncTimer=setTimeout(()=>cloudSyncNow({quiet:true}).catch(err=>cloudStatus(`Chưa đồng bộ được: ${err.message}. Dữ liệu vẫn an toàn trên thiết bị; ứng dụng sẽ thử lại khi có mạng.`, 'warn')),1200);
+  }
+  function mergeFirstCloudSync(localData,remoteData){
+    const local=localData&&typeof localData==='object'?localData:{};
+    const remote=remoteData&&typeof remoteData==='object'?remoteData:{};
+    const allDates=[...new Set([...(Array.isArray(local.dates)?local.dates:[]),...(Array.isArray(remote.dates)?remote.dates:[]),local.lastDate,remote.lastDate].filter(x=>/^\d{4}-\d{2}-\d{2}$/.test(String(x||''))))].sort().slice(-400);
+    const lastDate=[local.lastDate,remote.lastDate].filter(Boolean).sort().at(-1)||'';
+    const dateSet=new Set(allDates);let consecutive=0;let cursor=lastDate;
+    while(cursor&&dateSet.has(cursor)&&consecutive<400){consecutive++;cursor=shiftISO(cursor,-1);}
+    let adjacentStreak=0;
+    if(local.lastDate && remote.lastDate && local.lastDate===shiftISO(remote.lastDate,1)) adjacentStreak=Number(remote.streak||0)+1;
+    if(local.lastDate && remote.lastDate && remote.lastDate===shiftISO(local.lastDate,1)) adjacentStreak=Math.max(adjacentStreak,Number(local.streak||0)+1);
+    const streak=Math.max(consecutive,adjacentStreak,local.lastDate===lastDate?Number(local.streak||0):0,remote.lastDate===lastDate?Number(remote.streak||0):0);
+    const localTime=Number(local.updatedAt||0),remoteTime=Number(remote.updatedAt||0);
+    const topicsLocal=local.topics&&Object.keys(local.topics).length>0;
+    const topicsRemote=remote.topics&&Object.keys(remote.topics).length>0;
+    const preferred=localTime>=remoteTime?local:remote;
+    const events=new Map();
+    const ordered=localTime>=remoteTime?[remote,local]:[local,remote];
+    for(const source of ordered){for(const event of (Array.isArray(source.customEvents)?source.customEvents:[])){if(event&&typeof event.id==='string')events.set(event.id,event);}}
+    const rewards=[...new Set([...(Array.isArray(remote.customRewards)?remote.customRewards:[]),...(Array.isArray(local.customRewards)?local.customRewards:[])].filter(x=>typeof x==='string'&&x.trim()))].slice(-50);
+    return {
+      ...remote,
+      ...local,
+      streak,
+      best:Math.max(Number(local.best||0),Number(remote.best||0),streak),
+      total:Math.max(Number(local.total||0),Number(remote.total||0),allDates.length),
+      lastDate,
+      dates:allDates,
+      greetedDate:[local.greetedDate,remote.greetedDate].filter(Boolean).sort().at(-1)||'',
+      topics:topicsLocal&&topicsRemote?preferred.topics:(topicsLocal?local.topics:(topicsRemote?remote.topics:{})),
+      customEvents:[...events.values()].slice(-100),
+      customRewards:rewards,
+      updatedAt:Date.now()
+    };
+  }
+  async function cloudSyncNow({quiet=false}={}){
+    if(cloudSyncBusy){
+      clearTimeout(cloudSyncTimer);
+      cloudSyncTimer=setTimeout(()=>cloudSyncNow({quiet:true}).catch(err=>cloudStatus(`Chưa đồng bộ được: ${err.message}`, 'warn')),900);
+      return;
+    }
+    cloudSyncBusy=true;
+    try{
+      if(!navigator.onLine)throw new Error('Thiết bị đang ngoại tuyến. Dữ liệu cục bộ vẫn được giữ.');
+      await ensureCloudSession();
+      if(!quiet)cloudStatus('Đang kiểm tra dữ liệu trên đám mây…');
+      const userId=cloudSession.user?.id;
+      if(!userId)throw new Error('Không xác định được tài khoản. Hãy đăng nhập lại.');
+      const rows=await cloudRequest(`/rest/v1/study_data?select=data,updated_at&user_id=eq.${encodeURIComponent(userId)}&limit=1`,{method:'GET'});
+      const remote=Array.isArray(rows)&&rows.length?rows[0]:null;
+      const localTime=Number(state.updatedAt||0);
+      const remoteTime=Number(remote?.data?.updatedAt||Date.parse(remote?.updated_at||'')||0);
+      const linkedKey=CLOUD_LINKED_PREFIX+userId;
+      const alreadyLinked=localStorage.getItem(linkedKey)==='1';
+      let statusMessage='Đồng bộ thành công. Dữ liệu trên thiết bị và đám mây đã được cập nhật.';
+      if(remote && !alreadyLinked){
+        // First sync on a new device: merge the streak calendar and user-created lists
+        // so a fresh local Day 1 cannot overwrite an older cloud history.
+        const merged=mergeFirstCloudSync(state,remote.data);
+        suppressCloudQueue=true;
+        for(const key of Object.keys(state))delete state[key];
+        Object.assign(state,merged);
+        localStorage.setItem(STORAGE_KEY,JSON.stringify(state));
+        suppressCloudQueue=false;
+        renderStreak();renderCustomEvents();renderSchedule();renderNextSession();renderCustomRewards();
+        if(state.topics&&state.topics.subject&&curriculum[state.topics.subject]){
+          subject.value=state.topics.subject;fillChapters(state.topics.chapter||'');
+          if(state.topics.goal)$('goal').value=state.topics.goal;
+          if(state.topics.interest)$('interest').value=state.topics.interest;
+          $('weakness').value=state.topics.weakness||'';
+          renderTopicSummary();
+        }
+        const payload={user_id:userId,data:state,updated_at:new Date(state.updatedAt).toISOString()};
+        await cloudRequest('/rest/v1/study_data?on_conflict=user_id',{method:'POST',headers:{'Prefer':'resolution=merge-duplicates,return=minimal'},body:JSON.stringify(payload)});
+        statusMessage='Đã hợp nhất streak, lịch tự thêm và phần thưởng ở lần đồng bộ đầu tiên.';
+      } else if(remote && remoteTime>localTime){
+        const incoming=remote.data;
+        suppressCloudQueue=true;
+        for(const key of Object.keys(state))delete state[key];
+        Object.assign(state,incoming);
+        state.updatedAt=remoteTime;
+        localStorage.setItem(STORAGE_KEY,JSON.stringify(state));
+        suppressCloudQueue=false;
+        renderStreak();renderCustomEvents();renderSchedule();renderNextSession();renderCustomRewards();
+        if(state.topics&&state.topics.subject&&curriculum[state.topics.subject]){
+          subject.value=state.topics.subject;fillChapters(state.topics.chapter||'');
+          if(state.topics.goal)$('goal').value=state.topics.goal;
+          if(state.topics.interest)$('interest').value=state.topics.interest;
+          $('weakness').value=state.topics.weakness||'';
+          renderTopicSummary();
+        }
+        statusMessage='Đã tải bản dữ liệu mới hơn từ đám mây về thiết bị này.';
+      } else {
+        const payload={user_id:userId,data:state,updated_at:new Date(Math.max(localTime,Date.now())).toISOString()};
+        await cloudRequest('/rest/v1/study_data?on_conflict=user_id',{method:'POST',headers:{'Prefer':'resolution=merge-duplicates,return=minimal'},body:JSON.stringify(payload)});
+      }
+      localStorage.setItem(linkedKey,'1');
+      if(!quiet)cloudStatus(statusMessage,'good');
+    } finally {cloudSyncBusy=false;}
+  }
+  async function saveCloudConfig(){
+    const url=normaliseProjectUrl($('cloudProjectUrl').value);
+    const key=$('cloudPublishableKey').value.trim();
+    if(!/^https:\/\/[a-z0-9-]+\.supabase\.co$/i.test(url))throw new Error('Project URL chưa đúng định dạng https://…supabase.co.');
+    if(!key || key.length<20)throw new Error('Publishable/anon key có vẻ chưa đầy đủ.');
+    cloudConfig={url,key};localStorage.setItem(CLOUD_CONFIG_KEY,JSON.stringify(cloudConfig));
+    cloudStatus('Đã lưu cấu hình Supabase trên trình duyệt này. Chưa đăng nhập.', 'good');
+  }
+  async function signInCloud(){
+    await saveCloudConfig();
+    const email=$('cloudEmail').value.trim(),password=$('cloudPassword').value;
+    if(!email||!password)throw new Error('Hãy nhập email và mật khẩu trong biểu mẫu này.');
+    const response=await fetch(`${cloudConfig.url}/auth/v1/token?grant_type=password`,{method:'POST',headers:{'apikey':cloudConfig.key,'Content-Type':'application/json'},body:JSON.stringify({email,password})});
+    const data=await response.json().catch(()=>({}));
+    if(!response.ok)throw new Error(data.msg||data.message||data.error_description||'Đăng nhập chưa thành công.');
+    setSessionFromResponse(data);$('cloudPassword').value='';
+    await cloudSyncNow();
+  }
+  async function signUpCloud(){
+    await saveCloudConfig();
+    const email=$('cloudEmail').value.trim(),password=$('cloudPassword').value;
+    if(!email||!password)throw new Error('Hãy nhập email và mật khẩu trong biểu mẫu này.');
+    if(password.length<8)throw new Error('Hãy dùng mật khẩu dài ít nhất 8 ký tự.');
+    const response=await fetch(`${cloudConfig.url}/auth/v1/signup`,{method:'POST',headers:{'apikey':cloudConfig.key,'Content-Type':'application/json'},body:JSON.stringify({email,password})});
+    const data=await response.json().catch(()=>({}));
+    if(!response.ok)throw new Error(data.msg||data.message||'Không tạo được tài khoản.');
+    if(data.access_token){setSessionFromResponse(data);$('cloudPassword').value='';await cloudSyncNow();}
+    else cloudStatus('Tài khoản đã được tạo. Hãy mở email xác nhận (nếu Supabase yêu cầu), sau đó đăng nhập tại đây.','good');
+  }
+  async function signOutCloud(){
+    try{if(cloudSession?.access_token)await fetch(`${cloudConfig.url}/auth/v1/logout?scope=local`,{method:'POST',headers:getCloudHeaders(cloudSession.access_token)});}catch{}
+    storeCloudSession(null);cloudStatus('Đã đăng xuất. Dữ liệu vẫn được lưu trên thiết bị này.');
+  }
+  function exportBackup(){
+    const pack={format:'study-streak-backup',version:1,exportedAt:new Date().toISOString(),state,reminders:(()=>{try{return JSON.parse(localStorage.getItem(REMINDER_KEY)||'{}')}catch{return {}}})()};
+    const blob=new Blob([JSON.stringify(pack,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);
+    const a=document.createElement('a');a.href=url;a.download=`study-streak-backup-${todayISO()}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);
+  }
+  async function importBackup(file){
+    if(!file)return;const text=await file.text();const parsed=JSON.parse(text);const imported=parsed?.state||parsed;
+    if(!imported||typeof imported!=='object'||!('streak'in imported||'customEvents'in imported||'lastDate'in imported))throw new Error('Tệp này không có dữ liệu Study Streak hợp lệ.');
+    const confirmed=confirm('Khôi phục bản sao lưu sẽ thay thế dữ liệu hiện tại trên thiết bị này. Bạn đã xuất bản sao hiện tại nếu cần chưa?');
+    if(!confirmed)return;
+    localStorage.setItem(STORAGE_KEY,JSON.stringify(imported));
+    if(parsed.reminders)localStorage.setItem(REMINDER_KEY,JSON.stringify(parsed.reminders));
+    location.reload();
+  }
+  function setNetworkUI(){
+    const dot=$('networkDot'),label=$('networkLabel');
+    if(!dot||!label)return;
+    dot.className='connection-dot '+(navigator.onLine?'online':'offline');
+    label.textContent=navigator.onLine?'Đang kết nối Internet':'Đang ngoại tuyến · dữ liệu cục bộ vẫn dùng được';
+  }
+  function updateInstallUI(){
+    const btn=$('installAppBtn');if(!btn)return;
+    btn.disabled=!deferredInstallPrompt;
+    $('installStatus').textContent=deferredInstallPrompt?'Chrome đã sẵn sàng cài ứng dụng.':'Nếu chưa thấy nút cài, hãy dùng menu Chrome → Install page as app / Cài đặt trang này dưới dạng ứng dụng.';
+  }
+  async function registerPWA(){
+    if(!('serviceWorker'in navigator)){ $('updateStatus').textContent='Trình duyệt này chưa hỗ trợ Service Worker.';return; }
+    if(!/^https?:$/.test(location.protocol)){$('updateStatus').textContent='PWA cần website chạy trên HTTPS (hoặc localhost). Hãy xuất bản website để bật cài đặt và offline.';return;}
+    try{
+      serviceWorkerRegistration=await navigator.serviceWorker.register('./sw.js',{scope:'./'});
+      await serviceWorkerRegistration.update();
+      const checkWaiting=()=>{if(serviceWorkerRegistration.waiting && navigator.serviceWorker.controller)$('updateBanner').classList.add('show');};
+      checkWaiting();
+      serviceWorkerRegistration.addEventListener('updatefound',()=>{
+        const worker=serviceWorkerRegistration.installing;
+        worker?.addEventListener('statechange',()=>{if(worker.state==='installed'&&navigator.serviceWorker.controller){$('updateBanner').classList.add('show');$('updateStatus').textContent='Có bản cập nhật mới sẵn sàng.';}});
+      });
+      navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!window.__streakReloading){window.__streakReloading=true;location.reload();}});
+      $('updateStatus').textContent='Đã bật PWA và kiểm tra cập nhật khi mở ứng dụng.';
+    }catch(err){$('updateStatus').textContent=`Chưa đăng ký được PWA: ${err.message}`;}
+  }
+  async function checkForUpdates(){
+    if(!serviceWorkerRegistration){await registerPWA();return;}
+    try{await serviceWorkerRegistration.update();$('updateStatus').textContent='Đã kiểm tra. Nếu có phiên bản mới, nút cập nhật sẽ xuất hiện ở đầu trang.';}
+    catch(err){$('updateStatus').textContent=`Chưa kiểm tra được: ${err.message}`;}
+  }
+
+  // Cloud configuration and account restore.
+  cloudConfig=readCloudConfig();cloudSession=readCloudSession();
+  if(cloudConfig){$('cloudProjectUrl').value=cloudConfig.url||'';$('cloudPublishableKey').value=cloudConfig.key||'';}
+  updateCloudAuthUI();
+  $('saveCloudConfig').addEventListener('click',async()=>{try{await saveCloudConfig();}catch(e){cloudStatus(e.message,'bad');}});
+  $('testCloudConfig').addEventListener('click',async()=>{
+    try{await saveCloudConfig();const r=await fetch(`${cloudConfig.url}/auth/v1/health`,{headers:{'apikey':cloudConfig.key}});if(!r.ok)throw new Error(`Supabase phản hồi ${r.status}. Hãy kiểm tra URL và key.`);cloudStatus('Kết nối Supabase thành công. Tiếp theo hãy đăng nhập để đồng bộ dữ liệu riêng.','good');}
+    catch(e){cloudStatus(e.message,'bad');}
+  });
+  $('cloudSignIn').addEventListener('click',async()=>{try{await signInCloud();}catch(e){cloudStatus(e.message,'bad');}});
+  $('cloudSignUp').addEventListener('click',async()=>{try{await signUpCloud();}catch(e){cloudStatus(e.message,'bad');}});
+  $('cloudSyncNow').addEventListener('click',async()=>{try{await cloudSyncNow();}catch(e){cloudStatus(e.message,'bad');}});
+  $('cloudSignOut').addEventListener('click',signOutCloud);
+  $('exportBackup').addEventListener('click',exportBackup);
+  $('importBackup').addEventListener('change',async e=>{try{await importBackup(e.target.files?.[0]);}catch(err){cloudStatus(`Không nhập được bản sao lưu: ${err.message}`,'bad');}finally{e.target.value='';}});
+  $('checkUpdateBtn').addEventListener('click',checkForUpdates);
+  $('applyUpdateBtn').addEventListener('click',()=>{const waiting=serviceWorkerRegistration?.waiting;if(waiting)waiting.postMessage({type:'SKIP_WAITING'});else location.reload();});
+  $('installAppBtn').addEventListener('click',async()=>{
+    if(!deferredInstallPrompt)return;
+    deferredInstallPrompt.prompt();await deferredInstallPrompt.userChoice;deferredInstallPrompt=null;updateInstallUI();
+  });
+  window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstallPrompt=e;updateInstallUI();});
+  window.addEventListener('appinstalled',()=>{$('installStatus').textContent='Đã cài Study Streak thành công.';deferredInstallPrompt=null;updateInstallUI();});
+  window.addEventListener('online',()=>{setNetworkUI();if(cloudSession)cloudSyncNow({quiet:true}).catch(e=>cloudStatus(`Chưa đồng bộ được: ${e.message}`,'warn'));});
+  window.addEventListener('offline',setNetworkUI);
+  window.addEventListener('focus',()=>{setNetworkUI();if(serviceWorkerRegistration)serviceWorkerRegistration.update().catch(()=>{});});
+  if('Notification'in window)$('notificationStatus').textContent=`Quyền thông báo hiện tại: ${Notification.permission}. Nhắc nền khi đóng trình duyệt cần máy chủ Push riêng.`;
+  else $('notificationStatus').textContent='Trình duyệt này chưa hỗ trợ Notifications.';
+  setNetworkUI();updateInstallUI();
+  cloudReady=true;
+  registerPWA();
+  if(cloudSession && cloudConfig){cloudSyncNow({quiet:true}).catch(e=>cloudStatus(`Chưa đồng bộ được: ${e.message}. Dữ liệu vẫn được giữ cục bộ.`, 'warn'));}
+
+
+  // Nếu ngày hiện tại thay đổi trong lúc trang đang mở, cập nhật hiển thị khi quay lại tab.
+  document.addEventListener('visibilitychange',()=>{
+    if(!document.hidden && todayISO()!==state.lastDate){location.reload();}
+  });
+})();
+</script>
+</body>
+</html>
