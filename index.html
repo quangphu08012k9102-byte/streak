@@ -44,7 +44,22 @@
   .badge-flame{font-size:25px;line-height:1;margin-bottom:1px;filter:drop-shadow(0 2px 1px #d36b2a44)}
   .day-number{font-size:58px;line-height:.95;font-weight:950;letter-spacing:-.07em;color:#9b431a;text-shadow:0 2px 0 #fff8}
   .day-word{font-size:13px;font-weight:950;letter-spacing:.18em;color:#9b431a;margin-top:5px}
-  .streak-sub{font-size:12px;color:#916b4e}
+  .streak-sub{font-size:12px;color:#916b4e;min-height:19px}
+  .checkin-button{margin-top:12px;min-width:220px;box-shadow:0 8px 20px #e66e3440}
+  .checkin-button:disabled{background:linear-gradient(135deg,#4a9b70,#347d59);color:#fff;opacity:1;cursor:default}
+  .checkin-hint{font-size:11px;color:#9a8068;margin-top:7px;max-width:260px}
+  .badge-ring{animation:ringBreath 3.2s ease-in-out infinite}
+  .badge-flame{transform-origin:50% 85%;animation:flameDance 1.15s ease-in-out infinite}
+  .badge-ring.is-celebrating{animation:badgePop .78s cubic-bezier(.2,.9,.25,1.25),ringBreath 3.2s ease-in-out .78s infinite}
+  .badge-ring.is-celebrating .badge-flame{animation:flameCelebrate .72s ease-in-out 3}
+  .celebration-layer{position:relative;width:100%;height:0;pointer-events:none;z-index:4}
+  .confetti-piece{position:absolute;left:50%;top:-172px;width:8px;height:12px;border-radius:2px;opacity:0;animation:confettiBurst 1.45s ease-out forwards;animation-delay:var(--delay,0ms)}
+  @keyframes ringBreath{0%,100%{filter:saturate(1);box-shadow:0 10px 30px #ef853e44,inset 0 2px 5px #fff9}50%{filter:saturate(1.18);box-shadow:0 12px 38px #ef853e66,inset 0 2px 7px #fff}}
+  @keyframes flameDance{0%,100%{transform:rotate(-5deg) scale(1)}50%{transform:rotate(5deg) scale(1.12)}}
+  @keyframes badgePop{0%{transform:scale(.78) rotate(-7deg)}55%{transform:scale(1.13) rotate(4deg)}100%{transform:scale(1) rotate(0)}}
+  @keyframes flameCelebrate{0%,100%{transform:scale(1) rotate(0)}35%{transform:scale(1.5) rotate(-13deg)}70%{transform:scale(1.35) rotate(12deg)}}
+  @keyframes confettiBurst{0%{opacity:0;transform:translate(0,0) rotate(0) scale(.5)}12%{opacity:1}100%{opacity:0;transform:translate(var(--drift,0px),var(--drop,130px)) rotate(var(--spin,360deg)) scale(.85)}}
+  @media(prefers-reduced-motion:reduce){.badge-ring,.badge-flame,.badge-ring.is-celebrating,.badge-ring.is-celebrating .badge-flame{animation:none}.confetti-piece{display:none}}
   .nav{display:flex;gap:8px;flex-wrap:wrap;padding:7px;background:#eee7dd;border-radius:16px;margin:0 0 18px}
   .nav button{border:0;background:transparent;color:#706960;padding:10px 15px;border-radius:11px;font-weight:750;font-size:13px;transition:.18s}
   .nav button.active{background:#fff;color:#29251f;box-shadow:0 3px 10px #4e3a2412}
@@ -224,14 +239,17 @@
     </div>
     <div class="streak-card">
       <div class="streak-label">YOUR STUDY STREAK</div>
-      <div class="badge-ring" aria-label="Huy hiệu chuỗi học tập">
+      <div class="badge-ring" id="badgeRing" aria-label="Huy hiệu chuỗi học tập">
         <div class="badge-inner">
-          <div class="badge-flame">🔥</div>
-          <div class="day-number" id="badgeDay">1</div>
+          <div class="badge-flame" id="badgeFlame">🔥</div>
+          <div class="day-number" id="badgeDay">0</div>
           <div class="day-word">DAY</div>
         </div>
       </div>
-      <div class="streak-sub" id="badgeCaption">Bắt đầu chuỗi hôm nay!</div>
+      <div class="streak-sub" id="badgeCaption">Bấm điểm danh để bắt đầu chuỗi!</div>
+      <button type="button" class="btn btn-primary checkin-button" id="checkinBtn">🔥 Điểm danh hôm nay</button>
+      <div class="checkin-hint" id="checkinHint">Bạn chủ động bấm một lần mỗi ngày để ghi nhận streak.</div>
+      <div class="celebration-layer" id="celebrationLayer" aria-hidden="true"></div>
     </div>
   </section>
 
@@ -250,11 +268,11 @@
       <div class="grid-main">
         <div class="panel">
           <h2>Nhịp học tập của bạn</h2>
-          <p class="panel-intro">Chuỗi được tính theo ngày lịch tại thiết bị này. Mỗi ngày chỉ cộng tối đa một lần.</p>
+          <p class="panel-intro">Mỗi ngày bạn tự bấm điểm danh một lần. Ghé trang mà chưa bấm thì streak chưa tăng.</p>
           <div class="stats">
-            <div class="stat"><strong id="currentStat">1</strong><span>Ngày hiện tại 🔥</span></div>
-            <div class="stat"><strong id="bestStat">1</strong><span>Kỷ lục cá nhân</span></div>
-            <div class="stat"><strong id="totalStat">1</strong><span>Ngày đã điểm danh</span></div>
+            <div class="stat"><strong id="currentStat">0</strong><span>Ngày hiện tại 🔥</span></div>
+            <div class="stat"><strong id="bestStat">0</strong><span>Kỷ lục cá nhân</span></div>
+            <div class="stat"><strong id="totalStat">0</strong><span>Ngày đã điểm danh</span></div>
           </div>
           <div class="mini-row"><b>Hôm nay</b><span id="todayLabel">Đã điểm danh</span></div>
           <div class="mini-row"><b>Ngày gần nhất</b><span id="lastCheckLabel">—</span></div>
@@ -263,7 +281,7 @@
         </div>
         <div class="panel">
           <h2>7 ngày gần đây</h2>
-          <p class="panel-intro">Những ngày đã mở trang và điểm danh sẽ được đánh dấu.</p>
+          <p class="panel-intro">Chỉ những ngày bạn chủ động bấm điểm danh mới được đánh dấu.</p>
           <div class="calendar" id="calendar"></div>
           <div class="selection-summary" style="margin-top:20px"><strong>Gợi ý:</strong> Streak là lời nhắc nhẹ nhàng, không phải áp lực. Một ngày bỏ lỡ không xoá đi kiến thức bạn đã học.</div>
         </div>
@@ -468,7 +486,7 @@
   </main>
 
   <div class="schedule-toast" id="scheduleToast" role="alert" aria-live="assertive"><button type="button" id="closeScheduleToast" aria-label="Đóng">×</button><strong id="toastTitle">Đến giờ học rồi!</strong><span id="toastText"></span></div>
-  <footer class="footer"><span>Study Streak Online · v1.0.0 · PWA offline-first</span><span>Streak và lịch lưu cục bộ; đồng bộ đám mây là tùy chọn.</span></footer>
+  <footer class="footer"><span>Study Streak Online · v1.0.1 · PWA offline-first</span><span>Streak và lịch lưu cục bộ; đồng bộ đám mây là tùy chọn.</span></footer>
 </div>
 
 <script>
@@ -478,7 +496,7 @@
   const CLOUD_CONFIG_KEY = 'study-streak-cloud-config-v1';
   const CLOUD_SESSION_KEY = 'study-streak-cloud-session-v1';
   const CLOUD_LINKED_PREFIX = 'study-streak-cloud-linked-v1:';
-  const APP_VERSION = '1.0.0';
+  const APP_VERSION = '1.0.1';
   let cloudSession = null;
   let cloudConfig = null;
   let cloudReady = false;
@@ -519,6 +537,7 @@
     lastDate: typeof initial.lastDate === 'string' ? initial.lastDate : '',
     dates: Array.isArray(initial.dates) ? initial.dates.filter(x => /^\d{4}-\d{2}-\d{2}$/.test(x)).slice(-400) : [],
     greetedDate: typeof initial.greetedDate === 'string' ? initial.greetedDate : '',
+    checkinModeVersion: Number.isInteger(initial.checkinModeVersion) ? initial.checkinModeVersion : 0,
     topics: initial.topics && typeof initial.topics === 'object' ? initial.topics : {},
     customEvents: Array.isArray(initial.customEvents) ? initial.customEvents.filter(x => x && typeof x.id==='string' && typeof x.title==='string' && typeof x.time==='string' && (x.mode==='weekly' || x.mode==='date')).slice(-100) : [],
     customRewards: Array.isArray(initial.customRewards) ? initial.customRewards.filter(x => typeof x==='string' && x.trim()).slice(-50) : [],
@@ -531,35 +550,59 @@
     if (cloudReady && cloudSession && !suppressCloudQueue) queueCloudSync();
   };
 
-  // Điểm danh tự động đúng một lần cho mỗi ngày lịch.
-  const today = todayISO();
-  let firstVisitToday = false;
-  if (state.lastDate !== today) {
-    firstVisitToday = true;
-    if (state.lastDate === shiftISO(today, -1)) state.streak = Math.max(0,state.streak) + 1;
-    else state.streak = 1;
-    state.best = Math.max(state.best, state.streak);
-    state.total += 1;
-    state.lastDate = today;
-    if (!state.dates.includes(today)) state.dates.push(today);
-    state.dates = state.dates.slice(-400);
-  }
-  const showGreeting = firstVisitToday && state.greetedDate !== today;
-  if (showGreeting) state.greetedDate = today;
-  save();
+  // Manual check-in: chỉ tăng streak khi người dùng chủ động bấm nút.
+  let today = todayISO();
 
-  function renderStreak() {
-    $('badgeDay').textContent = state.streak;
-    $('badgeCaption').textContent = state.streak === 1 ? 'Bắt đầu chuỗi hôm nay!' : `Bạn đã giữ nhịp ${state.streak} ngày!`;
-    $('currentStat').textContent = state.streak;
+  // One-time migration from v1.0, which automatically recorded a visit as a check-in.
+  // Roll back only today's legacy auto-entry so the user can make a real manual check-in.
+  if (state.checkinModeVersion < 2) {
+    if (state.lastDate === today && state.greetedDate === today) {
+      state.dates = state.dates.filter(date => date !== today);
+      state.total = Math.max(0, state.total - 1);
+      const yesterday = shiftISO(today, -1);
+      if (state.dates.includes(yesterday)) {
+        state.streak = Math.max(0, state.streak - 1);
+        state.lastDate = yesterday;
+      } else {
+        state.streak = 0;
+        state.lastDate = '';
+      }
+    }
+    state.checkinModeVersion = 2;
+    save();
+  }
+
+  function renderStreak(celebrated = false) {
+    today = todayISO();
+    const checkedToday = state.lastDate === today;
+    const canContinue = state.lastDate === shiftISO(today, -1);
+    const activeStreak = checkedToday || canContinue ? state.streak : 0;
+
+    $('badgeDay').textContent = activeStreak;
+    $('badgeCaption').textContent = checkedToday
+      ? (activeStreak === 1 ? 'Bạn đã mở đầu chuỗi hôm nay!' : `Bạn đã giữ nhịp ${activeStreak} ngày!`)
+      : canContinue
+        ? `Sẵn sàng nối tiếp chuỗi: Day ${state.streak + 1}`
+        : (state.best > 0 ? 'Một ngày mới để bắt đầu lại!' : 'Bấm điểm danh để bắt đầu chuỗi!');
+    $('currentStat').textContent = activeStreak;
     $('bestStat').textContent = Math.max(state.best,state.streak);
     $('totalStat').textContent = state.total;
-    $('todayLabel').textContent = state.lastDate === today ? 'Đã điểm danh ✓' : 'Chưa điểm danh';
+    $('todayLabel').textContent = checkedToday ? 'Đã điểm danh ✓' : 'Chưa điểm danh';
     $('lastCheckLabel').textContent = prettyDate(state.lastDate);
+
+    const button = $('checkinBtn');
+    button.disabled = checkedToday;
+    button.textContent = checkedToday ? '✓ Đã điểm danh hôm nay' : (canContinue ? `🔥 Điểm danh để lên Day ${state.streak + 1}` : '🔥 Điểm danh hôm nay');
+    $('checkinHint').textContent = checkedToday
+      ? 'Hôm nay đã ghi nhận rồi. Ngày mai quay lại để nối tiếp nhé!'
+      : canContinue
+        ? 'Bấm một lần để tiếp tục chuỗi học tập của bạn.'
+        : 'Chưa bấm thì streak chưa tăng. Mỗi ngày chỉ tính một lần.';
+
     const notice = $('dailyNotice');
-    if (showGreeting) {
+    if (celebrated) {
       notice.classList.remove('hidden');
-      notice.innerHTML = `<strong>🔥 Day ${state.streak} — bạn đã điểm danh hôm nay!</strong>${state.streak === 1 ? 'Một khởi đầu mới. Hãy giữ nhịp theo cách vừa sức.' : `Chuỗi học tập của bạn đang là ${state.streak} ngày. Tiếp tục đều đặn, không cần học quá sức.`}`;
+      notice.innerHTML = `<strong>🔥 Day ${state.streak} — điểm danh thành công!</strong>${state.streak === 1 ? 'Một khởi đầu mới. Hãy giữ nhịp theo cách vừa sức.' : `Bạn đã giữ chuỗi ${state.streak} ngày. Tuyệt vời, tiếp tục đều đặn nhé!`}`;
     }
     const weekdays = ['CN','T2','T3','T4','T5','T6','T7'];
     const start = shiftISO(today,-6);
@@ -576,6 +619,49 @@
       cell.append(label,dot); cal.append(cell);
     }
   }
+
+  function celebrateCheckIn() {
+    const ring = $('badgeRing');
+    const layer = $('celebrationLayer');
+    ring.classList.remove('is-celebrating');
+    // Restart the CSS animation after the streak number has updated.
+    void ring.offsetWidth;
+    ring.classList.add('is-celebrating');
+    layer.replaceChildren();
+    const colors = ['#f47735','#ffbf46','#58a477','#6b91c5','#a887c9'];
+    for (let i=0;i<28;i++) {
+      const piece = document.createElement('span');
+      piece.className = 'confetti-piece';
+      piece.style.background = colors[i % colors.length];
+      piece.style.setProperty('--drift', `${Math.round(Math.random()*280-140)}px`);
+      piece.style.setProperty('--drop', `${Math.round(90+Math.random()*110)}px`);
+      piece.style.setProperty('--spin', `${Math.round(Math.random()*720-360)}deg`);
+      piece.style.setProperty('--delay', `${Math.round(Math.random()*170)}ms`);
+      layer.append(piece);
+    }
+    window.setTimeout(() => layer.replaceChildren(), 1900);
+  }
+
+  function checkInToday() {
+    today = todayISO();
+    if (state.lastDate === today) {
+      renderStreak();
+      return;
+    }
+    const yesterday = shiftISO(today, -1);
+    state.streak = state.lastDate === yesterday ? Math.max(0,state.streak) + 1 : 1;
+    state.best = Math.max(state.best, state.streak);
+    state.total += 1;
+    state.lastDate = today;
+    if (!state.dates.includes(today)) state.dates.push(today);
+    state.dates = state.dates.slice(-400);
+    state.greetedDate = today;
+    save();
+    renderStreak(true);
+    celebrateCheckIn();
+  }
+
+  $('checkinBtn').addEventListener('click', checkInToday);
   renderStreak();
 
   // Điều hướng giữa các khu vực.
