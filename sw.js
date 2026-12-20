@@ -1,5 +1,5 @@
 /* Study Streak PWA service worker — update CACHE_VERSION when publishing a new release. */
-const CACHE_VERSION = 'study-streak-v1.0.3';
+const CACHE_VERSION = 'study-streak-v1.0.4';
 const APP_SHELL = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png'];
 
 self.addEventListener('install', event => {
