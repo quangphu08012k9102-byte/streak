@@ -75,3 +75,10 @@ Trình duyệt sẽ tải service worker mới khi người dùng mở website h
 - Đồng bộ cloud chỉ hoạt động sau khi bạn tự tạo Supabase project, chạy SQL, nhập URL/key và đăng nhập.
 - Nhắc lịch khi trang đang mở hoạt động ngay; Push khi Chrome đóng cần thêm VAPID/FCM và một backend lập lịch an toàn. Service worker đã có listener nhận Push nhưng không tự tạo lịch gửi.
 - Câu hỏi quiz là ngân hàng mẫu trong app, không phải đề thi chính thức hoặc ngân hàng phủ toàn bộ chương trình.
+
+
+## Release 1.0.4
+
+- Sửa lỗi khởi tạo JavaScript khiến toàn bộ giao diện bị dừng ở lịch chuyển tháng.
+- Làm mới huy hiệu streak với vòng sáng, ánh phản chiếu và chuyển động nhẹ.
+- Giữ nguyên dữ liệu điểm danh, thời khóa biểu và các tùy chọn đã lưu.
