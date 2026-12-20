@@ -125,6 +125,34 @@
   .cal-dot{width:34px;height:34px;margin:5px auto 0;border-radius:50%;border:1px solid var(--line);background:#faf7f1;display:grid;place-items:center;font-size:11px;font-weight:800;color:#aaa198}
   .cal-dot.done{background:#fff0df;border-color:#ffc58e;color:#b84e1d}
   .cal-dot.today{outline:2px solid #f18a48;outline-offset:2px}
+
+  .month-panel{min-width:0}
+  .month-toolbar{display:grid;grid-template-columns:42px 1fr 42px;align-items:center;gap:8px;margin:16px 0 14px}
+  .month-nav-button{width:40px;height:40px;border-radius:13px;border:1px solid #eadaca;background:#fff8f0;color:#a64b1e;font-size:26px;line-height:1;display:grid;place-items:center;transition:background .15s,transform .15s}
+  .month-nav-button:hover:not(:disabled){background:#ffead8;transform:translateY(-1px)}
+  .month-nav-button:disabled{opacity:.35;cursor:not-allowed}
+  .month-heading{text-align:center;min-width:0}
+  .month-heading strong{display:block;font-size:17px;color:#3d3026;text-transform:capitalize}
+  .month-heading span{display:block;margin-top:2px;font-size:11px;color:#8e7c6c}
+  .month-weekdays,.month-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+  .month-weekdays span{text-align:center;font-size:10px;font-weight:850;color:#8f8377;padding:5px 0}
+  .month-grid{grid-auto-rows:minmax(44px,auto)}
+  .month-day{min-width:0;display:flex;align-items:center;justify-content:center;position:relative;border-radius:13px;background:#faf8f4;color:#887f75;font-size:12px}
+  .month-day.outside{background:transparent}
+  .month-day.future{background:#fbfaf8;color:#c7bfb6}
+  .month-day .month-day-number{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:750;border:1px solid transparent}
+  .month-day.checked .month-day-number{background:linear-gradient(145deg,#fff0df,#ffd5b0);border:2px solid #f47735;color:#a74618;box-shadow:0 2px 8px #ef853e2b}
+  .month-day.checked .month-check{position:absolute;right:3px;top:0px;width:15px;height:15px;border-radius:50%;background:#e96d2f;color:white;font-size:9px;line-height:15px;text-align:center;font-weight:950;box-shadow:0 1px 3px #b94f2455}
+  .month-day.today:not(.checked) .month-day-number{border:2px solid #e99b54;color:#a44b1e;background:#fff9f0}
+  .month-day.checked.today .month-day-number{box-shadow:0 0 0 3px #f9c48d,0 2px 8px #ef853e2b}
+  .month-day.today:after{content:"";position:absolute;bottom:3px;width:4px;height:4px;border-radius:50%;background:#e78a43}
+  .month-legend{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:13px;font-size:10px;color:#84786d}
+  .month-legend span{display:inline-flex;align-items:center;gap:6px}
+  .legend-dot{display:inline-block;width:13px;height:13px;border-radius:50%;background:#fff0df;border:2px solid #f47735}
+  .legend-dot.today{background:#fff9f0;border:2px solid #e99b54}
+  .month-note{margin-top:17px;font-size:12px}
+  @media(max-width:760px){.month-grid{gap:3px}.month-day{min-height:40px;border-radius:10px}.month-day .month-day-number{width:30px;height:30px}.month-day.checked .month-check{right:0;top:0;width:13px;height:13px;line-height:13px;font-size:8px}.month-toolbar{grid-template-columns:38px 1fr 38px}.month-nav-button{width:36px;height:36px}}
+
   .notice{padding:14px 15px;border-radius:15px;background:var(--green-soft);border:1px solid #d7eadc;color:#315e49;font-size:13px;margin-bottom:15px}
   .notice strong{display:block;margin-bottom:2px}
   .notice.first{background:linear-gradient(110deg,#fff0de,#fff8e8);border-color:#ffddb6;color:#8e4b20}
@@ -326,11 +354,26 @@
           <div class="mini-row"><b>Mục tiêu nhỏ</b><span>Học tập trung, nghỉ khi cần</span></div>
           <div class="btn-row"><button class="btn btn-soft" id="goRandom">Mở khu Random</button><button class="btn btn-plain" id="goTopics">Chọn phần cần ôn</button><button class="btn btn-plain" id="goSchedule">Xem thời khóa biểu</button></div>
         </div>
-        <div class="panel">
-          <h2>7 ngày gần đây</h2>
-          <p class="panel-intro">Chỉ những ngày bạn chủ động bấm điểm danh mới được đánh dấu.</p>
-          <div class="calendar" id="calendar"></div>
-          <div class="selection-summary" style="margin-top:20px"><strong>Gợi ý:</strong> Streak là lời nhắc nhẹ nhàng, không phải áp lực. Một ngày bỏ lỡ không xoá đi kiến thức bạn đã học.</div>
+        <div class="panel month-panel">
+          <h2>Lịch điểm danh trong tháng</h2>
+          <p class="panel-intro">Mỗi vòng tròn màu cam là một ngày bạn đã chủ động điểm danh.</p>
+          <div class="month-toolbar">
+            <button type="button" class="month-nav-button" id="monthPrev" aria-label="Tháng trước">‹</button>
+            <div class="month-heading">
+              <strong id="monthTitle">Tháng này</strong>
+              <span id="monthSummary">Chưa có lượt điểm danh</span>
+            </div>
+            <button type="button" class="month-nav-button" id="monthNext" aria-label="Tháng sau">›</button>
+          </div>
+          <div class="month-weekdays" aria-hidden="true">
+            <span>T2</span><span>T3</span><span>T4</span><span>T5</span><span>T6</span><span>T7</span><span>CN</span>
+          </div>
+          <div class="month-grid" id="monthCalendar" role="grid" aria-label="Lịch điểm danh theo tháng"></div>
+          <div class="month-legend">
+            <span><i class="legend-dot checked"></i> Đã điểm danh</span>
+            <span><i class="legend-dot today"></i> Hôm nay</span>
+          </div>
+          <div class="selection-summary month-note"><strong>Ghi nhớ:</strong> Ngày chưa khoanh tròn không làm mất đi những gì bạn đã học. Ngày mai lại có cơ hội nối tiếp.</div>
         </div>
       </div>
     </section>
@@ -554,7 +597,7 @@
   </div>
 
   <div class="schedule-toast" id="scheduleToast" role="alert" aria-live="assertive"><button type="button" id="closeScheduleToast" aria-label="Đóng">×</button><strong id="toastTitle">Đến giờ học rồi!</strong><span id="toastText"></span></div>
-  <footer class="footer"><span>Study Streak Online · v1.0.2 · PWA offline-first</span><span>Streak và lịch lưu cục bộ; đồng bộ đám mây là tùy chọn.</span></footer>
+  <footer class="footer"><span>Study Streak Online · v1.0.3 · PWA offline-first</span><span>Streak và lịch lưu cục bộ; đồng bộ đám mây là tùy chọn.</span></footer>
 </div>
 
 <script>
@@ -564,7 +607,7 @@
   const CLOUD_CONFIG_KEY = 'study-streak-cloud-config-v1';
   const CLOUD_SESSION_KEY = 'study-streak-cloud-session-v1';
   const CLOUD_LINKED_PREFIX = 'study-streak-cloud-linked-v1:';
-  const APP_VERSION = '1.0.2';
+  const APP_VERSION = '1.0.3';
   let cloudSession = null;
   let cloudConfig = null;
   let cloudReady = false;
@@ -672,20 +715,64 @@
       notice.classList.remove('hidden');
       notice.innerHTML = `<strong>🔥 Day ${state.streak} — điểm danh thành công!</strong>${state.streak === 1 ? 'Một khởi đầu mới. Hãy giữ nhịp theo cách vừa sức.' : `Bạn đã giữ chuỗi ${state.streak} ngày. Tuyệt vời, tiếp tục đều đặn nhé!`}`;
     }
-    const weekdays = ['CN','T2','T3','T4','T5','T6','T7'];
-    const start = shiftISO(today,-6);
-    const cal = $('calendar');
-    cal.innerHTML = '';
-    for (let i=0;i<7;i++) {
-      const iso = shiftISO(start,i);
-      const [y,m,d] = iso.split('-').map(Number);
-      const date = new Date(y,m-1,d,12);
-      const cell = document.createElement('div'); cell.className = 'cal-day';
-      const label = document.createElement('div'); label.textContent = weekdays[date.getDay()];
-      const dot = document.createElement('div'); dot.className = 'cal-dot' + (state.dates.includes(iso) ? ' done' : '') + (iso===today ? ' today' : '');
-      dot.textContent = d;
-      cell.append(label,dot); cal.append(cell);
+    renderMonthCalendar();
+  }
+
+  let calendarMonth = new Date(new Date().getFullYear(),new Date().getMonth(),1,12);
+  function renderMonthCalendar() {
+    const year = calendarMonth.getFullYear();
+    const month = calendarMonth.getMonth();
+    const monthKey = `${year}-${String(month+1).padStart(2,'0')}`;
+    const daysInMonth = new Date(year,month+1,0,12).getDate();
+    const firstOffset = (new Date(year,month,1,12).getDay()+6)%7;
+    const count = state.dates.filter(date => date.startsWith(monthKey)).length;
+    $('monthTitle').textContent = new Intl.DateTimeFormat('vi-VN',{month:'long',year:'numeric'}).format(new Date(year,month,1,12));
+    $('monthSummary').textContent = `Đã điểm danh ${count}/${daysInMonth} ngày trong tháng`;
+    $('monthPrev').disabled = year < 2000;
+    const currentMonth = new Date(new Date().getFullYear(),new Date().getMonth(),1,12);
+    $('monthNext').disabled = calendarMonth.getTime() >= currentMonth.getTime();
+
+    const grid = $('monthCalendar');
+    grid.replaceChildren();
+    const totalSlots = Math.ceil((firstOffset+daysInMonth)/7)*7;
+    for(let slot=0;slot<totalSlots;slot++){
+      const day = slot-firstOffset+1;
+      const cell = document.createElement('div');
+      if(day<1 || day>daysInMonth){
+        cell.className = 'month-day outside';
+        cell.setAttribute('aria-hidden','true');
+        grid.append(cell);
+        continue;
+      }
+      const iso = `${year}-${String(month+1).padStart(2,'0')}-${String(day).padStart(2,'0')}`;
+      const checked = state.dates.includes(iso);
+      const isToday = iso===todayISO();
+      const isFuture = iso>todayISO();
+      cell.className = 'month-day' + (checked?' checked':'') + (isToday?' today':'') + (isFuture?' future':'');
+      cell.setAttribute('role','gridcell');
+      cell.setAttribute('aria-label',`${prettyDate(iso)}${checked?', đã điểm danh':''}${isToday?', hôm nay':''}`);
+      const number = document.createElement('span');
+      number.className = 'month-day-number';
+      number.textContent = day;
+      cell.append(number);
+      if(checked){
+        const tick = document.createElement('span');
+        tick.className='month-check';
+        tick.textContent='✓';
+        cell.append(tick);
+      }
+      grid.append(cell);
     }
+  }
+
+  $('monthPrev').addEventListener('click',()=>{
+    calendarMonth = new Date(calendarMonth.getFullYear(),calendarMonth.getMonth()-1,1,12);
+    renderMonthCalendar();
+  });
+  $('monthNext').addEventListener('click',()=>{
+    const currentMonth = new Date(new Date().getFullYear(),new Date().getMonth(),1,12);
+    const next = new Date(calendarMonth.getFullYear(),calendarMonth.getMonth()+1,1,12);
+    if(next<=currentMonth){calendarMonth=next;renderMonthCalendar();}
   }
 
   function closeCelebration() {
