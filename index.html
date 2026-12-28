@@ -907,7 +907,7 @@
   @media(prefers-reduced-motion:reduce){.fx-eruption-wave,.fx-butterfly-silhouette,.fx-butterfly-silhouette:before,.fx-butterfly-silhouette:after{animation:none!important}}
 
 
-  /* v1.0.19 — City of Lights: immersive modern megacity at night */
+  /* v1.0.20 — City of Lights: immersive modern megacity at night */
   :root{
     color-scheme:dark;
     --ink:#edf4ff;
@@ -924,7 +924,7 @@
     background-image:
       linear-gradient(90deg,rgba(4,8,23,.80) 0%,rgba(4,9,25,.58) 46%,rgba(4,8,22,.42) 100%),
       linear-gradient(180deg,rgba(3,7,20,.16) 0%,rgba(3,8,22,.20) 47%,rgba(3,8,22,.78) 100%),
-      url("https://images.pexels.com/photos/38833571/pexels-photo-38833571.jpeg?auto=compress&cs=tinysrgb&w=2560")!important;
+      url("https://images.pexels.com/photos/38833571/pexels-photo-38833571.jpeg?cs=srgb&dl=pexels-lywin-55237728-38833571.jpg&fm=jpg")!important;
     background-position:center,center,center 44%!important;
     background-size:100% 100%,100% 100%,cover!important;
     background-repeat:no-repeat!important;
@@ -1050,7 +1050,7 @@
 
   <div class="connection-banner">
     <span class="connection-state"><i class="connection-dot" id="networkDot"></i><span id="networkLabel">Đang kiểm tra kết nối…</span></span>
-    <span id="appVersionLabel">Study Streak Online · v1.0.19</span>
+    <span id="appVersionLabel">Study Streak Online · v1.0.20</span>
   </div>
   <div class="update-banner" id="updateBanner" role="status">
     <span>✨ Có phiên bản Study Streak mới. Dữ liệu học tập của bạn vẫn được giữ nguyên.</span>
@@ -1430,7 +1430,7 @@
   <div class="checkin-fx" id="checkinFx" aria-hidden="true"></div>
 
   <div class="schedule-toast" id="scheduleToast" role="alert" aria-live="assertive"><button type="button" id="closeScheduleToast" aria-label="Đóng">×</button><strong id="toastTitle">Đến giờ học rồi!</strong><span id="toastText"></span></div>
-  <footer class="footer"><span>Study Streak Online · v1.0.19 · PWA offline-first</span><span>Ảnh chụp có nguồn và giấy phép · <a href="./ASSET-CREDITS.html" target="_blank" rel="noopener">Nguồn ảnh</a></span><span>Streak và lịch lưu cục bộ; đồng bộ đám mây là tùy chọn.</span></footer>
+  <footer class="footer"><span>Study Streak Online · v1.0.20 · PWA offline-first</span><span>Ảnh chụp có nguồn và giấy phép · <a href="./ASSET-CREDITS.html" target="_blank" rel="noopener">Nguồn ảnh</a></span><span>Streak và lịch lưu cục bộ; đồng bộ đám mây là tùy chọn.</span></footer>
 </div>
 
 <script>
@@ -1440,7 +1440,7 @@
   const CLOUD_CONFIG_KEY = 'study-streak-cloud-config-v1';
   const CLOUD_SESSION_KEY = 'study-streak-cloud-session-v1';
   const CLOUD_LINKED_PREFIX = 'study-streak-cloud-linked-v1:';
-  const APP_VERSION = '1.0.19';
+  const APP_VERSION = '1.0.20';
   let cloudSession = null;
   let cloudConfig = null;
   let cloudReady = false;
