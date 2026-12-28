@@ -746,6 +746,19 @@
     body{transition:none!important}
   }
 
+
+  /* v1.0.15 — temporary world and animation preview controls */
+  .world-preview-tools{width:min(100%,310px);margin:13px auto 0;padding:11px 12px 10px;border:1px solid #414760;border-radius:15px;background:rgba(25,30,46,.72);box-shadow:inset 0 1px 0 rgba(255,255,255,.035)}
+  .world-preview-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;font-size:9px;font-weight:950;letter-spacing:.09em;color:#d4c5e5}
+  .world-preview-note{font-size:9px;font-weight:650;letter-spacing:0;color:#9fa6bc}
+  .world-preview-actions{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+  .world-preview-actions button{border:1px solid #4c536d;border-radius:10px;padding:7px 9px;background:#30364d;color:#e1e4f0;font-size:10px;font-weight:800;transition:background .18s,border-color .18s,transform .18s}
+  .world-preview-actions button:hover{background:#414763;border-color:#797294;transform:translateY(-1px)}
+  .world-preview-actions button:active{transform:translateY(0)}
+  .world-preview-actions button[hidden]{display:none}
+  .world-preview-status{margin-top:7px;font-size:9px;line-height:1.4;text-align:center;color:#9fa6bc}
+  @media(max-width:520px){.world-preview-tools{width:100%;padding:10px 8px}.world-preview-actions button{font-size:9px;padding:7px 8px}}
+
 </style>
 </head>
 <body>
@@ -758,7 +771,7 @@
 
   <div class="connection-banner">
     <span class="connection-state"><i class="connection-dot" id="networkDot"></i><span id="networkLabel">Đang kiểm tra kết nối…</span></span>
-    <span id="appVersionLabel">Study Streak Online · v1.0.14</span>
+    <span id="appVersionLabel">Study Streak Online · v1.0.15</span>
   </div>
   <div class="update-banner" id="updateBanner" role="status">
     <span>✨ Có phiên bản Study Streak mới. Dữ liệu học tập của bạn vẫn được giữ nguyên.</span>
@@ -802,6 +815,18 @@
       <div class="streak-sub" id="badgeCaption">Bấm điểm danh để bắt đầu chuỗi!</div>
       <button type="button" class="btn btn-primary checkin-button" id="checkinBtn">🔥 Điểm danh hôm nay</button>
       <div class="checkin-hint" id="checkinHint">Bạn chủ động bấm một lần mỗi ngày để ghi nhận streak.</div>
+      <div class="world-preview-tools" id="worldPreviewTools">
+        <div class="world-preview-heading">
+          <span>✨ XEM TRƯỚC THẾ GIỚI</span>
+          <span class="world-preview-note">Không ảnh hưởng streak</span>
+        </div>
+        <div class="world-preview-actions">
+          <button type="button" id="worldPreviewNext">🌌 Thế giới tiếp theo</button>
+          <button type="button" id="worldPreviewEffect">🎬 Thử hoạt ảnh</button>
+          <button type="button" id="worldPreviewToday" hidden>↩ Hôm nay</button>
+        </div>
+        <div class="world-preview-status" id="worldPreviewStatus" aria-live="polite">Bạn có thể xem thử 31 thế giới và 13 hiệu ứng bất cứ lúc nào.</div>
+      </div>
       <div class="celebration-layer" id="celebrationLayer" aria-hidden="true"></div>
     </div>
   </section>
@@ -1126,7 +1151,7 @@
   <div class="checkin-fx" id="checkinFx" aria-hidden="true"></div>
 
   <div class="schedule-toast" id="scheduleToast" role="alert" aria-live="assertive"><button type="button" id="closeScheduleToast" aria-label="Đóng">×</button><strong id="toastTitle">Đến giờ học rồi!</strong><span id="toastText"></span></div>
-  <footer class="footer"><span>Study Streak Online · v1.0.14 · PWA offline-first</span><span>Streak và lịch lưu cục bộ; đồng bộ đám mây là tùy chọn.</span></footer>
+  <footer class="footer"><span>Study Streak Online · v1.0.15 · PWA offline-first</span><span>Streak và lịch lưu cục bộ; đồng bộ đám mây là tùy chọn.</span></footer>
 </div>
 
 <script>
@@ -1136,7 +1161,7 @@
   const CLOUD_CONFIG_KEY = 'study-streak-cloud-config-v1';
   const CLOUD_SESSION_KEY = 'study-streak-cloud-session-v1';
   const CLOUD_LINKED_PREFIX = 'study-streak-cloud-linked-v1:';
-  const APP_VERSION = '1.0.14';
+  const APP_VERSION = '1.0.15';
   let cloudSession = null;
   let cloudConfig = null;
   let cloudReady = false;
@@ -1550,11 +1575,11 @@
     $('badgeRing').classList.remove('is-struck');
   }
 
-  function playCheckInFX(effect) {
+  function playCheckInFX(effect, themeOverride = null) {
     const layer = $('checkinFx');
     if (!layer || window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
     stopCheckInFX();
-    const theme = getDailyTheme(today).theme;
+    const theme = themeOverride || getDailyTheme(today).theme;
     applyThemeVars(layer,theme);
     layer.className = 'checkin-fx active fx-'+effect;
     const sceneImage=document.createElement('img');
@@ -1682,6 +1707,48 @@
     checkInFxTimer=window.setTimeout(stopCheckInFX,duration);
   }
 
+  let previewThemeOffset = 0;
+  let previewEffectIndex = 0;
+  const PREVIEW_EFFECT_NAMES = {
+    lightning:'Sấm sét',fire:'Núi lửa phun trào',rocket:'Tên lửa',rain:'Mưa rơi',
+    dragon:'Rồng uốn lượn',tiger:'Hổ bứt phá',cosmos:'Ngân hà',wave:'Sóng lớn',
+    petals:'Hoa bay trong gió',butterfly:'Bướm vỗ cánh',bird:'Chim đang bay',
+    anime:'Anime giữa biển mây',cute:'Khu vườn trăng cute'
+  };
+  function setWorldPreview(offset) {
+    previewThemeOffset=((offset%DAY_THEMES.length)+DAY_THEMES.length)%DAY_THEMES.length;
+    const previewISO=shiftISO(today,previewThemeOffset);
+    const theme=renderDailyTheme(previewISO);
+    $('worldPreviewToday').hidden=previewThemeOffset===0;
+    $('worldPreviewStatus').textContent=previewThemeOffset===0
+      ? 'Đang hiển thị thế giới hôm nay. Bạn có thể tiếp tục xem các ngày khác.'
+      : 'Đang xem thử '+theme.name+' · Chỉ đổi hình ảnh và màu sắc, không ghi nhận điểm danh.';
+  }
+  function resetWorldPreview() {
+    previewThemeOffset=0;
+    stopCheckInFX();
+    renderDailyTheme(today);
+    $('worldPreviewToday').hidden=true;
+    $('worldPreviewStatus').textContent='Đã trở về thế giới hôm nay. Streak và lịch điểm danh không bị thay đổi.';
+  }
+  $('worldPreviewNext').addEventListener('click',()=>{
+    setWorldPreview(previewThemeOffset+1);
+  });
+  $('worldPreviewToday').addEventListener('click',resetWorldPreview);
+  $('worldPreviewEffect').addEventListener('click',()=>{
+    const effects=Object.keys(CHECKIN_FX_ART);
+    const effect=effects[previewEffectIndex%effects.length];
+    previewEffectIndex++;
+    const previewISO=shiftISO(today,previewThemeOffset);
+    const theme=getDailyTheme(previewISO).theme;
+    if(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches){
+      $('worldPreviewStatus').textContent='Thiết bị đang bật chế độ giảm chuyển động; hãy tắt chế độ này để xem hoạt ảnh.';
+      return;
+    }
+    playCheckInFX(effect,theme);
+    $('worldPreviewStatus').textContent='Đang chạy thử: '+(PREVIEW_EFFECT_NAMES[effect]||effect)+' · Không ghi nhận điểm danh.';
+  });
+
   function closeCelebration() {
     stopCheckInFX();
     $('celebrationFlame').textContent = '🔥';
@@ -1779,6 +1846,7 @@
   });
 
   function checkInToday() {
+    if(previewThemeOffset!==0)resetWorldPreview();
     today = todayISO();
     if (state.lastDate === today) {
       renderStreak();
