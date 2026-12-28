@@ -10,7 +10,7 @@
 @keyframes flame{0%,100%{opacity:.65;transform:scale(.85)}50%{opacity:1;transform:scale(1.2)}}
 @keyframes cloud{0%{transform:translateX(-100px)}100%{transform:translateX(120px)}}
 .body{animation:undulate 3.8s ease-in-out infinite}.whisk{transform-origin:440px 183px;animation:whisk 2s ease-in-out infinite}
-</style>
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}</style>
 <rect width="600" height="420" rx="38" fill="url(#sky)"/>
 <circle cx="300" cy="210" r="180" fill="#ffb86f" opacity=".12" filter="url(#aura)"/>
 <g fill="#f7c8ba" opacity=".15"><path d="M-20 120q30-35 70-8 35-50 82-9 28 0 34 35H-20Z"/><path d="M390 90q27-32 62-8 28-43 69-8 26 0 30 32H390Z"/></g>
