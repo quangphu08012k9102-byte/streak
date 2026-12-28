@@ -14,7 +14,7 @@
 .leg1{transform-origin:250px 257px;animation:legA .36s ease-in-out infinite}
 .leg2{transform-origin:360px 260px;animation:legB .36s ease-in-out infinite}
 .lines{animation:streak 1.6s linear infinite}.glint{animation:glint 2s infinite}
-</style>
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}</style>
 <rect width="600" height="420" rx="38" fill="url(#sky)"/>
 <circle cx="470" cy="105" r="85" fill="#ffd79b" opacity=".35" filter="url(#glow)"/>
 <circle cx="470" cy="105" r="53" fill="#ffe6b3" opacity=".75"/>
