@@ -1016,7 +1016,7 @@
   }
 
 
-  /* v1.0.30 — immersive idle study worlds */
+  /* v1.0.31 — immersive idle study worlds */
   .idle-sanctuary[hidden]{display:none!important}
   .idle-sanctuary{
     position:fixed;inset:0;z-index:9997;display:grid;place-items:center;overflow:hidden;
@@ -1148,7 +1148,7 @@
   }
 
 
-  /* v1.0.30 — cinematic welcome lobby, scenery-first world cards */
+  /* v1.0.31 — cinematic welcome lobby, scenery-first world cards */
   body.idle-sanctuary-open .shell{visibility:hidden!important}
   .idle-hud{display:flex;flex-direction:column;align-items:center;gap:0}
   .idle-scene-caption{max-width:780px;text-shadow:0 5px 34px rgba(0,0,0,.72)}
@@ -1242,7 +1242,7 @@
   }
 
 
-  /* v1.0.30 — sharper landscape photography and rest control */
+  /* v1.0.31 — sharper landscape photography and rest control */
   .idle-scene-media{
     background:
       radial-gradient(ellipse at 20% 24%,rgba(83,113,205,.24),transparent 42%),
@@ -1291,12 +1291,12 @@
   }
 
 
-  /* v1.0.30 — anime ambience, faster lounge rotation and lighter glass panels */
+  /* v1.0.31 — anime ambience, faster lounge rotation and lighter glass panels */
   body{
     background-image:
-      linear-gradient(90deg,rgba(4,8,23,.28) 0%,rgba(4,9,25,.16) 46%,rgba(4,8,22,.12) 100%),
-      linear-gradient(180deg,rgba(3,7,20,.08) 0%,rgba(3,8,22,.08) 47%,rgba(3,8,22,.42) 100%),
-      url("https://img.goodfon.com/original/3072x1920/9/d1/ai-art-ii-art-iskustvennyi-intellekt-neiroseti-stability-ai.jpg")!important;
+      linear-gradient(90deg,rgba(4,8,23,.22) 0%,rgba(4,9,25,.13) 46%,rgba(4,8,22,.10) 100%),
+      linear-gradient(180deg,rgba(3,7,20,.05) 0%,rgba(3,8,22,.07) 47%,rgba(3,8,22,.32) 100%),
+      url("https://images.pexels.com/photos/32311110/pexels-photo-32311110.jpeg?auto=compress&cs=tinysrgb&w=2560")!important;
     background-position:center,center,center 48%!important;
     background-size:100% 100%,100% 100%,cover!important;
     background-attachment:scroll,scroll,fixed!important;
@@ -1336,7 +1336,7 @@
   .idle-enter-btn{backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
 
 
-  /* v1.0.30 — dark glass weekly timetable */
+  /* v1.0.31 — dark glass weekly timetable */
   #view-schedule .panel{
     background:linear-gradient(145deg,rgba(7,17,36,.74),rgba(10,22,43,.62))!important;
     border-color:rgba(165,192,235,.24)!important;
@@ -1415,7 +1415,7 @@
   }
 
 
-  /* v1.0.30 — calm study lounge polish */
+  /* v1.0.31 — calm study lounge polish */
   .idle-sanctuary{cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent}
   .idle-hud{gap:0;pointer-events:none}
   .idle-scene-caption{
@@ -1574,7 +1574,7 @@
 
   <div class="connection-banner">
     <span class="connection-state"><i class="connection-dot" id="networkDot"></i><span id="networkLabel">Đang kiểm tra kết nối…</span></span>
-    <span id="appVersionLabel">Study Streak Online · v1.0.30</span>
+    <span id="appVersionLabel">Study Streak Online · v1.0.31</span>
   </div>
   <div class="update-banner" id="updateBanner" role="status">
     <span>✨ Có phiên bản Study Streak mới. Dữ liệu học tập của bạn vẫn được giữ nguyên.</span>
@@ -1942,7 +1942,7 @@
   <div class="checkin-fx" id="checkinFx" aria-hidden="true"></div>
 
   <div class="schedule-toast" id="scheduleToast" role="alert" aria-live="assertive"><button type="button" id="closeScheduleToast" aria-label="Đóng">×</button><strong id="toastTitle">Đến giờ học rồi!</strong><span id="toastText"></span></div>
-  <footer class="footer"><span>Study Streak Online · v1.0.30 · PWA offline-first</span><span>Nguồn ảnh & thông tin quyền sử dụng · <a href="./ASSET-CREDITS.html" target="_blank" rel="noopener">Nguồn ảnh</a></span><span>Streak và lịch lưu cục bộ; đồng bộ đám mây là tùy chọn.</span></footer>
+  <footer class="footer"><span>Study Streak Online · v1.0.31 · PWA offline-first</span><span>Nguồn ảnh & thông tin quyền sử dụng · <a href="./ASSET-CREDITS.html" target="_blank" rel="noopener">Nguồn ảnh</a></span><span>Streak và lịch lưu cục bộ; đồng bộ đám mây là tùy chọn.</span></footer>
 </div>
 
 <script>
@@ -1952,7 +1952,7 @@
   const CLOUD_CONFIG_KEY = 'study-streak-cloud-config-v1';
   const CLOUD_SESSION_KEY = 'study-streak-cloud-session-v1';
   const CLOUD_LINKED_PREFIX = 'study-streak-cloud-linked-v1:';
-  const APP_VERSION = '1.0.30';
+  const APP_VERSION = '1.0.31';
   let cloudSession = null;
   let cloudConfig = null;
   let cloudReady = false;
