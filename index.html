@@ -1039,7 +1039,7 @@
   }
 
 
-  /* v1.0.23 — immersive idle study worlds */
+  /* v1.0.24 — immersive idle study worlds */
   .idle-sanctuary[hidden]{display:none!important}
   .idle-sanctuary{
     position:fixed;inset:0;z-index:9997;display:grid;place-items:center;overflow:hidden;
@@ -1171,7 +1171,7 @@
   }
 
 
-  /* v1.0.23 — cinematic welcome lobby, scenery-first world cards */
+  /* v1.0.24 — cinematic welcome lobby, scenery-first world cards */
   body.idle-sanctuary-open .shell{visibility:hidden!important}
   .idle-hud{display:flex;flex-direction:column;align-items:center;gap:0}
   .idle-scene-caption{max-width:780px;text-shadow:0 5px 34px rgba(0,0,0,.72)}
@@ -1265,7 +1265,7 @@
   }
 
 
-  /* v1.0.23 — sharper landscape photography and rest control */
+  /* v1.0.24 — sharper landscape photography and rest control */
   .idle-scene-media{background:#071126}
   .idle-scene-media img{
     filter:none!important;
@@ -1340,7 +1340,7 @@
 
   <div class="connection-banner">
     <span class="connection-state"><i class="connection-dot" id="networkDot"></i><span id="networkLabel">Đang kiểm tra kết nối…</span></span>
-    <span id="appVersionLabel">Study Streak Online · v1.0.23</span>
+    <span id="appVersionLabel">Study Streak Online · v1.0.24</span>
   </div>
   <div class="update-banner" id="updateBanner" role="status">
     <span>✨ Có phiên bản Study Streak mới. Dữ liệu học tập của bạn vẫn được giữ nguyên.</span>
@@ -1720,7 +1720,7 @@
   <div class="checkin-fx" id="checkinFx" aria-hidden="true"></div>
 
   <div class="schedule-toast" id="scheduleToast" role="alert" aria-live="assertive"><button type="button" id="closeScheduleToast" aria-label="Đóng">×</button><strong id="toastTitle">Đến giờ học rồi!</strong><span id="toastText"></span></div>
-  <footer class="footer"><span>Study Streak Online · v1.0.23 · PWA offline-first</span><span>Ảnh chụp có nguồn và giấy phép · <a href="./ASSET-CREDITS.html" target="_blank" rel="noopener">Nguồn ảnh</a></span><span>Streak và lịch lưu cục bộ; đồng bộ đám mây là tùy chọn.</span></footer>
+  <footer class="footer"><span>Study Streak Online · v1.0.24 · PWA offline-first</span><span>Ảnh chụp có nguồn và giấy phép · <a href="./ASSET-CREDITS.html" target="_blank" rel="noopener">Nguồn ảnh</a></span><span>Streak và lịch lưu cục bộ; đồng bộ đám mây là tùy chọn.</span></footer>
 </div>
 
 <script>
@@ -1730,7 +1730,7 @@
   const CLOUD_CONFIG_KEY = 'study-streak-cloud-config-v1';
   const CLOUD_SESSION_KEY = 'study-streak-cloud-session-v1';
   const CLOUD_LINKED_PREFIX = 'study-streak-cloud-linked-v1:';
-  const APP_VERSION = '1.0.23';
+  const APP_VERSION = '1.0.24';
   let cloudSession = null;
   let cloudConfig = null;
   let cloudReady = false;
@@ -1783,11 +1783,11 @@
     tiger:'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Siberian_Tiger_enjoying_snow_64.jpg/1280px-Siberian_Tiger_enjoying_snow_64.jpg',
     bird:'https://images.unsplash.com/photo-1557401622-cfc0aa5d146c?auto=format&fit=crop&fm=jpg&ixid=NHwxMjA3fDA%3D&ixlib=rb-4.1.0&q=80&w=1800',
     city:'https://wallpaperbat.com/img/61413238-cyberpunk-neon-city-2077-game-car-hd.jpg',
-    futureCity:'https://assets.production.jabali.ai/d1ce6d54-40d1-4f1e-b511-4c91cc090ac7/12e75be8-b8cb-435f-a069-0c61c7912760',
+    futureCity:'https://images.pexels.com/photos/33175694/pexels-photo-33175694.jpeg?auto=compress&cs=tinysrgb&w=2400',
     rain:'https://scitechdaily.com/images/Stormy-Rain-Lake.jpg',
     volcano:'https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/media/images/P1080248.JPG',
     rocket:'https://live.staticflickr.com/65535/52503608660_599d100890_b.jpg',
-    galaxy:'https://wallpapercrafter.com/desktop1/538727-nature-landscape-starry-night-Milky-Way-lake-reflection.jpg',
+    galaxy:'https://images.unsplash.com/photo-1781099999671-08a6de4f36df?auto=format&fit=crop&fm=jpg&ixid=M3wxMjA3fDB8MHxwcm9maWxlLXBhZ2V8N3x8fGVufDB8fHx8fA%3D%3D&ixlib=rb-4.1.0&q=60&w=3000',
     nightLake:'https://images.pexels.com/photos/14068837/pexels-photo-14068837.jpeg?auto=compress&cs=tinysrgb&w=2400',
     starLake:'https://alphauniverseglobal.media.zestyio.com/Alpha-Universe-First-Shots-Nate-Luebbe-DSC6162.jpg',
     blossom:'https://images.pexels.com/photos/31486428/pexels-photo-31486428.jpeg?auto=compress&cs=tinysrgb&w=2560',
