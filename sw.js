@@ -1,7 +1,7 @@
 /* Study Streak PWA service worker — update CACHE_VERSION when publishing a new release. */
 const CACHE_VERSION = 'study-streak-v1.0.16';
 const APP_SHELL = [
-  './', './index.html', './manifest.webmanifest',
+  './', './index.html', './manifest.webmanifest', './ASSET-CREDITS.html',
   './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png',
   './assets/checkin/butterfly.svg',
   './assets/checkin/animal-run.svg',
