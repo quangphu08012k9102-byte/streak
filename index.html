@@ -403,13 +403,9 @@
   @keyframes sceneReveal{from{opacity:0;transform:scale(1.12)}to{opacity:.82;transform:scale(1.025)}}
   .checkin-fx.active{visibility:visible}
   .checkin-fx:before{content:"";position:absolute;inset:0;opacity:0;pointer-events:none}
-  .checkin-fx.fx-lightning:before{background:radial-gradient(ellipse at 50% 48%,rgba(219,247,255,.78),rgba(80,177,255,.2) 32%,transparent 72%);animation:lightningFlash 1.12s ease-out both}
-  .fx-bolt{position:absolute;left:50%;top:-2vh;width:min(56vw,520px);height:104vh;transform:translateX(-50%);overflow:visible}
-  .fx-bolt path{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1800;stroke-dashoffset:1800}
   .fx-bolt .fx-bolt-halo{stroke:#49baff;stroke-width:36;opacity:.68;filter:blur(8px);animation:boltDraw .62s cubic-bezier(.15,.7,.2,1) forwards}
   .fx-bolt .fx-bolt-main{stroke:#f5feff;stroke-width:9;filter:drop-shadow(0 0 10px #8ce1ff) drop-shadow(0 0 26px #3caaff);animation:boltDraw .48s cubic-bezier(.15,.7,.2,1) forwards}
   .fx-bolt .fx-bolt-branch{stroke:#dff8ff;stroke-width:5;filter:drop-shadow(0 0 10px #7bd7ff);animation:boltDraw .38s ease-out .14s forwards}
-  .fx-impact{position:absolute;left:50%;top:59%;width:12px;height:12px;border:3px solid #e9fbff;border-radius:50%;box-shadow:0 0 22px 9px #6bcfff,0 0 65px 25px rgba(70,170,255,.65);transform:translate(-50%,-50%) scale(.2);animation:lightningImpact .82s ease-out .38s both}
   .checkin-fx.fx-fire:before{background:linear-gradient(0deg,rgba(255,79,18,.2),rgba(255,170,48,.08) 22%,transparent 62%);animation:fireScreenGlow 2.1s ease-out both}
   .fx-fire-glow{position:absolute;left:-12%;right:-12%;bottom:-22vh;height:64vh;background:radial-gradient(ellipse at 50% 100%,rgba(255,224,103,.8),rgba(255,105,26,.42) 34%,rgba(226,40,12,.12) 65%,transparent 78%);filter:blur(17px);animation:fireGlow 2s ease-out both}
   .fx-flame-tongue{position:absolute;left:var(--x);bottom:-27vh;width:var(--w);height:var(--h);border-radius:55% 45% 20% 20%;background:radial-gradient(ellipse at 50% 78%,#fffbd2 0 5%,#ffe36b 18%,#ff9b31 43%,#f04417 67%,transparent 78%);filter:drop-shadow(0 0 13px rgba(255,119,30,.72));opacity:0;transform:rotate(var(--tilt)) scale(.75);transform-origin:50% 100%;animation:fireRise var(--duration) cubic-bezier(.16,.62,.23,1) var(--delay) forwards}
@@ -418,10 +414,6 @@
   .fx-rocket{position:absolute;left:-18vw;bottom:-18vh;display:block;font-size:clamp(58px,9vw,100px);line-height:1;filter:drop-shadow(0 0 12px rgba(255,182,80,.9)) drop-shadow(0 0 30px rgba(73,165,255,.7));animation:rocketAcross 2.2s cubic-bezier(.15,.68,.28,1) both}
   .fx-rocket:before{content:"";position:absolute;z-index:-1;left:-175%;top:55%;width:clamp(120px,25vw,280px);height:13px;transform:translateY(-50%);border-radius:99px;background:linear-gradient(90deg,transparent,rgba(80,169,255,.08),rgba(113,207,255,.72),#fff2be);filter:blur(5px)}
   .fx-star-trail{position:absolute;left:var(--x);top:var(--y);width:var(--size);height:var(--size);border-radius:50%;background:#fff8cb;box-shadow:0 0 10px 3px rgba(120,195,255,.75);opacity:0;animation:rocketStar 1.3s ease-out var(--delay) both}
-  .badge-ring.is-struck{animation:electricRing .8s ease-out!important}
-  @keyframes lightningFlash{0%,100%{opacity:0}7%{opacity:.9}16%{opacity:.18}24%{opacity:.74}40%{opacity:0}}
-  @keyframes boltDraw{0%{stroke-dashoffset:1800;opacity:0}12%{opacity:1}100%{stroke-dashoffset:0;opacity:1}}
-  @keyframes lightningImpact{0%{opacity:0;transform:translate(-50%,-50%) scale(.2)}28%{opacity:1}100%{opacity:0;transform:translate(-50%,-50%) scale(16)}}
   @keyframes fireScreenGlow{0%{opacity:0}25%{opacity:1}100%{opacity:0}}
   @keyframes fireGlow{0%{opacity:0;transform:scale(.7)}25%{opacity:1}100%{opacity:.15;transform:scale(1.25)}}
   @keyframes fireRise{0%{opacity:0;transform:translate3d(0,12vh,0) rotate(var(--tilt)) scale(.55,.7)}18%{opacity:.95}68%{opacity:.86}100%{opacity:0;transform:translate3d(var(--drift),-105vh,0) rotate(calc(var(--tilt) * -1)) scale(1.08,.9)}}
@@ -440,7 +432,6 @@
   .checkin-fx.fx-dragon:before{background:radial-gradient(ellipse at 48% 48%,rgba(255,105,35,.23),transparent 58%);animation:fireScreenGlow 2.4s ease-out both}
   .fx-dragon-beast,.fx-tiger-beast{position:absolute;left:-25vw;top:38%;font-size:clamp(95px,17vw,190px);line-height:1;filter:drop-shadow(0 10px 24px rgba(255,140,55,.62));animation:beastFlight 2.25s cubic-bezier(.16,.66,.25,1) both}
   .fx-dragon-beast{font-size:clamp(110px,19vw,220px);filter:drop-shadow(0 10px 25px rgba(255,91,34,.7))}
-  .checkin-fx.fx-tiger:before{background:repeating-linear-gradient(130deg,transparent 0 70px,rgba(255,147,38,.08) 72px 84px);animation:lightningFlash 1.4s ease-out both}
   .fx-paw{position:absolute;left:var(--x);top:var(--y);font-size:var(--size);opacity:0;filter:drop-shadow(0 0 10px rgba(255,175,74,.72));animation:pawStamp 1.2s cubic-bezier(.16,.8,.25,1.2) var(--delay) both}
   .checkin-fx.fx-cosmos:before{background:radial-gradient(circle at 50% 50%,rgba(119,93,220,.23),rgba(17,18,57,.28) 55%,transparent 80%);animation:cosmosGlow 2.5s ease-out both}
   .fx-nebula{position:absolute;inset:-25%;background:conic-gradient(from 0deg,transparent,rgba(83,134,255,.13),rgba(199,110,255,.2),transparent,rgba(73,222,222,.13),transparent);filter:blur(24px);animation:nebulaSpin 4s linear both}
@@ -770,10 +761,6 @@
   @keyframes sceneReveal{from{opacity:0}to{opacity:.96}}
   @keyframes sceneDrift{0%{transform:scale(1.04)}100%{transform:scale(1.17) translate3d(-1.5%,-.5%,0)}}
   .checkin-fx.fx-rain .fx-scene-image,
-  .checkin-fx.fx-lightning .fx-scene-image{
-    filter:saturate(1.2) contrast(1.18) brightness(.84)!important;
-    animation:sceneReveal .65s ease-out both,stormCamera 4.1s ease-in-out .65s both;
-  }
   @keyframes stormCamera{0%{transform:scale(1.05) translateY(0)}55%{transform:scale(1.16) translateY(-1.2%)}100%{transform:scale(1.12) translateY(.5%)}}
   .checkin-fx.fx-rain .fx-rain-drop{width:3px;box-shadow:0 0 9px rgba(164,220,255,.8);opacity:.9}
   .checkin-fx.fx-rain .fx-rain-ripple{border-color:rgba(220,245,255,.84);border-width:2px}
@@ -939,7 +926,7 @@
   .hero{gap:22px}
   .hero-copy,.streak-card,.panel,.stat,.settings-card,.custom-event,
   .reward-result,.answer,.result,.reward-card,.topic-challenge-panel,
-  .challenge-empty,.challenge-result,.world-preview-tools,
+  .challenge-empty,.challenge-result,
   .connection-banner,.topnote,.nav{
     background:rgba(7,14,31,.76)!important;
     border:1px solid rgba(170,199,255,.24)!important;
@@ -1039,7 +1026,7 @@
   }
 
 
-  /* v1.0.24 — immersive idle study worlds */
+  /* v1.0.25 — immersive idle study worlds */
   .idle-sanctuary[hidden]{display:none!important}
   .idle-sanctuary{
     position:fixed;inset:0;z-index:9997;display:grid;place-items:center;overflow:hidden;
@@ -1171,7 +1158,7 @@
   }
 
 
-  /* v1.0.24 — cinematic welcome lobby, scenery-first world cards */
+  /* v1.0.25 — cinematic welcome lobby, scenery-first world cards */
   body.idle-sanctuary-open .shell{visibility:hidden!important}
   .idle-hud{display:flex;flex-direction:column;align-items:center;gap:0}
   .idle-scene-caption{max-width:780px;text-shadow:0 5px 34px rgba(0,0,0,.72)}
@@ -1265,7 +1252,7 @@
   }
 
 
-  /* v1.0.24 — sharper landscape photography and rest control */
+  /* v1.0.25 — sharper landscape photography and rest control */
   .idle-scene-media{background:#071126}
   .idle-scene-media img{
     filter:none!important;
@@ -1308,6 +1295,51 @@
     .rest-mode-button .rest-icon{font-size:14px}
   }
 
+
+  /* v1.0.25 — anime ambience, faster lounge rotation and lighter glass panels */
+  body{
+    background-image:
+      linear-gradient(90deg,rgba(4,8,23,.28) 0%,rgba(4,9,25,.16) 46%,rgba(4,8,22,.12) 100%),
+      linear-gradient(180deg,rgba(3,7,20,.08) 0%,rgba(3,8,22,.08) 47%,rgba(3,8,22,.42) 100%),
+      url("https://img.goodfon.com/original/3072x1920/9/d1/ai-art-ii-art-iskustvennyi-intellekt-neiroseti-stability-ai.jpg")!important;
+    background-position:center,center,center 48%!important;
+    background-size:100% 100%,100% 100%,cover!important;
+    background-attachment:scroll,scroll,fixed!important;
+  }
+  .hero-copy,.streak-card,.panel,.stat,.settings-card,.custom-event,
+  .reward-result,.answer,.result,.reward-card,.topic-challenge-panel,
+  .challenge-empty,.challenge-result,.connection-banner,.topnote,.nav{
+    background:rgba(5,12,28,.48)!important;
+    border-color:rgba(178,205,255,.22)!important;
+    box-shadow:0 14px 38px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.07)!important;
+    -webkit-backdrop-filter:blur(6px) saturate(128%)!important;
+    backdrop-filter:blur(6px) saturate(128%)!important;
+  }
+  .hero-copy.daily-themed{
+    background:linear-gradient(128deg,rgba(7,14,31,.54),rgba(11,21,43,.36))!important;
+    border-color:rgba(177,204,255,.27)!important;
+  }
+  .streak-card.daily-themed{
+    background:linear-gradient(155deg,rgba(11,20,42,.56),rgba(7,14,31,.4))!important;
+    border-color:rgba(177,204,255,.27)!important;
+  }
+  .nav{background:rgba(6,13,29,.57)!important}
+  .connection-banner,.topnote{background:rgba(7,14,31,.48)!important}
+  .idle-scene-media img{
+    filter:none!important;
+    animation:idleCameraDrift 28s ease-in-out infinite alternate;
+  }
+  @keyframes idleCameraDrift{
+    0%{transform:scale(1.004) translate3d(0,0,0)}
+    100%{transform:scale(1.045) translate3d(-.35%,-.2%,0)}
+  }
+  .idle-vignette{
+    background:linear-gradient(180deg,rgba(3,8,20,.02) 0%,rgba(3,8,20,.02) 58%,rgba(3,8,20,.17) 100%);
+  }
+  .idle-scene-caption{text-shadow:0 3px 18px rgba(0,0,0,.48)}
+  .idle-scene-subtitle{text-shadow:0 2px 12px rgba(0,0,0,.52)}
+  .idle-enter-btn{backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
+
 </style>
 </head>
 <body>
@@ -1332,15 +1364,15 @@
     <div class="brand"><span class="brandmark">✦</span><span>STUDY STREAK</span></div>
     <div class="topbar-actions">
       <div class="topnote">Học đều · Nghỉ hợp lý · Tiến bộ bền vững</div>
-      <button type="button" class="rest-mode-button" id="restModeBtn" aria-label="Nghỉ ngơi và trở về màn hình chào">
-        <span class="rest-icon" aria-hidden="true">☾</span><span>Nghỉ ngơi</span>
+      <button type="button" class="rest-mode-button" id="restModeBtn" aria-label="Ngắm cảnh và trở về màn hình chào">
+        <span class="rest-icon" aria-hidden="true">✦</span><span>Ngắm cảnh</span>
       </button>
     </div>
   </header>
 
   <div class="connection-banner">
     <span class="connection-state"><i class="connection-dot" id="networkDot"></i><span id="networkLabel">Đang kiểm tra kết nối…</span></span>
-    <span id="appVersionLabel">Study Streak Online · v1.0.24</span>
+    <span id="appVersionLabel">Study Streak Online · v1.0.25</span>
   </div>
   <div class="update-banner" id="updateBanner" role="status">
     <span>✨ Có phiên bản Study Streak mới. Dữ liệu học tập của bạn vẫn được giữ nguyên.</span>
@@ -1384,18 +1416,6 @@
       <div class="streak-sub" id="badgeCaption">Bấm điểm danh để bắt đầu chuỗi!</div>
       <button type="button" class="btn btn-primary checkin-button" id="checkinBtn">🔥 Điểm danh hôm nay</button>
       <div class="checkin-hint" id="checkinHint">Bạn chủ động bấm một lần mỗi ngày để ghi nhận streak.</div>
-      <div class="world-preview-tools" id="worldPreviewTools">
-        <div class="world-preview-heading">
-          <span>✨ XEM TRƯỚC THẾ GIỚI</span>
-          <span class="world-preview-note">Không ảnh hưởng streak</span>
-        </div>
-        <div class="world-preview-actions">
-          <button type="button" id="worldPreviewNext">🌌 Thế giới tiếp theo</button>
-          <button type="button" id="worldPreviewEffect">🎬 Thử hoạt ảnh</button>
-          <button type="button" id="worldPreviewToday" hidden>↩ Hôm nay</button>
-        </div>
-        <div class="world-preview-status" id="worldPreviewStatus" aria-live="polite">Bạn có thể xem thử 31 thế giới và 13 hiệu ứng bất cứ lúc nào.</div>
-      </div>
       <div class="celebration-layer" id="celebrationLayer" aria-hidden="true"></div>
     </div>
   </section>
@@ -1720,7 +1740,7 @@
   <div class="checkin-fx" id="checkinFx" aria-hidden="true"></div>
 
   <div class="schedule-toast" id="scheduleToast" role="alert" aria-live="assertive"><button type="button" id="closeScheduleToast" aria-label="Đóng">×</button><strong id="toastTitle">Đến giờ học rồi!</strong><span id="toastText"></span></div>
-  <footer class="footer"><span>Study Streak Online · v1.0.24 · PWA offline-first</span><span>Ảnh chụp có nguồn và giấy phép · <a href="./ASSET-CREDITS.html" target="_blank" rel="noopener">Nguồn ảnh</a></span><span>Streak và lịch lưu cục bộ; đồng bộ đám mây là tùy chọn.</span></footer>
+  <footer class="footer"><span>Study Streak Online · v1.0.25 · PWA offline-first</span><span>Ảnh chụp có nguồn và giấy phép · <a href="./ASSET-CREDITS.html" target="_blank" rel="noopener">Nguồn ảnh</a></span><span>Streak và lịch lưu cục bộ; đồng bộ đám mây là tùy chọn.</span></footer>
 </div>
 
 <script>
@@ -1730,7 +1750,7 @@
   const CLOUD_CONFIG_KEY = 'study-streak-cloud-config-v1';
   const CLOUD_SESSION_KEY = 'study-streak-cloud-session-v1';
   const CLOUD_LINKED_PREFIX = 'study-streak-cloud-linked-v1:';
-  const APP_VERSION = '1.0.24';
+  const APP_VERSION = '1.0.25';
   let cloudSession = null;
   let cloudConfig = null;
   let cloudReady = false;
@@ -1779,39 +1799,49 @@
     {id:'coral',name:'Ngày San Hô',short:'NGÀY SAN HÔ',title:'RỰC RỠ TỪ NHỮNG ĐIỀU NHỎ',icon:'🪸',motif:'✿',a:'#e78d79',b:'#ffe0c7',c:'#59a9af',ink:'#995b4f',wash:'#fff1ed',soft:'#f7d6cd',glow:'rgba(229,137,122,.3)',border:'rgba(217,124,107,.35)',shadow:'rgba(199,104,91,.28)'}
   ];
   const PHOTO_ART = {
-    butterfly:'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Butterfly_on_flower_macro.jpg/960px-Butterfly_on_flower_macro.jpg',
-    tiger:'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Siberian_Tiger_enjoying_snow_64.jpg/1280px-Siberian_Tiger_enjoying_snow_64.jpg',
-    bird:'https://images.unsplash.com/photo-1557401622-cfc0aa5d146c?auto=format&fit=crop&fm=jpg&ixid=NHwxMjA3fDA%3D&ixlib=rb-4.1.0&q=80&w=1800',
-    city:'https://wallpaperbat.com/img/61413238-cyberpunk-neon-city-2077-game-car-hd.jpg',
-    futureCity:'https://images.pexels.com/photos/33175694/pexels-photo-33175694.jpeg?auto=compress&cs=tinysrgb&w=2400',
-    rain:'https://scitechdaily.com/images/Stormy-Rain-Lake.jpg',
+    animeStudy:'https://aiwallpaperarts.com/static/images/wallpapers/original/3015213.jpg',
+    animeRooftop:'https://aiwallpaperarts.com/static/images/wallpapers/original/3028394.jpg',
+    animeMegacity:'https://img.goodfon.com/original/3072x1920/9/d1/ai-art-ii-art-iskustvennyi-intellekt-neiroseti-stability-ai.jpg',
+    cyberCity:'https://www.pixiewall.com/content/wallpapers/medium/44/pixiewall-lpo0af.jpg',
+    cosmicLake:'https://images.alphacoders.com/699/thumb-1920-699287.jpg',
+    starReflection:'https://images6.alphacoders.com/792/792513.jpg',
+    sakuraMoon:'https://images5.alphacoders.com/864/thumb-1920-864438.jpg',
+    sakuraLake:'https://image.cdn2.seaart.ai/2023-06-25/38265412042821/bc5cf22265a07dc831b767770101ca172bbf9ff2_high.webp',
+    moonSea:'https://images.wallpapersden.com/image/download/5k-anime-girl-watching-moon_bmVrbWmUmZqaraWkpJRqZmdlrWdta24.jpg',
+    animeRain:'https://media.easy-peasy.ai/2877aa15-fd84-4eb1-b489-905945c8ae8d/7b97bf59-3762-4361-ae78-e14cbdf895e1.png',
+    butterfly:'https://aiwallpaperarts.com/static/images/wallpapers/original/3015213.jpg',
+    tiger:'https://images.alphacoders.com/699/thumb-1920-699287.jpg',
+    bird:'https://img.goodfon.com/original/3072x1920/9/d1/ai-art-ii-art-iskustvennyi-intellekt-neiroseti-stability-ai.jpg',
+    city:'https://img.goodfon.com/original/3072x1920/9/d1/ai-art-ii-art-iskustvennyi-intellekt-neiroseti-stability-ai.jpg',
+    futureCity:'https://www.pixiewall.com/content/wallpapers/medium/44/pixiewall-lpo0af.jpg',
+    rain:'https://media.easy-peasy.ai/2877aa15-fd84-4eb1-b489-905945c8ae8d/7b97bf59-3762-4361-ae78-e14cbdf895e1.png',
     volcano:'https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/media/images/P1080248.JPG',
-    rocket:'https://live.staticflickr.com/65535/52503608660_599d100890_b.jpg',
-    galaxy:'https://images.unsplash.com/photo-1781099999671-08a6de4f36df?auto=format&fit=crop&fm=jpg&ixid=M3wxMjA3fDB8MHxwcm9maWxlLXBhZ2V8N3x8fGVufDB8fHx8fA%3D%3D&ixlib=rb-4.1.0&q=60&w=3000',
-    nightLake:'https://images.pexels.com/photos/14068837/pexels-photo-14068837.jpeg?auto=compress&cs=tinysrgb&w=2400',
-    starLake:'https://alphauniverseglobal.media.zestyio.com/Alpha-Universe-First-Shots-Nate-Luebbe-DSC6162.jpg',
-    blossom:'https://images.pexels.com/photos/31486428/pexels-photo-31486428.jpeg?auto=compress&cs=tinysrgb&w=2560',
-    bamboo:'https://images.pexels.com/photos/38944340/pexels-photo-38944340/free-photo-of-serene-bamboo-forest-with-sunlight-filtering-through.jpeg?auto=compress&dpr=1&h=750&w=1260',
-    rainbow:'https://images.unsplash.com/photo-1747985323857-5c1c16b2ac47?auto=format&fit=crop&fm=jpg&ixid=M3wxMjA3fDB8MHxwaG90by1yZWxhdGVkfDE4fHx8ZW58MHx8fHx8&ixlib=rb-4.1.0&q=80&w=1800',
-    mountain:'https://images.unsplash.com/photo-1598100931785-34ea74d5ee4a?auto=format&fit=crop&fm=jpg&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&ixlib=rb-4.1.0&q=80&w=1800',
-    sunrise:'https://images.pexels.com/photos/31469971/pexels-photo-31469971/free-photo-of-serene-mountain-landscape-at-sunrise.jpeg?auto=compress&dpr=1&h=750&w=1260',
-    ocean:'https://images.pexels.com/photos/10731781/pexels-photo-10731781.jpeg?auto=compress&dpr=1&h=750&w=1260',
-    dragon:'https://cdn.pixabay.com/photo/2021/05/15/12/10/dragon-6255651_1280.jpg',
-    anime:'./assets/checkin/anime-sky-world.svg',
-    cute:'./assets/checkin/cute-moon-garden.svg'
+    rocket:'https://img.goodfon.com/original/3072x1920/9/d1/ai-art-ii-art-iskustvennyi-intellekt-neiroseti-stability-ai.jpg',
+    galaxy:'https://images6.alphacoders.com/792/792513.jpg',
+    nightLake:'https://images.alphacoders.com/699/thumb-1920-699287.jpg',
+    starLake:'https://images.alphacoders.com/699/thumb-1920-699287.jpg',
+    blossom:'https://images5.alphacoders.com/864/thumb-1920-864438.jpg',
+    bamboo:'https://aiwallpaperarts.com/static/images/wallpapers/original/3015213.jpg',
+    rainbow:'https://images6.alphacoders.com/792/792513.jpg',
+    mountain:'https://images.alphacoders.com/699/thumb-1920-699287.jpg',
+    sunrise:'https://img.goodfon.com/original/3072x1920/9/d1/ai-art-ii-art-iskustvennyi-intellekt-neiroseti-stability-ai.jpg',
+    ocean:'https://images.wallpapersden.com/image/download/5k-anime-girl-watching-moon_bmVrbWmUmZqaraWkpJRqZmdlrWdta24.jpg',
+    dragon:'https://images6.alphacoders.com/792/792513.jpg',
+    anime:'https://aiwallpaperarts.com/static/images/wallpapers/original/3015213.jpg',
+    cute:'https://images5.alphacoders.com/864/thumb-1920-864438.jpg'
   };
   const THEME_ART = {
-    tiger:PHOTO_ART.mountain,dragon:PHOTO_ART.anime,mouse:PHOTO_ART.rain,
-    fire:PHOTO_ART.volcano,rain:PHOTO_ART.rain,storm:PHOTO_ART.futureCity,
-    ocean:PHOTO_ART.ocean,forest:PHOTO_ART.bamboo,galaxy:PHOTO_ART.starLake,
-    phoenix:PHOTO_ART.sunrise,snow:PHOTO_ART.nightLake,flower:PHOTO_ART.blossom,
-    lion:PHOTO_ART.sunrise,moon:PHOTO_ART.nightLake,butterfly:PHOTO_ART.blossom,
-    comet:PHOTO_ART.galaxy,mountain:PHOTO_ART.mountain,bamboo:PHOTO_ART.bamboo,
-    rainbow:PHOTO_ART.ocean,sunrise:PHOTO_ART.sunrise,owl:PHOTO_ART.starLake,
-    fox:PHOTO_ART.bamboo,wolf:PHOTO_ART.nightLake,eagle:PHOTO_ART.futureCity,
-    panda:PHOTO_ART.bamboo,turtle:PHOTO_ART.rain,horse:PHOTO_ART.sunrise,
-    elephant:PHOTO_ART.mountain,volcano:PHOTO_ART.volcano,desert:PHOTO_ART.sunrise,
-    coral:PHOTO_ART.ocean
+    tiger:PHOTO_ART.animeMegacity,dragon:PHOTO_ART.cosmicLake,mouse:PHOTO_ART.animeStudy,
+    fire:PHOTO_ART.animeMegacity,rain:PHOTO_ART.animeRain,storm:PHOTO_ART.cyberCity,
+    ocean:PHOTO_ART.moonSea,forest:PHOTO_ART.sakuraMoon,galaxy:PHOTO_ART.starReflection,
+    phoenix:PHOTO_ART.animeMegacity,snow:PHOTO_ART.cosmicLake,flower:PHOTO_ART.sakuraMoon,
+    lion:PHOTO_ART.animeMegacity,moon:PHOTO_ART.starReflection,butterfly:PHOTO_ART.sakuraMoon,
+    comet:PHOTO_ART.cosmicLake,mountain:PHOTO_ART.starReflection,bamboo:PHOTO_ART.animeStudy,
+    rainbow:PHOTO_ART.sakuraLake,sunrise:PHOTO_ART.animeMegacity,owl:PHOTO_ART.animeStudy,
+    fox:PHOTO_ART.cyberCity,wolf:PHOTO_ART.cosmicLake,eagle:PHOTO_ART.animeMegacity,
+    panda:PHOTO_ART.sakuraMoon,turtle:PHOTO_ART.starReflection,horse:PHOTO_ART.cyberCity,
+    elephant:PHOTO_ART.cosmicLake,volcano:PHOTO_ART.animeMegacity,desert:PHOTO_ART.moonSea,
+    coral:PHOTO_ART.sakuraLake
   };
   const THEME_ART_FALLBACK = {
     tiger:'./assets/checkin/anime-sky-world.svg',dragon:'./assets/checkin/anime-sky-world.svg',
@@ -2159,14 +2189,14 @@
   })();
 
   const CHECKIN_FX_ART = {
-    lightning:PHOTO_ART.rain,fire:PHOTO_ART.volcano,rocket:PHOTO_ART.rocket,
+    fire:PHOTO_ART.volcano,rocket:PHOTO_ART.rocket,
     rain:PHOTO_ART.rain,dragon:PHOTO_ART.dragon,tiger:PHOTO_ART.tiger,
     cosmos:PHOTO_ART.galaxy,wave:PHOTO_ART.rainbow,petals:PHOTO_ART.blossom,
     butterfly:PHOTO_ART.butterfly,bird:PHOTO_ART.bird,anime:PHOTO_ART.mountain,
     cute:PHOTO_ART.blossom
   };
   const CHECKIN_FX_FALLBACK = {
-    lightning:'./assets/checkin/rain-storm.svg',fire:'./assets/checkin/volcano.svg',
+    fire:'./assets/checkin/volcano.svg',
     rocket:'./assets/checkin/bird-flight.svg',rain:'./assets/checkin/rain-storm.svg',
     dragon:'./assets/checkin/dragon-glide.svg',tiger:'./assets/checkin/anime-sky-world.svg',
     cosmos:'./assets/checkin/galaxy-dream.svg',wave:'./assets/checkin/anime-sky-world.svg',
@@ -2192,7 +2222,6 @@
       layer.className = 'checkin-fx';
       layer.replaceChildren();
     }
-    $('badgeRing').classList.remove('is-struck');
   }
 
   function playCheckInFX(effect, themeOverride = null) {
@@ -2219,17 +2248,8 @@
     sceneImage.src=CHECKIN_FX_ART[effect]||theme.art;
     layer.append(sceneImage);
 
-    if (effect === 'lightning') {
-      const svgNS = 'http://www.w3.org/2000/svg';
-      const svg = document.createElementNS(svgNS, 'svg');
-      svg.setAttribute('viewBox', '0 0 300 900');
-      svg.setAttribute('preserveAspectRatio', 'none');
-      svg.classList.add('fx-bolt');
-      svg.innerHTML = '<path class="fx-bolt-halo" d="M202 -25 L166 108 L213 158 L133 282 L194 329 L91 508 L145 545 L68 704"/><path class="fx-bolt-main" d="M202 -25 L166 108 L213 158 L133 282 L194 329 L91 508 L145 545 L68 704"/><path class="fx-bolt-branch" d="M166 108 L92 180 L126 221"/><path class="fx-bolt-branch" d="M194 329 L260 392 L218 430"/>';
-      layer.append(svg);
-      const impact=document.createElement('span');impact.className='fx-impact';layer.append(impact);
-      const ring=$('badgeRing');ring.classList.remove('is-struck');void ring.offsetWidth;ring.classList.add('is-struck');
-    } else if (effect === 'fire') {
+    if (effect === 'fire') {
+
       const glow=document.createElement('span');glow.className='fx-fire-glow';layer.append(glow);
       const shockwave=document.createElement('span');shockwave.className='fx-eruption-wave';layer.append(shockwave);
       const lavaFlow=document.createElement('span');lavaFlow.className='fx-lava-flow';layer.append(lavaFlow);
@@ -2330,48 +2350,6 @@
     checkInFxTimer=window.setTimeout(stopCheckInFX,duration);
   }
 
-  let previewThemeOffset = 0;
-  let previewEffectIndex = 0;
-  const PREVIEW_EFFECT_NAMES = {
-    lightning:'Sấm sét',fire:'Núi lửa phun trào',rocket:'Tên lửa',rain:'Mưa rơi',
-    dragon:'Rồng uốn lượn',tiger:'Hổ bứt phá',cosmos:'Ngân hà',wave:'Sóng lớn',
-    petals:'Hoa bay trong gió',butterfly:'Bướm vỗ cánh',bird:'Chim đang bay',
-    anime:'Anime giữa biển mây',cute:'Khu vườn trăng cute'
-  };
-  function setWorldPreview(offset) {
-    previewThemeOffset=((offset%DAY_THEMES.length)+DAY_THEMES.length)%DAY_THEMES.length;
-    const previewISO=shiftISO(today,previewThemeOffset);
-    const theme=renderDailyTheme(previewISO);
-    $('worldPreviewToday').hidden=previewThemeOffset===0;
-    $('worldPreviewStatus').textContent=previewThemeOffset===0
-      ? 'Đang hiển thị thế giới hôm nay. Bạn có thể tiếp tục xem các ngày khác.'
-      : 'Đang xem thử '+theme.name+' · Chỉ đổi hình ảnh và màu sắc, không ghi nhận điểm danh.';
-  }
-  function resetWorldPreview() {
-    previewThemeOffset=0;
-    stopCheckInFX();
-    renderDailyTheme(today);
-    $('worldPreviewToday').hidden=true;
-    $('worldPreviewStatus').textContent='Đã trở về thế giới hôm nay. Streak và lịch điểm danh không bị thay đổi.';
-  }
-  $('worldPreviewNext').addEventListener('click',()=>{
-    setWorldPreview(previewThemeOffset+1);
-  });
-  $('worldPreviewToday').addEventListener('click',resetWorldPreview);
-  $('worldPreviewEffect').addEventListener('click',()=>{
-    const effects=Object.keys(CHECKIN_FX_ART);
-    const effect=effects[previewEffectIndex%effects.length];
-    previewEffectIndex++;
-    const previewISO=shiftISO(today,previewThemeOffset);
-    const theme=getDailyTheme(previewISO).theme;
-    if(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches){
-      $('worldPreviewStatus').textContent='Thiết bị đang bật chế độ giảm chuyển động; hãy tắt chế độ này để xem hoạt ảnh.';
-      return;
-    }
-    playCheckInFX(effect,theme);
-    $('worldPreviewStatus').textContent='Đang chạy thử: '+(PREVIEW_EFFECT_NAMES[effect]||effect)+' · Không ghi nhận điểm danh.';
-  });
-
   function closeCelebration() {
     stopCheckInFX();
     $('celebrationFlame').textContent = '🔥';
@@ -2384,7 +2362,6 @@
     const effect = chooseCheckInEffect();
     const {theme} = getDailyTheme(today);
     const effectInfo = {
-      lightning: 'SÉT ĐÁNH KÍCH HOẠT CHUỖI HỌC!',
       fire: 'BIỂN LỬA BÙNG CHÁY!',
       rocket: 'TÊN LỬA BỨT PHÁ TOÀN MÀN HÌNH!',
       rain: 'CƠN MƯA ÁNH SÁNG TRÀN QUA MÀN HÌNH!',
@@ -2469,7 +2446,6 @@
   });
 
   function checkInToday() {
-    if(previewThemeOffset!==0)resetWorldPreview();
     today = todayISO();
     if (state.lastDate === today) {
       renderStreak();
@@ -2506,41 +2482,30 @@
 
   // Màn hình thư giãn chỉ xuất hiện khi đang ở Tổng quan và không có tương tác 60 giây.
   const IDLE_SCENES = [
-    {title:'Thành phố neon nhìn từ sân thượng',subtitle:'Ngắm những tòa tháp tương lai và đường chân trời rực sáng.',src:PHOTO_ART.city,fallback:PHOTO_ART.futureCity,effect:'city'},
-    {title:'Vườn sakura bên hồ lúc hoàng hôn',subtitle:'Cầu gỗ, mặt hồ phản chiếu và cánh hoa hồng bay nhẹ.',src:PHOTO_ART.blossom,fallback:'./assets/checkin/anime-sky-world.svg',effect:'petals'},
-    {title:'Mưa rơi trên mặt hồ tĩnh lặng',subtitle:'Những vòng gợn lan trên mặt nước dưới màn mưa dịu.',src:PHOTO_ART.rain,fallback:PHOTO_ART.nightLake,effect:'rain'},
-    {title:'Dải Ngân Hà phản chiếu trên hồ núi',subtitle:'Bầu trời sao rõ nét và dãy núi soi bóng xuống làn nước.',src:PHOTO_ART.starLake,fallback:PHOTO_ART.galaxy,effect:'cosmos'},
-    {title:'Đô thị tương lai ánh xanh',subtitle:'Những tòa tháp hiện đại nối dài đến tận chân trời.',src:PHOTO_ART.futureCity,fallback:PHOTO_ART.city,effect:'city'},
-    {title:'Biển mây lúc bình minh',subtitle:'Ánh nắng đầu ngày len qua những tầng mây trên đỉnh núi.',src:PHOTO_ART.sunrise,fallback:'./assets/checkin/anime-sky-world.svg',effect:'mist'},
-    {title:'Lối nhỏ trong rừng tre',subtitle:'Ánh nắng lọt qua tán lá, mọi thứ chậm lại và dịu hơn.',src:PHOTO_ART.bamboo,fallback:'./assets/checkin/blossom-wind.svg',effect:'fireflies'},
-    {title:'Mặt hồ xanh dưới trời đêm',subtitle:'Ánh đèn xa phản chiếu trên mặt hồ phẳng lặng.',src:PHOTO_ART.nightLake,fallback:PHOTO_ART.starLake,effect:'mist'},
-    {title:'Bầu trời anime giữa biển mây',subtitle:'Một góc nhìn nhỏ bé trước thế giới rộng lớn và thơ mộng.',src:PHOTO_ART.anime,fallback:'./assets/checkin/cute-moon-garden.svg',effect:'dream'},
-    {title:'Bờ biển lúc hoàng hôn',subtitle:'Sóng nhẹ chạm bờ dưới bầu trời tím xanh.',src:PHOTO_ART.ocean,fallback:PHOTO_ART.rainbow,effect:'mist'},
-    {title:'Khoảng lặng bên hồ',subtitle:'Mặt hồ phẳng lặng, sương mỏng và rừng cây phía xa.',src:PHOTO_ART.mountain,fallback:PHOTO_ART.nightLake,effect:'mist'}
+    {title:'Góc học tập giữa thành phố sao',subtitle:'Một căn phòng ấm áp, ngoài cửa sổ là hàng nghìn ánh đèn đô thị.',src:PHOTO_ART.animeStudy,fallback:PHOTO_ART.animeMegacity,effect:'dream'},
+    {title:'Một mình trên mái nhà tương lai',subtitle:'Ngắm siêu đô thị neon dưới vầng trăng xanh tím.',src:PHOTO_ART.animeRooftop,fallback:PHOTO_ART.cyberCity,effect:'city'},
+    {title:'Đại đô thị neon bất tận',subtitle:'Những tòa tháp ánh sáng nối dài đến tận chân trời.',src:PHOTO_ART.animeMegacity,fallback:PHOTO_ART.animeRooftop,effect:'city'},
+    {title:'Dải ngân hà trên mặt hồ',subtitle:'Bầu trời sao lấp lánh phản chiếu xuống mặt nước tĩnh lặng.',src:PHOTO_ART.cosmicLake,fallback:PHOTO_ART.starReflection,effect:'cosmos'},
+    {title:'Sakura dưới trăng tím',subtitle:'Cây hoa anh đào và mặt nước phản chiếu ánh trăng mộng mơ.',src:PHOTO_ART.sakuraMoon,fallback:PHOTO_ART.sakuraLake,effect:'petals'},
+    {title:'Biển đêm và ánh trăng',subtitle:'Một bóng người nhỏ trước đại dương và vầng trăng khổng lồ.',src:PHOTO_ART.moonSea,fallback:PHOTO_ART.cosmicLake,effect:'mist'},
+    {title:'Mưa đêm bên cửa sổ',subtitle:'Ngồi tựa bên khung cửa, nhìn thành phố mưa sáng dịu phía xa.',src:PHOTO_ART.animeRain,fallback:PHOTO_ART.animeStudy,effect:'rain'},
+    {title:'Thành phố xanh giữa trời sao',subtitle:'Đường chân trời tương lai lung linh dưới bầu trời đêm.',src:PHOTO_ART.cyberCity,fallback:PHOTO_ART.animeMegacity,effect:'city'},
+    {title:'Biển trời vũ trụ',subtitle:'Những dải sao và mây tím trải dài trên mặt nước như một giấc mơ.',src:PHOTO_ART.starReflection,fallback:PHOTO_ART.cosmicLake,effect:'cosmos'},
+    {title:'Khoảng lặng để bắt đầu',subtitle:'Một góc học tập yên tĩnh nhìn ra thế giới hiện đại rộng lớn.',src:PHOTO_ART.animeStudy,fallback:PHOTO_ART.animeRooftop,effect:'dream'}
   ];
-  const IDLE_DELAY_MS = 60000;
-  const IDLE_SCENE_INTERVAL_MS = 26000;
-  let idleTimer = 0;
-  let idleRotateTimer = 0;
-  let idleIsActive = false;
-  let idleSceneIndex = 0;
-  let idleVisibleSlot = null;
-  let idleSceneToken = 0;
-
+  const IDLE_DELAY_MS = 30000;
+  const IDLE_SCENE_INTERVAL_MS = 12000;
   function canStartIdleSanctuary() {
     const shell = document.querySelector('.shell');
     const hasActiveView = !!document.querySelector('.view.active');
     const modal = $('celebrationModal');
     const effectLayer = $('checkinFx');
-    const active = document.activeElement;
-    const isTyping = active && (['INPUT','TEXTAREA','SELECT'].includes(active.tagName) || active.isContentEditable);
     return !idleIsActive &&
       !document.hidden &&
       !!shell && hasActiveView &&
       (!modal || modal.hidden) &&
       (!effectLayer || !effectLayer.classList.contains('active')) &&
-      !document.body.classList.contains('celebration-open') &&
-      !isTyping;
+      !document.body.classList.contains('celebration-open');
   }
 
   function renderIdleParticles(effect) {
