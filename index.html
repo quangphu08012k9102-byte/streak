@@ -475,7 +475,7 @@
 
   <div class="connection-banner">
     <span class="connection-state"><i class="connection-dot" id="networkDot"></i><span id="networkLabel">Đang kiểm tra kết nối…</span></span>
-    <span id="appVersionLabel">Study Streak Online · v1.0.10</span>
+    <span id="appVersionLabel">Study Streak Online · v1.0.11</span>
   </div>
   <div class="update-banner" id="updateBanner" role="status">
     <span>✨ Có phiên bản Study Streak mới. Dữ liệu học tập của bạn vẫn được giữ nguyên.</span>
@@ -590,6 +590,7 @@
               <option value="life">Quiz vui đời sống</option>
               <option value="study">Thử thách theo môn đã chọn</option>
               <option value="brain">Toán khó & câu đố hack não</option>
+              <option value="trap">Bẫy thực tế & suy luận đời thường</option>
             </select>
           </div>
           <button class="btn btn-primary" id="randomBtn" disabled>🎲 Random cho tôi</button>
@@ -715,6 +716,7 @@
               <option value="optimization">Bài toán tối ưu</option>
               <option value="number">Số học & tổ hợp</option>
               <option value="logic">Logic & hack não</option>
+              <option value="practical">Bẫy thực tế & suy luận đời thường</option>
             </select>
           </div>
           <div class="field">
@@ -755,7 +757,7 @@
         <p class="panel-intro">Có thể chọn quiz đời sống hoặc câu hỏi lớp 12 theo môn đang chọn. Mỗi lượt chỉ một câu, kèm giải thích ngắn.</p>
         <div class="random-controls">
           <div class="field"><label for="quizMode">Chủ đề quiz</label>
-            <select id="quizMode"><option value="selected">Theo môn đang chọn</option><option value="life">Kiến thức đời sống</option><option value="challenge">Toán khó & hack não</option><option value="all">Ngẫu nhiên</option></select>
+            <select id="quizMode"><option value="selected">Theo môn đang chọn</option><option value="life">Kiến thức đời sống</option><option value="challenge">Toán khó & hack não</option><option value="trap">Bẫy thực tế & suy luận đời thường</option><option value="all">Ngẫu nhiên</option></select>
           </div>
           <button class="btn btn-primary" id="newQuiz">Tạo câu hỏi</button>
         </div>
@@ -840,7 +842,7 @@
   <div class="checkin-fx" id="checkinFx" aria-hidden="true"></div>
 
   <div class="schedule-toast" id="scheduleToast" role="alert" aria-live="assertive"><button type="button" id="closeScheduleToast" aria-label="Đóng">×</button><strong id="toastTitle">Đến giờ học rồi!</strong><span id="toastText"></span></div>
-  <footer class="footer"><span>Study Streak Online · v1.0.10 · PWA offline-first</span><span>Streak và lịch lưu cục bộ; đồng bộ đám mây là tùy chọn.</span></footer>
+  <footer class="footer"><span>Study Streak Online · v1.0.11 · PWA offline-first</span><span>Streak và lịch lưu cục bộ; đồng bộ đám mây là tùy chọn.</span></footer>
 </div>
 
 <script>
@@ -850,7 +852,7 @@
   const CLOUD_CONFIG_KEY = 'study-streak-cloud-config-v1';
   const CLOUD_SESSION_KEY = 'study-streak-cloud-session-v1';
   const CLOUD_LINKED_PREFIX = 'study-streak-cloud-linked-v1:';
-  const APP_VERSION = '1.0.10';
+  const APP_VERSION = '1.0.11';
   let cloudSession = null;
   let cloudConfig = null;
   let cloudReady = false;
@@ -1763,6 +1765,25 @@
     {id:'l-liars-04',type:'challenge',subject:'math',domain:'logic',level:'advanced',tag:'LOGIC · MỆNH ĐỀ',title:'Một câu nói tự mâu thuẫn?',prompt:'A và B mỗi người hoặc luôn nói thật hoặc luôn nói dối. A nói: “Cả hai chúng tôi đều là người nói dối.” Kết luận nào chắc chắn đúng?',options:['A nói thật, B nói thật.','A nói thật, B nói dối.','A nói dối, B nói thật.','Cả A và B đều nói dối.'],correct:2,hint:'Giả sử phát biểu của A đúng rồi kiểm tra xem có mâu thuẫn với chính loại người của A không.',explain:'Nếu A nói thật thì mệnh đề “cả hai đều nói dối” khiến A vừa nói thật vừa nói dối, mâu thuẫn. Vậy A nói dối. Mệnh đề “cả hai đều nói dối” là sai, nên B nói thật.'}
   ];
   questionBank.push(...challengeBank);
+  const realWorldTrapBank = [
+    {id:'rt-discount-01',type:'challenge',subject:'math',domain:'practical',level:'advanced',tag:'BẪY THỰC TẾ · KHUYẾN MÃI',title:'Hai lần giảm giá có cộng thẳng không?',prompt:'Một chiếc balo niêm yết 1.000.000 đồng được giảm 20%, sau đó khách có thêm mã giảm 10% trên giá đã giảm. Số tiền cuối cùng phải trả là bao nhiêu?',options:['700.000 đồng','720.000 đồng','750.000 đồng','800.000 đồng'],correct:1,hint:'Hai mức giảm được tính lần lượt trên hai mức giá khác nhau, không cộng thành 30% ngay từ đầu.',explain:'Sau giảm 20%: 1.000.000 × 0,8 = 800.000 đồng. Mã 10% tiếp theo tính trên 800.000: còn 720.000 đồng. Bẫy là cộng 20% + 10% thành 30%; tổng mức giảm thực tế là 28% giá gốc.'},
+    {id:'rt-speed-02',type:'challenge',subject:'math',domain:'practical',level:'extreme',tag:'BẪY THỰC TẾ · TỐC ĐỘ',title:'Tốc độ trung bình không phải trung bình cộng',prompt:'Một người đi từ A đến B trên quãng đường 60 km với tốc độ 60 km/h, rồi quay về A đúng quãng đường đó với tốc độ 40 km/h. Tốc độ trung bình của cả chuyến đi là bao nhiêu?',options:['48 km/h','50 km/h','52 km/h','Không đủ dữ kiện'],correct:0,hint:'Hai chặng có cùng quãng đường, nhưng thời gian đi mỗi chặng khác nhau. Hãy lấy tổng quãng đường chia tổng thời gian.',explain:'Mỗi chặng dài 60 km. Thời gian đi: 60/60 = 1 giờ; thời gian về: 60/40 = 1,5 giờ. Tổng quãng đường 120 km, tổng thời gian 2,5 giờ, nên tốc độ trung bình là 120/2,5 = 48 km/h. Trung bình cộng (60+40)/2 = 50 là sai vì hai tốc độ không kéo dài trong cùng khoảng thời gian.'},
+    {id:'rt-price-03',type:'challenge',subject:'math',domain:'practical',level:'advanced',tag:'BẪY THỰC TẾ · GIÁ NIÊM YẾT',title:'Tăng rồi giảm cùng 20%',prompt:'Một món hàng giá 1.000.000 đồng. Cửa hàng tăng giá 20% rồi sau đó giảm 20% trên giá mới. Giá cuối cùng là bao nhiêu?',options:['800.000 đồng','960.000 đồng','1.000.000 đồng','1.040.000 đồng'],correct:1,hint:'Tính lần lượt từng bước: nhân giá gốc với 1,2 rồi với 0,8.',explain:'Giá sau khi tăng là 1.200.000 đồng. Giảm 20% trên giá này còn 960.000 đồng. Hai tỉ lệ bằng nhau nhưng áp dụng trên hai cơ sở khác nhau; kết quả thấp hơn giá gốc 4%.'},
+    {id:'rt-bogo-04',type:'challenge',subject:'math',domain:'practical',level:'advanced',tag:'BẪY THỰC TẾ · ƯU ĐÃI',title:'Mua một tặng nửa giá: giảm bao nhiêu phần trăm?',prompt:'Hai quyển vở cùng giá 20.000 đồng. Cửa hàng có chương trình: mua quyển thứ nhất giá đầy đủ, quyển thứ hai giảm 50%. So với mua hai quyển giá thường, bạn được giảm bao nhiêu phần trăm tổng hóa đơn?',options:['20%','25%','33,3%','50%'],correct:1,hint:'So sánh tổng giá thường của hai quyển với số tiền thực trả cho cả hai quyển.',explain:'Giá thường là 40.000 đồng. Khi khuyến mãi, bạn trả 20.000 + 10.000 = 30.000 đồng, tiết kiệm 10.000/40.000 = 25%. Bẫy là nghĩ giảm 50% cho một món đồng nghĩa cả hóa đơn giảm 50%.'},
+    {id:'rt-map-05',type:'challenge',subject:'math',domain:'practical',level:'advanced',tag:'BẪY THỰC TẾ · TỈ LỆ BẢN ĐỒ',title:'Đo trên bản đồ, đi ngoài thực tế',prompt:'Bản đồ có tỉ lệ 1 : 50.000. Khoảng cách đo được giữa hai địa điểm là 4 cm. Khoảng cách thực tế theo đường thẳng là bao nhiêu?',options:['200 m','2 km','20 km','200 km'],correct:1,hint:'Tỉ lệ 1 : 50.000 nghĩa là 1 cm trên bản đồ ứng với 50.000 cm ngoài thực tế. Đổi centimet sang kilomet.',explain:'4 × 50.000 = 200.000 cm = 2.000 m = 2 km. Bẫy thường gặp là quên đổi đơn vị centimet sang mét hoặc kilomet.'},
+    {id:'rt-tap-06',type:'challenge',subject:'math',domain:'practical',level:'extreme',tag:'BẪY THỰC TẾ · BỂ NƯỚC',title:'Vòi chảy và chỗ rò cùng hoạt động',prompt:'Một vòi có thể làm đầy bể trống trong 4 giờ. Một chỗ rò có thể làm cạn bể đầy trong 12 giờ. Nếu mở vòi và để chỗ rò hoạt động cùng lúc ngay từ đầu, bể sẽ đầy sau bao lâu?',options:['3 giờ','4 giờ','6 giờ','8 giờ'],correct:2,hint:'Trong mỗi giờ, vòi thêm 1/4 bể còn chỗ rò làm mất 1/12 bể. Tính tốc độ thay đổi ròng.',explain:'Tốc độ làm đầy ròng là 1/4 − 1/12 = 3/12 − 1/12 = 1/6 bể mỗi giờ. Vì vậy cần 6 giờ. Bẫy là cộng hai thời gian hoặc chỉ xét vòi mà quên lượng nước thất thoát.'},
+    {id:'rt-juice-07',type:'challenge',subject:'math',domain:'practical',level:'extreme',tag:'BẪY THỰC TẾ · PHA CHẾ',title:'Nồng độ sau khi rút bớt rồi thêm nước',prompt:'Có 1 lít nước chanh đồng nhất, trong đó phần nước cốt chiếm 40% thể tích. Bạn lấy ra 250 ml hỗn hợp rồi thêm lại đúng 250 ml nước lọc. Nồng độ nước cốt trong hỗn hợp mới là bao nhiêu?',options:['20%','25%','30%','35%'],correct:2,hint:'Phần hỗn hợp lấy ra cũng chứa nước cốt theo đúng nồng độ 40%. Hãy tính lượng nước cốt còn lại.',explain:'Ban đầu có 0,4 lít nước cốt. Lấy ra 0,25 lít hỗn hợp thì lấy đi 0,25 × 0,4 = 0,1 lít nước cốt. Còn 0,3 lít nước cốt trong tổng thể tích 1 lít sau khi thêm nước. Nồng độ mới là 30%. Bẫy là nghĩ chỉ thêm nước nhưng quên lượng nước cốt đã bị lấy ra cùng hỗn hợp.'},
+    {id:'rt-printers-08',type:'challenge',subject:'math',domain:'practical',level:'advanced',tag:'BẪY THỰC TẾ · NĂNG SUẤT',title:'Một trăm máy in cần bao lâu?',prompt:'5 máy in giống hệt nhau, hoạt động độc lập và cùng tốc độ, in được 5 tờ trong 5 phút. Nếu cả 100 máy cùng hoạt động, mỗi máy in 1 tờ rồi dừng, cần bao lâu để in 100 tờ?',options:['5 phút','20 phút','100 phút','500 phút'],correct:0,hint:'Từ dữ kiện đầu, hãy suy ra thời gian một máy in một tờ. Các máy có làm việc nối tiếp hay song song?',explain:'5 máy in 5 tờ trong 5 phút nghĩa là mỗi máy in 1 tờ trong 5 phút. 100 máy làm song song nên vẫn cần 5 phút để hoàn tất 100 tờ. Bẫy là nhân thời gian với số máy dù công việc diễn ra đồng thời.'},
+    {id:'rt-queue-09',type:'challenge',subject:'math',domain:'practical',level:'advanced',tag:'BẪY THỰC TẾ · VỊ TRÍ',title:'Vượt người đứng thứ hai',prompt:'Trong một cuộc chạy, bạn vượt qua người đang đứng ở vị trí thứ hai. Ngay sau khi vượt, bạn đang ở vị trí nào?',options:['Thứ nhất','Thứ hai','Thứ ba','Không thể xác định'],correct:1,hint:'Bạn chỉ chiếm vị trí của người mà bạn vừa vượt, không tự động vượt người đang đứng đầu.',explain:'Bạn ở vị trí thứ hai vì đã vượt người đứng thứ hai và thay thế vị trí của họ. Người thứ nhất vẫn ở phía trước. Bẫy nằm ở phản xạ nghĩ rằng “vượt được một người” đồng nghĩa lên đứng đầu.'},
+    {id:'rt-rope-10',type:'challenge',subject:'math',domain:'practical',level:'advanced',tag:'BẪY THỰC TẾ · CHIA ĐOẠN',title:'Cắt dây thành bốn đoạn',prompt:'Bạn có một sợi dây dài 12 m. Muốn chia thành 4 đoạn bằng nhau bằng các nhát cắt thẳng, mỗi nhát cắt chia một đoạn đang liền thành hai đoạn. Cần ít nhất bao nhiêu nhát cắt?',options:['2','3','4','5'],correct:1,hint:'Sau mỗi nhát cắt, số đoạn tăng thêm bao nhiêu?',explain:'Một nhát cắt biến một đoạn thành hai, tức số đoạn tăng thêm 1. Bắt đầu với 1 đoạn, muốn có 4 đoạn cần 3 nhát cắt. Bẫy là nhầm số đoạn cần có với số đường ranh giới giữa chúng.'},
+    {id:'rt-clock-11',type:'challenge',subject:'math',domain:'practical',level:'extreme',tag:'BẪY THỰC TẾ · ĐỒNG HỒ',title:'Góc nhỏ giữa hai kim lúc 3 giờ 15',prompt:'Đúng 3 giờ 15 phút, góc nhỏ hơn giữa kim giờ và kim phút của đồng hồ là bao nhiêu?',options:['0°','7,5°','15°','30°'],correct:1,hint:'Kim phút ở vị trí 15 phút, tức 90°. Kim giờ không đứng yên tại số 3; nó dịch chuyển 0,5° mỗi phút.',explain:'Kim phút ở 90°. Kim giờ sau 15 phút đã đi thêm 15 × 0,5° = 7,5° từ vị trí 3 giờ, tức ở 97,5°. Góc nhỏ giữa hai kim là 97,5° − 90° = 7,5°. Bẫy là tưởng kim giờ vẫn nằm chính xác trên số 3.'},
+    {id:'rt-rate-12',type:'challenge',subject:'math',domain:'practical',level:'extreme',tag:'BẪY THỰC TẾ · PHẦN TRĂM',title:'Tăng từ 10% lên 12%',prompt:'Một mức phí tăng từ 10% lên 12%. Cách diễn đạt nào chính xác nhất?',options:['Tăng 2 điểm phần trăm, tương đương tăng 20% so với mức ban đầu.','Tăng 2%.','Tăng 12 điểm phần trăm.','Tăng 20 điểm phần trăm.'],correct:0,hint:'Phân biệt chênh lệch tuyệt đối giữa hai tỉ lệ với mức tăng tương đối so với tỉ lệ ban đầu.',explain:'Chênh lệch là 12% − 10% = 2 điểm phần trăm. Mức tăng tương đối là 2/10 = 20%. Bẫy là dùng “2%” thay cho “2 điểm phần trăm”, khiến thông tin không chính xác.'},
+    {id:'rt-mass-13',type:'challenge',subject:'math',domain:'practical',level:'advanced',tag:'BẪY THỰC TẾ · KHỐI LƯỢNG',title:'Một kilôgam bông và một kilôgam sắt',prompt:'Trong cùng điều kiện cân, một túi bông có khối lượng 1 kg và một khối sắt có khối lượng 1 kg. Kết luận nào đúng?',options:['Khối sắt nặng hơn vì đặc hơn.','Túi bông nặng hơn vì chiếm nhiều chỗ hơn.','Hai vật có cùng khối lượng; túi bông chiếm thể tích lớn hơn.','Không thể so sánh nếu chưa biết kích thước.'],correct:2,hint:'Đề đã cho khối lượng của cả hai vật. Đừng để cảm giác về độ đặc thay thế dữ kiện.',explain:'Cả hai đều có khối lượng 1 kg nên có khối lượng bằng nhau. Với khối lượng đó, bông có khối lượng riêng nhỏ hơn sắt nên thường chiếm thể tích lớn hơn. Bẫy là nhầm khối lượng riêng với khối lượng.'},
+    {id:'rt-original-14',type:'challenge',subject:'math',domain:'practical',level:'extreme',tag:'BẪY THỰC TẾ · TÍNH NGƯỢC',title:'Tìm giá gốc sau khi giảm 25%',prompt:'Sau khi được giảm 25%, một đôi giày có giá 800.000 đồng. Giá niêm yết ban đầu là bao nhiêu?',options:['1.000.000 đồng','1.025.000 đồng','1.066.667 đồng (xấp xỉ)','1.200.000 đồng'],correct:2,hint:'800.000 đồng là 75% giá gốc. Hãy chia cho 0,75 thay vì cộng thêm 25% vào 800.000.',explain:'Gọi giá gốc là P. Ta có 0,75P = 800.000, nên P = 800.000/0,75 = 1.066.666,67 đồng. Bẫy là lấy 800.000 × 1,25 = 1.000.000; tăng ngược 25% không hoàn tác được mức giảm 25%.'},
+    {id:'rt-work-15',type:'challenge',subject:'math',domain:'practical',level:'advanced',tag:'BẪY THỰC TẾ · NĂNG SUẤT',title:'Thêm người, rút ngắn thời gian',prompt:'Một công việc cố định cần 15 người làm trong 12 ngày. Giả sử mọi người có năng suất như nhau, làm độc lập và điều kiện không đổi. Nếu có 20 người cùng làm, công việc cần bao nhiêu ngày?',options:['8 ngày','9 ngày','10 ngày','12 ngày'],correct:1,hint:'Tổng khối lượng công việc tính theo người-ngày được giữ nguyên.',explain:'Khối lượng công việc là 15 × 12 = 180 người-ngày. Với 20 người, thời gian là 180/20 = 9 ngày. Bẫy là nghĩ tăng người thêm 1/3 thì chỉ giảm số ngày một lượng tương ứng; ở đây thời gian tỉ lệ nghịch với số người theo giả định đã nêu.'},
+    {id:'rt-roundtrip-16',type:'challenge',subject:'math',domain:'practical',level:'extreme',tag:'BẪY THỰC TẾ · HÀNH TRÌNH',title:'Đi và về với hai tốc độ khác nhau',prompt:'Một xe đi 100 km đầu với tốc độ 50 km/h và 100 km tiếp theo với tốc độ 100 km/h. Tốc độ trung bình trên cả hành trình 200 km là bao nhiêu?',options:['60 km/h','66,7 km/h (xấp xỉ)','75 km/h','80 km/h'],correct:1,hint:'Tính tổng thời gian: 100/50 giờ cho chặng đầu và 100/100 giờ cho chặng sau.',explain:'Thời gian chặng đầu là 2 giờ, chặng sau là 1 giờ. Tổng quãng đường 200 km trong 3 giờ, nên tốc độ trung bình là 200/3 ≈ 66,7 km/h. Không được lấy trung bình cộng 50 và 100 vì thời gian đi hai chặng không bằng nhau.'}
+  ];
+  questionBank.push(...realWorldTrapBank);
   const restIdeas = [
     {title:'Nghỉ mắt và nhìn xa',text:'Rời màn hình, nhìn ra xa qua cửa sổ hoặc nhìn một vật ở cuối phòng. Thả lỏng vai và để mắt nghỉ một chút.',duration:'Gợi ý: 3–5 phút',tag:'Hồi phục nhẹ'},
     {title:'Nằm nghỉ yên tĩnh',text:'Tìm tư thế thoải mái, đặt điện thoại sang một bên và nghỉ ngơi trong yên tĩnh. Không cần cố ngủ.',duration:'Gợi ý: 5–10 phút',tag:'Nạp lại năng lượng'},
@@ -1813,13 +1834,14 @@
     geometry:'Hình học phẳng & không gian',
     optimization:'Bài toán tối ưu',
     number:'Số học & tổ hợp',
-    logic:'Logic & hack não'
+    logic:'Logic & hack não',
+    practical:'Bẫy thực tế & suy luận đời thường'
   };
 
   function getTopicChallengePool() {
     const domain=$('topicChallengeDomain').value;
     const level=$('topicChallengeLevel').value;
-    return challengeBank.filter(q=>(domain==='all'||q.domain===domain)&&(level==='all'||q.level===level));
+    return [...challengeBank,...realWorldTrapBank].filter(q=>(domain==='all'||q.domain===domain)&&(level==='all'||q.level===level));
   }
 
   function drawTopicChallenge() {
@@ -1954,10 +1976,13 @@
       const fallback=questionBank.filter(q=>q.type==='study');
       item={kind:'question',data:pickDifferent(pool.length?pool:fallback,lastRandomKey)};
     } else if(type==='brain') {
-      const pool=questionBank.filter(q=>q.type==='challenge');
+      const pool=questionBank.filter(q=>q.type==='challenge' && q.domain!=='practical');
+      item={kind:'question',data:pickFreshChallenge(pool)};
+    } else if(type==='trap') {
+      const pool=questionBank.filter(q=>q.type==='challenge' && q.domain==='practical');
       item={kind:'question',data:pickFreshChallenge(pool)};
     } else {
-      const bucket=pick(['rest','life','study','brain']);
+      const bucket=pick(['rest','life','study','brain','trap']);
       return getRandomItem(bucket);
     }
     lastRandomKey=item.kind==='rest'?item.data.title:item.data.id;
@@ -1978,8 +2003,8 @@
       $('resultTitle').textContent=item.data.title;
       const selected=topicData();
       if(item.data.type==='challenge'){
-        $('resultText').textContent='Thử thách '+(challengeDomainNames[item.data.domain]||'tư duy nâng cao')+' · '+(item.data.level==='extreme'?'cực khó':'vận dụng cao')+'. Hãy thử tự giải trước khi xem gợi ý và lời giải.';
-        $('resultDuration').textContent='Gợi ý: 5–15 phút · Không cần vội.';
+        $('resultText').textContent=(item.data.domain==='practical'?'Tình huống đời thường dễ mắc bẫy: ':'Thử thách ')+(challengeDomainNames[item.data.domain]||'tư duy nâng cao')+' · '+(item.data.level==='extreme'?'cực khó':'vận dụng cao')+'. Hãy tự giải trước, rồi kiểm tra vì sao trực giác ban đầu có thể sai.';
+        $('resultDuration').textContent=item.data.domain==='practical'?'Gợi ý: 2–5 phút · Đọc kỹ từng điều kiện.':'Gợi ý: 5–15 phút · Không cần vội.';
       } else {
         const exactMatch=item.data.chapter===selected.chapter;
         $('resultText').textContent=exactMatch
@@ -2030,7 +2055,8 @@
   function drawQuiz() {
     let mode=$('quizMode').value, pool;
     if(mode==='life') pool=questionBank.filter(x=>x.type==='life');
-    else if(mode==='challenge') pool=questionBank.filter(x=>x.type==='challenge');
+    else if(mode==='trap') pool=questionBank.filter(x=>x.type==='challenge' && x.domain==='practical');
+    else if(mode==='challenge') pool=questionBank.filter(x=>x.type==='challenge' && x.domain!=='practical');
     else if(mode==='selected') {
       const t=topicData();
       const exact=questionBank.filter(x=>x.type==='study' && x.subject===t.subject && x.chapter===t.chapter);
