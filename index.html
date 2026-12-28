@@ -841,13 +841,17 @@
   });
 
   let checkInFxTimer = 0;
-  let lastCheckInEffect = '';
+  const CHECKIN_FX_KEY = 'study-streak-last-checkin-fx-v1';
+  let lastCheckInEffect = (() => {
+    try { return localStorage.getItem(CHECKIN_FX_KEY) || ''; } catch { return ''; }
+  })();
 
   function chooseCheckInEffect() {
     const effects = ['lightning','fire','rocket'];
     const available = effects.filter(effect => effect !== lastCheckInEffect);
     const selected = available[Math.floor(Math.random() * available.length)] || effects[0];
     lastCheckInEffect = selected;
+    try { localStorage.setItem(CHECKIN_FX_KEY, selected); } catch {}
     return selected;
   }
 
