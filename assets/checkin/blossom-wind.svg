@@ -9,7 +9,7 @@
 @keyframes glow{50%{opacity:.9}}
 .stem{transform-box:fill-box;transform-origin:bottom center;animation:sway 4.3s ease-in-out infinite}
 .petal{animation:drift 8s linear infinite}.glow{animation:glow 3s ease-in-out infinite}
-</style>
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}</style>
 <rect width="600" height="420" rx="38" fill="url(#sky)"/>
 <circle cx="470" cy="90" r="70" fill="#fff5dc" opacity=".45" class="glow"/>
 <path d="M0 338Q130 284 260 340T600 320V420H0Z" fill="#8dad9e" opacity=".55"/>
