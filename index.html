@@ -876,6 +876,36 @@
     .daily-art-image,.badge-artwork,.celebration-artwork{animation:none!important}
   }
 
+
+  /* Stronger photographic motion accents */
+  .fx-eruption-wave{
+    position:absolute;left:50%;top:57%;width:7vmin;height:7vmin;border:7px solid rgba(255,213,126,.8);
+    border-radius:50%;transform:translate(-50%,-50%) scale(.15);box-shadow:0 0 40px rgba(255,115,34,.55);
+    animation:eruptionShockwave 1.45s cubic-bezier(.12,.68,.2,1) .12s both;
+  }
+  @keyframes eruptionShockwave{
+    0%{opacity:0;transform:translate(-50%,-50%) scale(.15)}
+    16%{opacity:1}
+    100%{opacity:0;transform:translate(-50%,-50%) scale(17)}
+  }
+  .fx-butterfly-silhouette{
+    position:absolute;left:-12vw;top:var(--fly-y);z-index:3;width:42px;height:30px;
+    animation:butterflyAcross 3.6s ease-in-out var(--fly-delay) both;
+    filter:drop-shadow(0 0 10px rgba(255,227,255,.58));
+  }
+  .fx-butterfly-silhouette:before,.fx-butterfly-silhouette:after{
+    content:"";position:absolute;top:1px;width:19px;height:28px;
+    background:linear-gradient(145deg,#fff0c8 0%,#ff9ed3 45%,#7a79c9 100%);
+    border:1px solid rgba(255,248,255,.75);
+    box-shadow:inset 0 0 6px rgba(255,255,255,.55);
+    transform-origin:100% 50%;animation:butterflyWing .18s ease-in-out infinite alternate;
+  }
+  .fx-butterfly-silhouette:before{left:1px;border-radius:85% 15% 75% 25%;transform:rotate(-22deg)}
+  .fx-butterfly-silhouette:after{right:1px;border-radius:15% 85% 25% 75%;transform-origin:0 50%;animation-name:butterflyWingReverse}
+  @keyframes butterflyWing{from{transform:rotateY(0deg) rotate(-12deg) scaleX(1)}to{transform:rotateY(65deg) rotate(-26deg) scaleX(.72)}}
+  @keyframes butterflyWingReverse{from{transform:rotateY(0deg) rotate(12deg) scaleX(1)}to{transform:rotateY(-65deg) rotate(26deg) scaleX(.72)}}
+  @media(prefers-reduced-motion:reduce){.fx-eruption-wave,.fx-butterfly-silhouette,.fx-butterfly-silhouette:before,.fx-butterfly-silhouette:after{animation:none!important}}
+
 </style>
 </head>
 <body>
@@ -888,7 +918,7 @@
 
   <div class="connection-banner">
     <span class="connection-state"><i class="connection-dot" id="networkDot"></i><span id="networkLabel">Đang kiểm tra kết nối…</span></span>
-    <span id="appVersionLabel">Study Streak Online · v1.0.16</span>
+    <span id="appVersionLabel">Study Streak Online · v1.0.17</span>
   </div>
   <div class="update-banner" id="updateBanner" role="status">
     <span>✨ Có phiên bản Study Streak mới. Dữ liệu học tập của bạn vẫn được giữ nguyên.</span>
@@ -1268,7 +1298,7 @@
   <div class="checkin-fx" id="checkinFx" aria-hidden="true"></div>
 
   <div class="schedule-toast" id="scheduleToast" role="alert" aria-live="assertive"><button type="button" id="closeScheduleToast" aria-label="Đóng">×</button><strong id="toastTitle">Đến giờ học rồi!</strong><span id="toastText"></span></div>
-  <footer class="footer"><span>Study Streak Online · v1.0.16 · PWA offline-first</span><span>Ảnh chụp có nguồn và giấy phép · <a href="./ASSET-CREDITS.html" target="_blank" rel="noopener">Nguồn ảnh</a></span><span>Streak và lịch lưu cục bộ; đồng bộ đám mây là tùy chọn.</span></footer>
+  <footer class="footer"><span>Study Streak Online · v1.0.17 · PWA offline-first</span><span>Ảnh chụp có nguồn và giấy phép · <a href="./ASSET-CREDITS.html" target="_blank" rel="noopener">Nguồn ảnh</a></span><span>Streak và lịch lưu cục bộ; đồng bộ đám mây là tùy chọn.</span></footer>
 </div>
 
 <script>
@@ -1278,7 +1308,7 @@
   const CLOUD_CONFIG_KEY = 'study-streak-cloud-config-v1';
   const CLOUD_SESSION_KEY = 'study-streak-cloud-session-v1';
   const CLOUD_LINKED_PREFIX = 'study-streak-cloud-linked-v1:';
-  const APP_VERSION = '1.0.16';
+  const APP_VERSION = '1.0.17';
   let cloudSession = null;
   let cloudConfig = null;
   let cloudReady = false;
@@ -1773,7 +1803,8 @@
       const ring=$('badgeRing');ring.classList.remove('is-struck');void ring.offsetWidth;ring.classList.add('is-struck');
     } else if (effect === 'fire') {
       const glow=document.createElement('span');glow.className='fx-fire-glow';layer.append(glow);
-      for(let i=0;i<22;i++){
+      const shockwave=document.createElement('span');shockwave.className='fx-eruption-wave';layer.append(shockwave);
+      for(let i=0;i<30;i++){
         const flame=document.createElement('span');flame.className='fx-flame-tongue';
         flame.style.setProperty('--x',(i/21*104-2)+'%');
         flame.style.setProperty('--w',Math.round(42+Math.random()*82)+'px');
@@ -1783,7 +1814,7 @@
         flame.style.setProperty('--duration',(1.35+Math.random()*.55).toFixed(2)+'s');
         flame.style.setProperty('--drift',Math.round(Math.random()*100-50)+'px');layer.append(flame);
       }
-      for(let i=0;i<30;i++){
+      for(let i=0;i<54;i++){
         const ember=document.createElement('span');ember.className='fx-ember';
         ember.style.setProperty('--x',Math.round(Math.random()*100)+'%');
         ember.style.setProperty('--y',Math.round(Math.random()*16-4)+'vh');
@@ -1803,7 +1834,7 @@
         star.style.setProperty('--delay',(Math.random()*.65).toFixed(2)+'s');layer.append(star);
       }
     } else if (effect === 'rain') {
-      for(let i=0;i<78;i++){
+      for(let i=0;i<112;i++){
         const drop=document.createElement('span');drop.className='fx-rain-drop';
         drop.style.setProperty('--x',Math.random()*100+'%');
         drop.style.setProperty('--h',Math.round(20+Math.random()*48)+'px');
@@ -1865,7 +1896,7 @@
     if (effect === 'butterfly' || effect === 'bird' || effect === 'anime' || effect === 'cute') {
       if(effect==='butterfly'){
         for(let i=0;i<5;i++){
-          const flyer=document.createElement('span');flyer.className='fx-butterfly-flight';flyer.textContent='🦋';
+          const flyer=document.createElement('span');flyer.className='fx-butterfly-silhouette';
           flyer.style.setProperty('--fly-y',Math.round(12+i*14)+'vh');
           flyer.style.setProperty('--fly-delay',(i*.32)+'s');layer.append(flyer);
         }
