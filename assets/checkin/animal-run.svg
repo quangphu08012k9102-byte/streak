@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420">
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#182a47"/><stop offset=".55" stop-color="#9a6a60"/><stop offset="1" stop-color="#f0bf82"/></linearGradient>
+ <linearGradient id="fur" x2="1" y2="1"><stop stop-color="#ffe0a0"/><stop offset=".55" stop-color="#e68a45"/><stop offset="1" stop-color="#8e4636"/></linearGradient>
+ <filter id="glow"><feGaussianBlur stdDeviation="12"/></filter>
+</defs>
+<style>
+@keyframes run{0%,100%{transform:translate(0,0) rotate(-2deg)}25%{transform:translate(7px,-13px) rotate(2deg)}50%{transform:translate(15px,0) rotate(-2deg)}75%{transform:translate(7px,-9px) rotate(2deg)}}
+@keyframes legA{0%,100%{transform:rotate(28deg)}50%{transform:rotate(-38deg)}}
+@keyframes legB{0%,100%{transform:rotate(-35deg)}50%{transform:rotate(35deg)}}
+@keyframes streak{0%{opacity:0;transform:translateX(100px)}20%,80%{opacity:.6}100%{opacity:0;transform:translateX(-200px)}}
+@keyframes glint{50%{opacity:1}0%,100%{opacity:.2}}
+.run{animation:run .72s ease-in-out infinite}
+.leg1{transform-origin:250px 257px;animation:legA .36s ease-in-out infinite}
+.leg2{transform-origin:360px 260px;animation:legB .36s ease-in-out infinite}
+.lines{animation:streak 1.6s linear infinite}.glint{animation:glint 2s infinite}
+</style>
+<rect width="600" height="420" rx="38" fill="url(#sky)"/>
+<circle cx="470" cy="105" r="85" fill="#ffd79b" opacity=".35" filter="url(#glow)"/>
+<circle cx="470" cy="105" r="53" fill="#ffe6b3" opacity=".75"/>
+<path d="M0 320 Q130 250 240 320 T600 295 V420 H0Z" fill="#35464c"/>
+<path d="M0 361 Q180 310 320 365 T600 350 V420 H0Z" fill="#203a3e"/>
+<g class="lines" stroke="#ffe1ad" stroke-width="5" stroke-linecap="round"><path d="M70 160h100M30 210h120M420 250h90M85 270h75" opacity=".55"/></g>
+<g class="run">
+ <path d="M140 236 Q112 217 82 181 Q124 198 162 192" fill="none" stroke="#b95b3f" stroke-width="20" stroke-linecap="round"/>
+ <path d="M170 223 Q205 172 315 182 Q385 187 416 224 Q390 260 304 274 L207 270Z" fill="url(#fur)" stroke="#ffe1b2" stroke-width="4"/>
+ <path d="M389 207 Q433 173 474 195 L501 228 L465 255 L412 248Z" fill="url(#fur)" stroke="#ffe1b2" stroke-width="4"/>
+ <path d="M438 188 L440 155 L467 184 M470 192 L494 168 L493 202" fill="#e99a5e" stroke="#ffe1b2" stroke-width="4"/>
+ <path d="M482 220l18 4-17 11" fill="#432d35"/><circle cx="465" cy="207" r="5" fill="#312a39"/>
+ <path d="M200 222l18 12m18-22 18 12m19-22 18 12" stroke="#734037" stroke-width="7" stroke-linecap="round"/>
+ <path d="M238 263 Q226 302 205 328 L184 329" fill="none" stroke="#e9a36d" stroke-width="17" stroke-linecap="round" class="leg1"/>
+ <path d="M353 262 Q372 296 400 311 L419 305" fill="none" stroke="#e9a36d" stroke-width="17" stroke-linecap="round" class="leg2"/>
+ <path d="M285 268 Q278 310 294 330 L317 331" fill="none" stroke="#9c593f" stroke-width="17" stroke-linecap="round" class="leg2"/>
+ <path d="M382 253 Q399 287 381 328 L358 330" fill="none" stroke="#9c593f" stroke-width="17" stroke-linecap="round" class="leg1"/>
+ <path d="M176 230Q143 225 118 211" stroke="#ffe0a8" stroke-width="4" opacity=".8" fill="none"/>
+</g>
+<g fill="#fff0c7" class="glint"><circle cx="130" cy="85" r="3"/><circle cx="540" cy="275" r="3"/><circle cx="80" cy="302" r="2"/></g>
+</svg>
