@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#e2e3ec">
+<meta name="theme-color" content="#171a27">
 <meta name="description" content="Study Streak — điểm danh học tập, thời khóa biểu, nhắc giờ, quiz và phần thưởng nhẹ nhàng.">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -576,6 +576,176 @@
   .footer{color:#85869a}
   @media(prefers-reduced-motion:reduce){body{transition:none!important}}
 
+
+  /* v1.0.14 — Midnight Mist: calm dark pastel theme */
+  :root{
+    color-scheme:dark;
+    --ink:#e5e7f1;
+    --muted:#a1a6bb;
+    --paper:#24283a;
+    --bg:#151927;
+    --line:#3a4057;
+    --peach:#383044;
+    --green-soft:#263a37;
+    --blue-soft:#27354a;
+    --purple-soft:#302b43;
+    --shadow:0 18px 48px rgba(3,6,16,.28);
+  }
+  html{background:#151927;color-scheme:dark}
+  body{
+    color:#e5e7f1!important;
+    background:
+      radial-gradient(ellipse at 12% 8%,rgba(93,103,151,.14),transparent 42%),
+      radial-gradient(ellipse at 92% 0%,var(--theme-glow,rgba(128,123,180,.10)) 0,transparent 36%),
+      linear-gradient(135deg,#151927 0%,#191d2c 54%,#1d1b2b 100%)!important;
+    background-attachment:fixed;
+  }
+  ::selection{background:#6c6790;color:#fff}
+  *{scrollbar-color:#545a76 #1c2030}
+  .hero-copy,.streak-card,.panel,.stat,.settings-card,.custom-event,
+  .reward-result,.answer,.result,.reward-card,.topic-challenge-panel,
+  .challenge-empty,.challenge-result{
+    background-color:#24283a!important;
+    border-color:#3b4058!important;
+    color:#e3e5ef!important;
+    box-shadow:0 16px 40px rgba(3,6,16,.22);
+  }
+  .hero-copy.daily-themed{
+    background:
+      radial-gradient(circle at 86% 78%,var(--theme-glow,rgba(135,130,190,.16)),transparent 44%),
+      linear-gradient(135deg,#252a3d 0%,#202538 100%)!important;
+    border-color:#414760!important;
+  }
+  .streak-card.daily-themed{
+    background:
+      radial-gradient(circle at 50% 25%,var(--theme-glow,rgba(135,130,190,.14)),transparent 48%),
+      linear-gradient(155deg,#292d41 0%,#202538 100%)!important;
+    border-color:#414760!important;
+  }
+  .panel,.stat,.settings-card,.custom-event{background:#232739!important}
+  .nav{
+    background:rgba(31,36,54,.94)!important;
+    border:1px solid #3a4058!important;
+    box-shadow:0 10px 28px rgba(3,6,16,.18),inset 0 1px 0 rgba(255,255,255,.035);
+  }
+  .nav button{color:#b3b7ca!important}
+  .nav button.active{background:#353b54!important;color:#f0f1f7!important;box-shadow:0 4px 14px rgba(3,6,16,.28)}
+  .topnote,.connection-banner{
+    background:#22273a!important;border-color:#3b415a!important;color:#b4b8ca!important
+  }
+  .brand,.brand span:last-child{color:#eceef7}
+  h1,h2,h3,h4,.daily-quote,.result h3,.reward-card h3,
+  .stat strong,.day-number,.day-word,.challenge-empty strong,
+  .settings-card h3{color:#e9eaf3!important}
+  p,.panel-intro,.hero-copy p,.result p,.settings-card p,
+  .daily-source,.daily-date,.streak-sub,.checkin-hint,
+  .small-muted,.footer,.month-legend,.cal-day{color:#a6abc0!important}
+  .eyebrow,.daily-eyebrow{color:#f0a16e!important}
+  .daily-quote{ text-shadow:0 2px 18px rgba(0,0,0,.16)}
+  .daily-theme-tag{
+    background:rgba(35,40,59,.86)!important;
+    border-color:var(--theme-border)!important;
+    color:#e8e8f3!important;
+    box-shadow:0 5px 18px rgba(0,0,0,.16);
+  }
+  .daily-world-caption,.daily-footnote{color:#c5c8dc!important}
+  .daily-footnote-icon{background:#343951!important;color:#f0d5b8;box-shadow:0 3px 12px rgba(0,0,0,.2)}
+  .daily-art:before{opacity:.65}
+  .streak-label{color:#d6b99c!important}
+  .badge-inner,.badge-inner.daily-themed{
+    background:radial-gradient(circle at 50% 22%,#44465d 0%,#2b3046 64%,#24283b 100%)!important;
+    border:3px solid rgba(220,220,241,.58)!important;
+    box-shadow:inset 0 0 0 2px rgba(255,255,255,.045),0 5px 22px rgba(0,0,0,.22)!important;
+  }
+  .day-number,.day-word{color:#f1e5de!important;text-shadow:0 2px 8px rgba(0,0,0,.28)!important}
+  .day-theme{color:#d6c5d9!important}
+  .badge-ring.daily-themed{box-shadow:0 13px 34px rgba(0,0,0,.3),inset 0 2px 7px rgba(255,255,255,.14)!important}
+  .badge-orbit-dot{box-shadow:0 0 0 4px rgba(255,255,255,.08)}
+  .checkin-button:disabled{filter:saturate(.86) brightness(.9)}
+  .checkin-hint{color:#aeb2c5!important}
+  select,input,textarea{
+    background:#191e2e!important;
+    border:1px solid #414760!important;
+    color:#e6e8f2!important;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.025);
+  }
+  select:focus,input:focus,textarea:focus{
+    border-color:#9a8ecb!important;
+    box-shadow:0 0 0 3px rgba(154,142,203,.18)!important;
+  }
+  select option{background:#202539;color:#e6e8f2}
+  label,.field label{color:#c0c4d5!important}
+  .selection-summary{background:#292e43!important;border-color:#454a63!important;color:#c5c8d8!important}
+  .selection-summary strong{color:#f0f1f7!important}
+  .unlock-box,.status-line{background:#292e42!important;border-color:#414760!important;color:#c1c5d6!important}
+  .checkmark{background:#191e2e!important;border-color:#5b607a!important}
+  .answer{background:#292e43!important;border-color:#414760!important;color:#e1e3ed!important}
+  .answer:hover{background:#30364d!important;border-color:#666d8b!important}
+  .answer input{accent-color:#bd9bd6}
+  .feedback.correct{background:#263e38!important;color:#a9ddc2!important;border:1px solid #3e6558}
+  .feedback.wrong{background:#443039!important;color:#efc1b7!important;border:1px solid #76505b}
+  .empty-state{background:#252a3e!important;border-color:#464b65!important;color:#aeb3c7!important}
+  .result{background:linear-gradient(145deg,#252a3e,#202538)!important;border-color:#454a64!important}
+  .result p{color:#c0c4d4!important}
+  .result-tag{background:#493746!important;color:#f0c2ad!important}
+  .result .duration{color:#d8b38e!important}
+  .question-box{border-color:#414760!important}
+  .pill{background:#343950!important;color:#c1c4d8!important}
+  .topic-challenge-panel{background:radial-gradient(circle at 95% 0%,rgba(143,113,214,.12),transparent 38%),linear-gradient(145deg,#262a3e,#202538)!important}
+  .topic-challenge-panel:before{border-color:rgba(177,157,215,.22)}
+  .challenge-empty{background:rgba(35,40,59,.78)!important;border-color:#55506f!important;color:#afb1c7!important}
+  .challenge-empty strong{color:#e2dff0!important}
+  .challenge-result{background:linear-gradient(145deg,#292d43,#22273a)!important;border-color:#4b4b69!important}
+  .challenge-level{background:#44415e!important;color:#f1eaf7!important}
+  .challenge-hint{background:#3b3541!important;border-color:#74614a!important;color:#f0d4a4!important}
+  .challenge-result .answer:has(input:checked){background:#39334e!important;border-color:#9a83bf!important}
+  .challenge-result .feedback.correct{background:#263e38!important;color:#b6e4ca!important}
+  .challenge-result .feedback.wrong{background:#443039!important;color:#f0c2b7!important}
+  .month-day,.month-day.future{background:#252a3d!important;color:#a8aec2!important}
+  .month-day.outside{background:transparent!important}
+  .month-day .month-day-number{color:#b8bdd0}
+  .month-day.checked .month-day-number{
+    background:linear-gradient(145deg,#523b3c,#4a3540)!important;
+    border:2px solid #e99b67!important;color:#ffe0c7!important;
+    box-shadow:0 2px 12px rgba(233,139,91,.19)!important;
+  }
+  .month-day.checked .month-check{background:#d98555!important;color:#fff}
+  .month-day.today:not(.checked) .month-day-number{
+    border-color:#a98d76!important;color:#f2c6a2!important;background:#393142!important
+  }
+  .month-legend{color:#a9aec1!important}
+  .legend-dot{filter:brightness(.85)}
+  .cal-dot{background:#292e42!important;border-color:#424861!important;color:#aeb3c7!important}
+  .cal-dot.done{background:#523b3c!important;border-color:#df9465!important;color:#ffe0c7!important}
+  .settings-card .status-line{background:#292e42!important}
+  .custom-event-actions button,.btn-plain{
+    background:#353a52!important;border-color:#4a506a!important;color:#e0e2ed!important
+  }
+  .btn-soft{background:#473746!important;border-color:#725264!important;color:#f0c9bc!important}
+  .btn-primary{color:#fff!important}
+  .reward-card{background:linear-gradient(145deg,#373343,#292a3c)!important;border-color:#6b5962!important}
+  .reward-card h3,.reward-result strong{color:#f0d39f!important}
+  .reward-card p,.reward-result span{color:#c2bac5!important}
+  .reward-result{background:#272c40!important;border-color:#56516a!important}
+  .daily-world-caption{color:#c4c7d8!important}
+  .footer{color:#969bb0!important}
+  .update-banner{background:#30364d!important;border:1px solid #505875}
+  .update-banner span{color:#edf0f8}
+  .update-banner button{background:#d99b72!important;color:#2d2630!important}
+  .world-atmosphere{opacity:.28!important}
+  .world-atmosphere:before{opacity:.7}
+  .daily-art-image{box-shadow:0 15px 36px rgba(0,0,0,.28)}
+  .badge-artwork{border-color:rgba(230,230,245,.7)!important}
+  .celebration-artwork{border-color:rgba(230,230,245,.7)!important}
+  a{color:#c5b3e7}
+  @media(max-width:760px){
+    .hero-copy.daily-themed{background:linear-gradient(145deg,#252a3d,#202538)!important}
+    .world-atmosphere{opacity:.2!important}
+  }
+  @media(prefers-reduced-motion:reduce){
+    body{transition:none!important}
+  }
+
 </style>
 </head>
 <body>
@@ -588,7 +758,7 @@
 
   <div class="connection-banner">
     <span class="connection-state"><i class="connection-dot" id="networkDot"></i><span id="networkLabel">Đang kiểm tra kết nối…</span></span>
-    <span id="appVersionLabel">Study Streak Online · v1.0.13</span>
+    <span id="appVersionLabel">Study Streak Online · v1.0.14</span>
   </div>
   <div class="update-banner" id="updateBanner" role="status">
     <span>✨ Có phiên bản Study Streak mới. Dữ liệu học tập của bạn vẫn được giữ nguyên.</span>
@@ -956,7 +1126,7 @@
   <div class="checkin-fx" id="checkinFx" aria-hidden="true"></div>
 
   <div class="schedule-toast" id="scheduleToast" role="alert" aria-live="assertive"><button type="button" id="closeScheduleToast" aria-label="Đóng">×</button><strong id="toastTitle">Đến giờ học rồi!</strong><span id="toastText"></span></div>
-  <footer class="footer"><span>Study Streak Online · v1.0.13 · PWA offline-first</span><span>Streak và lịch lưu cục bộ; đồng bộ đám mây là tùy chọn.</span></footer>
+  <footer class="footer"><span>Study Streak Online · v1.0.14 · PWA offline-first</span><span>Streak và lịch lưu cục bộ; đồng bộ đám mây là tùy chọn.</span></footer>
 </div>
 
 <script>
@@ -966,7 +1136,7 @@
   const CLOUD_CONFIG_KEY = 'study-streak-cloud-config-v1';
   const CLOUD_SESSION_KEY = 'study-streak-cloud-session-v1';
   const CLOUD_LINKED_PREFIX = 'study-streak-cloud-linked-v1:';
-  const APP_VERSION = '1.0.13';
+  const APP_VERSION = '1.0.14';
   let cloudSession = null;
   let cloudConfig = null;
   let cloudReady = false;
