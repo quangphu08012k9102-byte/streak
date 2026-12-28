@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420">
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#182a53"/><stop offset=".6" stop-color="#446d9d"/><stop offset="1" stop-color="#83bed5"/></linearGradient>
+ <linearGradient id="cloud" x2="0" y2="1"><stop stop-color="#dceeff"/><stop offset="1" stop-color="#7796b8"/></linearGradient>
+ <filter id="flash"><feGaussianBlur stdDeviation="10"/></filter>
+</defs>
+<style>
+@keyframes rain{0%{transform:translateY(-40px);opacity:0}15%{opacity:.9}100%{transform:translateY(480px);opacity:0}}
+@keyframes bolt{0%,74%,78%,82%,100%{opacity:0}75%,80%{opacity:1}}
+@keyframes cloudmove{0%,100%{transform:translateX(-8px)}50%{transform:translateX(15px)}}
+.d{animation:rain 1.1s linear infinite}.b{animation:bolt 3.7s linear infinite}.c{animation:cloudmove 5s ease-in-out infinite}
+</style>
+<rect width="600" height="420" rx="38" fill="url(#sky)"/>
+<g class="c">
+ <path d="M95 181q-12-54 46-68 28-70 111-37 60-49 122 15 72-4 76 76-5 46-59 48H155q-59-2-60-34Z" fill="url(#cloud)"/>
+ <path d="M150 177q8-38 51-39 20-49 77-26 43-36 82 9 46-3 55 47" fill="none" stroke="#f4fbff" stroke-opacity=".55" stroke-width="9" stroke-linecap="round"/>
+</g>
+<path class="b" d="M318 208l-47 94h40l-23 81 97-123h-48l32-52Z" fill="#fff8c2" stroke="#fff" stroke-width="5"/>
+<path class="b" d="M318 208l-47 94h40l-23 81 97-123h-48l32-52Z" fill="#8ddfff" opacity=".65" filter="url(#flash)"/>
+<g stroke="#d5f0ff" stroke-width="4" stroke-linecap="round">
+<path class="d" d="M125 242l-16 38" style="animation-delay:-.2s"/><path class="d" d="M185 248l-16 38" style="animation-delay:-.8s"/><path class="d" d="M235 247l-16 38" style="animation-delay:-.4s"/><path class="d" d="M410 244l-16 38" style="animation-delay:-.6s"/><path class="d" d="M472 250l-16 38" style="animation-delay:-.1s"/><path class="d" d="M520 236l-16 38" style="animation-delay:-.5s"/>
+<path class="d" d="M90 310l-16 38" style="animation-delay:-.9s"/><path class="d" d="M150 320l-16 38" style="animation-delay:-.3s"/><path class="d" d="M450 316l-16 38" style="animation-delay:-.7s"/><path class="d" d="M540 320l-16 38" style="animation-delay:-.4s"/>
+</g>
+<path d="M0 378q160-25 300 0t300 0v42H0Z" fill="#274860" opacity=".5"/>
+</svg>
