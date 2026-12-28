@@ -1016,7 +1016,7 @@
   }
 
 
-  /* v1.0.31 — immersive idle study worlds */
+  /* v1.0.32 — immersive idle study worlds */
   .idle-sanctuary[hidden]{display:none!important}
   .idle-sanctuary{
     position:fixed;inset:0;z-index:9997;display:grid;place-items:center;overflow:hidden;
@@ -1148,7 +1148,7 @@
   }
 
 
-  /* v1.0.31 — cinematic welcome lobby, scenery-first world cards */
+  /* v1.0.32 — cinematic welcome lobby, scenery-first world cards */
   body.idle-sanctuary-open .shell{visibility:hidden!important}
   .idle-hud{display:flex;flex-direction:column;align-items:center;gap:0}
   .idle-scene-caption{max-width:780px;text-shadow:0 5px 34px rgba(0,0,0,.72)}
@@ -1242,7 +1242,7 @@
   }
 
 
-  /* v1.0.31 — sharper landscape photography and rest control */
+  /* v1.0.32 — sharper landscape photography and rest control */
   .idle-scene-media{
     background:
       radial-gradient(ellipse at 20% 24%,rgba(83,113,205,.24),transparent 42%),
@@ -1291,7 +1291,7 @@
   }
 
 
-  /* v1.0.31 — anime ambience, faster lounge rotation and lighter glass panels */
+  /* v1.0.32 — anime ambience, faster lounge rotation and lighter glass panels */
   body{
     background-image:
       linear-gradient(90deg,rgba(4,8,23,.22) 0%,rgba(4,9,25,.13) 46%,rgba(4,8,22,.10) 100%),
@@ -1336,7 +1336,7 @@
   .idle-enter-btn{backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
 
 
-  /* v1.0.31 — dark glass weekly timetable */
+  /* v1.0.32 — dark glass weekly timetable */
   #view-schedule .panel{
     background:linear-gradient(145deg,rgba(7,17,36,.74),rgba(10,22,43,.62))!important;
     border-color:rgba(165,192,235,.24)!important;
@@ -1415,7 +1415,7 @@
   }
 
 
-  /* v1.0.31 — calm study lounge polish */
+  /* v1.0.32 — calm study lounge polish */
   .idle-sanctuary{cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent}
   .idle-hud{gap:0;pointer-events:none}
   .idle-scene-caption{
@@ -1545,6 +1545,140 @@
     .idle-enter-btn,.nav button,.panel,.stat,.reward-card,.custom-event{transition:none!important}
   }
 
+
+  /* v1.0.32 — Midnight Rain glass + gentle long-term motivation */
+  body{
+    color:#eef3ff!important;
+    background-color:#050914!important;
+    background-image:
+      linear-gradient(90deg,rgba(2,6,16,.25) 0%,rgba(3,8,20,.15) 50%,rgba(2,6,16,.27) 100%),
+      linear-gradient(180deg,rgba(3,7,17,.12) 0%,rgba(3,8,19,.18) 54%,rgba(2,6,15,.36) 100%),
+      url("https://lofistudy247.com/images/cyberpunk_neon_rain/cyberpunk_neon_rain_0287143933.webp")!important;
+    background-position:center,center,center 48%!important;
+    background-size:100% 100%,100% 100%,cover!important;
+    background-attachment:scroll,scroll,fixed!important;
+  }
+  body:after{
+    content:"";position:fixed;inset:-18%;z-index:0;pointer-events:none;opacity:.085;
+    background-image:repeating-linear-gradient(105deg,transparent 0 29px,rgba(196,219,248,.30) 30px,transparent 31px 76px);
+    transform:translate3d(0,-3%,0);animation:midnightRainDrift 3.8s linear infinite;
+  }
+  @keyframes midnightRainDrift{to{transform:translate3d(-4%,6%,0)}}
+  .world-atmosphere{opacity:.22!important}
+  .hero-copy,.streak-card,.panel,.stat,.settings-card,.custom-event,
+  .reward-result,.answer,.result,.reward-card,.topic-challenge-panel,
+  .challenge-empty,.challenge-result,.connection-banner,.topnote,.nav,
+  .unlock-box,.selection-summary,.notice,.month-panel{
+    background:rgba(4,10,22,.17)!important;
+    border-color:rgba(195,213,241,.18)!important;
+    box-shadow:0 14px 34px rgba(0,0,0,.12),inset 0 1px 0 rgba(255,255,255,.045)!important;
+    -webkit-backdrop-filter:blur(2.6px) saturate(118%)!important;
+    backdrop-filter:blur(2.6px) saturate(118%)!important;
+  }
+  .hero-copy.daily-themed{background:rgba(4,10,22,.15)!important}
+  .streak-card.daily-themed{background:rgba(7,13,25,.20)!important}
+  .panel{background:rgba(4,10,22,.16)!important}
+  .stat{background:rgba(5,12,25,.22)!important}
+  .nav{background:rgba(4,10,22,.24)!important}
+  .nav button{color:#d7e0f1!important}
+  .nav button.active{background:rgba(224,234,250,.16)!important;color:#fff!important;box-shadow:inset 0 0 0 1px rgba(221,234,255,.18)!important}
+  .hero-copy p,.panel-intro,.topnote,.footer{color:#d4deed!important;text-shadow:0 1px 7px rgba(0,0,0,.34)}
+  .eyebrow{color:#f1bd91!important}
+  .daily-quote{color:#f4f6ff!important;text-shadow:0 2px 15px rgba(0,0,0,.42)!important}
+  .brandmark{background:linear-gradient(145deg,#e7b98d,#a66c62)!important}
+  .btn-primary{background:linear-gradient(135deg,#dda77b,#b86f60)!important;box-shadow:0 7px 18px rgba(212,119,81,.18)!important}
+  .btn-soft,.btn-plain{background:rgba(76,91,121,.22)!important;color:#e5ebf8!important;border-color:rgba(188,207,238,.20)!important}
+  input,select,textarea{background:rgba(5,12,25,.40)!important;border-color:rgba(173,198,234,.24)!important;color:#eef3ff!important}
+  input::placeholder,textarea::placeholder{color:#aebbd0!important}
+  .streak-label{color:#efd0b2!important}
+  .streak-sub,.checkin-hint{color:#d3dced!important}
+  .badge-ring{
+    --streak-pct:0%;
+    background:conic-gradient(from -90deg,#f4bf8f 0 var(--streak-pct),rgba(205,221,244,.22) var(--streak-pct) 100%)!important;
+    box-shadow:0 0 28px rgba(238,170,117,.16),0 0 44px rgba(114,166,221,.10)!important;
+    animation:streakHaloBreathe 4s ease-in-out infinite!important;
+  }
+  .badge-ring:before{border-color:rgba(216,225,244,.34)!important;animation:streakOrbit 30s linear infinite!important}
+  .badge-ring:after{color:#ffe1bc!important;text-shadow:0 0 12px rgba(255,188,128,.9)!important}
+  .badge-inner,.badge-inner.daily-themed{
+    background:radial-gradient(circle at 50% 20%,rgba(47,58,79,.78),rgba(13,22,39,.86) 72%)!important;
+    border-color:rgba(237,219,201,.42)!important;
+    box-shadow:inset 0 0 0 2px rgba(255,255,255,.06),0 4px 24px rgba(0,0,0,.18)!important;
+  }
+  .badge-inner:before{opacity:.42!important}
+  .day-number{color:#fff1de!important;text-shadow:0 0 18px rgba(245,184,133,.4)!important}
+  .day-word{color:#f5d5b5!important}
+  .badge-flame{filter:drop-shadow(0 0 10px rgba(255,174,112,.58))!important}
+  @keyframes streakHaloBreathe{0%,100%{filter:brightness(.98);box-shadow:0 0 24px rgba(238,170,117,.14),0 0 38px rgba(114,166,221,.08)}50%{filter:brightness(1.10);box-shadow:0 0 35px rgba(238,170,117,.24),0 0 54px rgba(114,166,221,.14)}}
+  .streak-progress{width:min(250px,90%);margin:9px auto 2px;text-align:left}
+  .streak-progress-top{display:flex;justify-content:space-between;gap:10px;align-items:center;color:#c7d3e7;font-size:9px;letter-spacing:.13em;font-weight:850}
+  .streak-progress-top strong{color:#f3c89f;font-size:10px;letter-spacing:.04em}
+  .streak-progress-track,.month-progress-track{height:5px;overflow:hidden;border-radius:99px;background:rgba(201,216,240,.15);box-shadow:inset 0 1px 2px rgba(0,0,0,.24)}
+  .streak-progress-track{margin-top:7px}
+  .streak-progress-track span,.month-progress-track span{display:block;width:0;height:100%;border-radius:inherit;background:linear-gradient(90deg,#7eb9ce,#e6b080);box-shadow:0 0 12px rgba(220,173,132,.42);transition:width .7s cubic-bezier(.2,.75,.25,1)}
+  .persistence-note{
+    display:flex;align-items:flex-start;gap:10px;margin:14px 0 9px;padding:12px 14px;
+    color:#e7d9c9;background:linear-gradient(105deg,rgba(181,128,93,.14),rgba(97,130,165,.10));
+    border:1px solid rgba(223,190,161,.16);border-radius:14px;font-size:12px;line-height:1.6;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.04);
+  }
+  .persistence-note-icon{flex:0 0 22px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;color:#ffd6ac;background:rgba(211,157,117,.18)}
+  .month-heading strong{color:#f0f4fc!important}
+  .month-heading span{color:#c6d3e7!important}
+  .month-progress-track{width:min(170px,100%);margin:7px auto 0;height:4px}
+  .month-weekdays span{color:#c5d2e5!important}
+  .month-day{background:rgba(7,15,29,.13)!important;color:#e3eaf5!important;border:1px solid rgba(196,213,239,.055)}
+  .month-day.outside{background:transparent!important;border-color:transparent!important}
+  .month-day.future{background:rgba(7,15,29,.08)!important;color:rgba(210,222,240,.45)!important}
+  .month-day.checked .month-day-number{
+    background:linear-gradient(145deg,rgba(237,190,145,.96),rgba(179,125,104,.94))!important;
+    border:1px solid rgba(255,239,219,.85)!important;color:#241b1b!important;
+    box-shadow:0 0 14px rgba(231,167,123,.32),inset 0 1px 0 rgba(255,255,255,.65)!important;
+  }
+  .month-day.today:not(.checked) .month-day-number{
+    background:rgba(123,165,206,.22)!important;border:1px solid rgba(187,220,248,.85)!important;color:#fff!important;
+  }
+  .month-day.checked.today .month-day-number{box-shadow:0 0 0 3px rgba(229,176,133,.2),0 0 18px rgba(229,176,133,.35)!important}
+  .month-day.today:not(.checked){animation:todayQuietPulse 3.8s ease-in-out infinite}
+  .month-day.checked .month-check{background:#e6b184!important;color:#261b19!important;box-shadow:0 0 10px rgba(234,176,130,.42)!important}
+  .month-day:hover:not(.outside){transform:translateY(-2px);border-color:rgba(219,194,169,.32)}
+  .month-legend,.month-note{color:#c5d0e2!important}
+  .month-note{background:rgba(5,12,26,.20)!important;border-color:rgba(198,215,240,.17)!important}
+  @keyframes todayQuietPulse{0%,100%{filter:brightness(.94)}50%{filter:brightness(1.15)}}
+  .selection-summary strong{color:#fff0de!important}
+  .notice{color:#f1dfc9!important}
+  #view-schedule .panel{background:rgba(4,10,22,.16)!important}
+  #view-schedule .schedule-wrap{background:rgba(4,10,22,.13)!important;backdrop-filter:blur(2px) saturate(120%)!important;-webkit-backdrop-filter:blur(2px) saturate(120%)!important}
+  #view-schedule .schedule-table thead th{background:rgba(18,33,57,.34)!important}
+  #view-schedule .schedule-table tbody th{background:rgba(10,22,41,.30)!important}
+  #view-schedule .schedule-table .school{background:rgba(102,129,163,.10)!important}
+  #view-schedule .schedule-table .math{background:rgba(188,139,57,.11)!important}
+  #view-schedule .schedule-table .physics{background:rgba(190,103,77,.10)!important}
+  #view-schedule .schedule-table .chemistry{background:rgba(81,143,99,.10)!important}
+  #view-schedule .schedule-table .biology{background:rgba(133,105,169,.11)!important}
+  #view-schedule .schedule-table .vact{background:rgba(76,125,177,.12)!important}
+  #view-schedule .schedule-table .english{background:rgba(42,82,105,.24)!important}
+  #view-schedule .schedule-table .customStudy{background:rgba(76,111,174,.12)!important}
+  #view-schedule .schedule-table .customPersonal{background:rgba(145,94,148,.12)!important}
+  #view-schedule .schedule-table .customBreak{background:rgba(77,137,105,.12)!important}
+  #view-schedule .schedule-table .rest{background:rgba(117,131,154,.07)!important}
+  #view-schedule .schedule-table .blank{background:rgba(14,24,40,.08)!important}
+  .idle-scene-caption,.idle-scene-subtitle,.idle-brand,.idle-hint{display:none!important}
+  .idle-vignette{
+    background:radial-gradient(ellipse at 50% 45%,rgba(4,8,19,.01),rgba(3,7,18,.10) 58%,rgba(2,5,14,.46) 100%),
+      linear-gradient(180deg,rgba(2,6,16,.14),transparent 27%,transparent 66%,rgba(2,6,16,.42))!important;
+  }
+  .idle-scene-media img{filter:brightness(.80) saturate(.90) contrast(1.08)!important}
+  @media(max-width:760px){
+    .persistence-note{font-size:11px;padding:10px 11px}
+    .streak-progress{width:min(230px,95%)}
+    .month-day{border-radius:10px}
+  }
+  @media(prefers-reduced-motion:reduce){
+    body:after,.badge-ring,.month-day.today:not(.checked){animation:none!important}
+    body{background-attachment:scroll,scroll,scroll!important}
+  }
+
 </style>
 </head>
 <body>
@@ -1557,7 +1691,7 @@
   <div class="idle-vignette" aria-hidden="true"></div>
   <div class="idle-particles" id="idleParticles" aria-hidden="true"></div>
   <div class="idle-hud">
-    <h2 class="idle-scene-caption" id="idleSceneCaption">Một thế giới yên tĩnh đang chờ bạn</h2>
+    
     <button class="idle-enter-btn" id="idleEnterBtn" type="button">✦ VÀO HỌC</button>
   </div>
 </div>
@@ -1574,7 +1708,7 @@
 
   <div class="connection-banner">
     <span class="connection-state"><i class="connection-dot" id="networkDot"></i><span id="networkLabel">Đang kiểm tra kết nối…</span></span>
-    <span id="appVersionLabel">Study Streak Online · v1.0.31</span>
+    <span id="appVersionLabel">Study Streak Online · v1.0.32</span>
   </div>
   <div class="update-banner" id="updateBanner" role="status">
     <span>✨ Có phiên bản Study Streak mới. Dữ liệu học tập của bạn vẫn được giữ nguyên.</span>
@@ -1616,6 +1750,10 @@
         </div>
       </div>
       <div class="streak-sub" id="badgeCaption">Bấm điểm danh để bắt đầu chuỗi!</div>
+      <div class="streak-progress" aria-label="Tiến độ đến mốc 30 ngày">
+        <div class="streak-progress-top"><span>HÀNH TRÌNH 30 NGÀY</span><strong id="streakProgressText">0 / 30</strong></div>
+        <div class="streak-progress-track"><span id="streakProgressBar"></span></div>
+      </div>
       <button type="button" class="btn btn-primary checkin-button" id="checkinBtn">🔥 Điểm danh hôm nay</button>
       <div class="checkin-hint" id="checkinHint">Bạn chủ động bấm một lần mỗi ngày để ghi nhận streak.</div>
       <div class="celebration-layer" id="celebrationLayer" aria-hidden="true"></div>
@@ -1637,11 +1775,15 @@
       <div class="grid-main">
         <div class="panel">
           <h2>Nhịp học tập của bạn</h2>
-          <p class="panel-intro">Mỗi ngày bạn tự bấm điểm danh một lần. Ghé trang mà chưa bấm thì streak chưa tăng.</p>
+          <p class="panel-intro">Không cần hoàn hảo hay học thật nhiều trong một ngày. Chỉ cần quay lại, tiến thêm một bước nhỏ và bền bỉ với mục tiêu của mình.</p>
           <div class="stats">
             <div class="stat"><strong id="currentStat">0</strong><span>Ngày hiện tại 🔥</span></div>
             <div class="stat"><strong id="bestStat">0</strong><span>Kỷ lục cá nhân</span></div>
             <div class="stat"><strong id="totalStat">0</strong><span>Ngày đã điểm danh</span></div>
+          </div>
+          <div class="persistence-note" id="persistenceNote" aria-live="polite">
+            <span class="persistence-note-icon" aria-hidden="true">✦</span>
+            <span>Mỗi lần bạn quay lại là một lần bạn tiến gần hơn đến mục tiêu.</span>
           </div>
           <div class="mini-row"><b>Hôm nay</b><span id="todayLabel">Đã điểm danh</span></div>
           <div class="mini-row"><b>Ngày gần nhất</b><span id="lastCheckLabel">—</span></div>
@@ -1656,6 +1798,9 @@
             <div class="month-heading">
               <strong id="monthTitle">Tháng này</strong>
               <span id="monthSummary">Chưa có lượt điểm danh</span>
+              <div class="month-progress-track" role="progressbar" aria-label="Tiến độ điểm danh trong tháng" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                <span id="monthProgressBar"></span>
+              </div>
             </div>
             <button type="button" class="month-nav-button" id="monthNext" aria-label="Tháng sau">›</button>
           </div>
@@ -1942,7 +2087,7 @@
   <div class="checkin-fx" id="checkinFx" aria-hidden="true"></div>
 
   <div class="schedule-toast" id="scheduleToast" role="alert" aria-live="assertive"><button type="button" id="closeScheduleToast" aria-label="Đóng">×</button><strong id="toastTitle">Đến giờ học rồi!</strong><span id="toastText"></span></div>
-  <footer class="footer"><span>Study Streak Online · v1.0.31 · PWA offline-first</span><span>Nguồn ảnh & thông tin quyền sử dụng · <a href="./ASSET-CREDITS.html" target="_blank" rel="noopener">Nguồn ảnh</a></span><span>Streak và lịch lưu cục bộ; đồng bộ đám mây là tùy chọn.</span></footer>
+  <footer class="footer"><span>Study Streak Online · v1.0.32 · PWA offline-first</span><span>Nguồn ảnh & thông tin quyền sử dụng · <a href="./ASSET-CREDITS.html" target="_blank" rel="noopener">Nguồn ảnh</a></span><span>Streak và lịch lưu cục bộ; đồng bộ đám mây là tùy chọn.</span></footer>
 </div>
 
 <script>
@@ -2001,6 +2146,7 @@
     {id:'coral',name:'Ngày San Hô',short:'NGÀY SAN HÔ',title:'RỰC RỠ TỪ NHỮNG ĐIỀU NHỎ',icon:'🪸',motif:'✿',a:'#e78d79',b:'#ffe0c7',c:'#59a9af',ink:'#995b4f',wash:'#fff1ed',soft:'#f7d6cd',glow:'rgba(229,137,122,.3)',border:'rgba(217,124,107,.35)',shadow:'rgba(199,104,91,.28)'}
   ];
   const PHOTO_ART = {
+    neonRainCity:'https://lofistudy247.com/images/cyberpunk_neon_rain/cyberpunk_neon_rain_0287143933.webp',
     roomWindow:'https://cdn.theanimegallery.com/theanimegallery/16dfe0e1-9124-4fa2-9760-c607bee0796d-anime-bedroom-background.webp',
     roomCity:'https://backiee.com/static/wallpapers/1000x563/439276.jpg',
     roomStars:'https://image.cdn2.seaart.me/2023-11-26/23749555857165317/ffb4f4cb012709de80d6a9dae1321d40e6d0cc7d_high.webp',
@@ -2299,6 +2445,21 @@
     const activeStreak = checkedToday || canContinue ? state.streak : 0;
 
     $('badgeDay').textContent = activeStreak;
+    const streakPercent = Math.min(30,Math.max(0,activeStreak)) / 30 * 100;
+    $('badgeRing').style.setProperty('--streak-pct', streakPercent + '%');
+    const streakProgress = $('streakProgressBar');
+    if (streakProgress) streakProgress.style.width = streakPercent + '%';
+    const streakProgressText = $('streakProgressText');
+    if (streakProgressText) streakProgressText.textContent = activeStreak >= 30 ? '30 / 30 · ĐẠT MỐC' : Math.min(30,activeStreak) + ' / 30';
+    const persistenceNote = $('persistenceNote');
+    if (persistenceNote) {
+      persistenceNote.querySelector('span:last-child').textContent = checkedToday
+        ? 'Hôm nay bạn đã giữ lời hứa với bản thân. Một chiến thắng nhỏ nhưng rất đáng tự hào.'
+        : canContinue
+          ? 'Chỉ cần bắt đầu bằng một bước nhỏ hôm nay. Bạn đang nối tiếp điều mình đã kiên trì xây dựng.'
+          : state.best > 0
+            ? 'Một ngày ngắt quãng không xóa đi nỗ lực cũ. Bạn luôn có thể bắt đầu lại từ hôm nay.'
+            : 'Đừng đợi cảm hứng mới bắt đầu. Hãy học một chút trước, động lực sẽ dần đến.';
     $('badgeCaption').textContent = checkedToday
       ? (activeStreak === 1 ? 'Bạn đã mở đầu chuỗi hôm nay!' : `Bạn đã giữ nhịp ${activeStreak} ngày!`)
       : canContinue
@@ -2337,6 +2498,11 @@
     const count = state.dates.filter(date => date.startsWith(monthKey)).length;
     $('monthTitle').textContent = new Intl.DateTimeFormat('vi-VN',{month:'long',year:'numeric'}).format(new Date(year,month,1,12));
     $('monthSummary').textContent = `Đã điểm danh ${count}/${daysInMonth} ngày trong tháng`;
+    const monthPercent = daysInMonth ? count / daysInMonth * 100 : 0;
+    const monthProgress = $('monthProgressBar');
+    if (monthProgress) monthProgress.style.width = monthPercent + '%';
+    const monthProgressTrack = monthProgress?.parentElement;
+    if (monthProgressTrack) monthProgressTrack.setAttribute('aria-valuenow',String(Math.round(monthPercent)));
     $('monthPrev').disabled = year < 2000;
     const currentMonth = new Date(new Date().getFullYear(),new Date().getMonth(),1,12);
     $('monthNext').disabled = calendarMonth.getTime() >= currentMonth.getTime();
@@ -2692,27 +2858,21 @@
 
   // Màn hình thư giãn chỉ xuất hiện khi đang ở Tổng quan và không có tương tác 60 giây.
   const IDLE_SCENES = [
-    {title:'Góc phòng nhìn ra thành phố đêm',subtitle:'Một căn phòng yên tĩnh, cửa sổ mở ra biển đèn đô thị.',src:PHOTO_ART.roomWindow,fallback:PHOTO_ART.roomCity,effect:'dream'},
-    {title:'Phòng nhỏ bên ô cửa mưa',subtitle:'Ánh đèn thành phố và mưa đêm phía ngoài khung cửa.',src:PHOTO_ART.roomCity,fallback:PHOTO_ART.roomStars,effect:'rain'},
-    {title:'Một góc phòng giữa trời sao',subtitle:'Nghỉ một chút bên cửa sổ, ngắm thế giới rộng lớn phía xa.',src:PHOTO_ART.roomStars,fallback:PHOTO_ART.roomWindow,effect:'cosmos'},
-    {title:'Thành phố hiện đại nhìn từ trên cao',subtitle:'Những tòa nhà hiện rõ dưới ánh đèn đêm.',src:PHOTO_ART.cityClear,fallback:PHOTO_ART.cityTower,effect:'city'},
-    {title:'Đường chân trời của siêu đô thị',subtitle:'Kiến trúc cao tầng và ánh sáng thành phố trải dài.',src:PHOTO_ART.cityTower,fallback:PHOTO_ART.cityDubai,effect:'city'},
-    {title:'Thành phố bên mặt nước lúc đêm',subtitle:'Một bức tranh đô thị thực với đường chân trời rõ nét.',src:PHOTO_ART.cityDubai,fallback:PHOTO_ART.cityClear,effect:'city'},
-    {title:'Đô thị anime dưới bầu trời sao',subtitle:'Những ngọn tháp tương lai và ánh sáng trên đường chân trời.',src:PHOTO_ART.animeCity,fallback:PHOTO_ART.animeCityNight,effect:'city'},
-    {title:'Thành phố neon sau ô cửa',subtitle:'Từ căn phòng nhỏ nhìn ra thế giới hiện đại rực rỡ.',src:PHOTO_ART.animeCityNight,fallback:PHOTO_ART.roomWindow,effect:'dream'},
-    {title:'Mưa rơi trên hồ lúc chiều muộn',subtitle:'Hạt mưa chạm mặt nước thật, tạo những vòng gợn lan nhẹ.',src:PHOTO_ART.rainLake,fallback:PHOTO_ART.rainLakeStorm,effect:'rain'},
-    {title:'Hồ sương mờ và rừng xa',subtitle:'Mặt hồ thật phẳng lặng, sương mỏng trôi ngang đường chân trời.',src:PHOTO_ART.mistLake,fallback:PHOTO_ART.mistLakeWide,effect:'mist'},
-    {title:'Mặt hồ trong mưa dịu',subtitle:'Những gợn nước nhỏ dưới màn mưa liêu diêu.',src:PHOTO_ART.rainLakeStorm,fallback:PHOTO_ART.rainLake,effect:'rain'},
-    {title:'Hồ rừng tĩnh lặng',subtitle:'Ảnh chụp thật của mặt hồ và bóng cây phản chiếu.',src:PHOTO_ART.mistLakeWide,fallback:PHOTO_ART.mistLake,effect:'mist'},
-    {title:'Hoa đào nở bên hồ lúc hoàng hôn',subtitle:'Sắc hồng của hoa và mặt nước phản chiếu ánh chiều.',src:PHOTO_ART.sakuraSunset,fallback:PHOTO_ART.sakuraBridge,effect:'petals'},
-    {title:'Vườn sakura dưới ánh trăng',subtitle:'Cành hoa đào soi bóng trên mặt hồ đêm dịu.',src:PHOTO_ART.sakuraMoon,fallback:PHOTO_ART.sakuraLantern,effect:'petals'},
-    {title:'Cầu gỗ giữa mùa hoa đào',subtitle:'Một khu vườn Nhật Bản thơ mộng với cánh hoa bay.',src:PHOTO_ART.sakuraBridge,fallback:PHOTO_ART.sakuraLantern,effect:'petals'},
-    {title:'Đèn lồng và hoa đào bên hồ',subtitle:'Ánh đèn ấm áp hòa cùng sắc hồng của mùa xuân.',src:PHOTO_ART.sakuraLantern,fallback:PHOTO_ART.sakuraMoon,effect:'petals'},
-    {title:'Hoa đào rơi trên mặt nước',subtitle:'Một buổi chiều yên ả với cánh hoa trôi theo làn nước.',src:PHOTO_ART.sakuraRain,fallback:PHOTO_ART.sakuraSunset,effect:'petals'},
-    {title:'Góc nhìn từ phòng ra bầu trời rộng',subtitle:'Một nơi nhỏ để nghỉ mắt trước khi quay lại học tập.',src:PHOTO_ART.roomStars,fallback:PHOTO_ART.roomCity,effect:'dream'},
-    {title:'Đại đô thị về đêm',subtitle:'Những tòa nhà sáng rõ và đường chân trời hiện đại.',src:PHOTO_ART.cityTower,fallback:PHOTO_ART.animeCity,effect:'city'},
-    {title:'Hồ nước mờ sương lúc bình minh',subtitle:'Mặt nước thật, bóng cây xa và ánh sáng đầu ngày.',src:PHOTO_ART.mistLake,fallback:PHOTO_ART.rainLake,effect:'mist'}
-  ];
+    {title:'Ô cửa sổ nhỏ trong đêm mưa',subtitle:'',src:PHOTO_ART.roomWindow,fallback:PHOTO_ART.roomStars,effect:'rain'},
+    {title:'Một góc phòng yên tĩnh dưới trời sao',subtitle:'',src:PHOTO_ART.roomStars,fallback:PHOTO_ART.roomWindow,effect:'dream'},
+    {title:'Thành phố neon sau màn mưa',subtitle:'',src:PHOTO_ART.neonRainCity,fallback:PHOTO_ART.roomWindow,effect:'city'},
+    {title:'Mưa chạm mặt hồ lúc chiều muộn',subtitle:'',src:PHOTO_ART.rainLake,fallback:PHOTO_ART.rainLakeStorm,effect:'rain'},
+    {title:'Hồ rừng mờ sương',subtitle:'',src:PHOTO_ART.mistLake,fallback:PHOTO_ART.mistLakeWide,effect:'mist'},
+    {title:'Mặt hồ lặng sau cơn mưa',subtitle:'',src:PHOTO_ART.rainLakeStorm,fallback:PHOTO_ART.rainLake,effect:'rain'},
+    {title:'Bóng cây xa trên mặt nước',subtitle:'',src:PHOTO_ART.mistLakeWide,fallback:PHOTO_ART.mistLake,effect:'mist'},
+    {title:'Hoa anh đào khi thành phố lên đèn',subtitle:'',src:PHOTO_ART.sakuraMoon,fallback:PHOTO_ART.sakuraBridge,effect:'petals'},
+    {title:'Khu vườn hoa đào dưới trăng',subtitle:'',src:PHOTO_ART.sakuraBridge,fallback:PHOTO_ART.sakuraLantern,effect:'petals'},
+    {title:'Ánh đèn lồng ấm giữa vườn đêm',subtitle:'',src:PHOTO_ART.sakuraLantern,fallback:PHOTO_ART.sakuraMoon,effect:'petals'},
+    {title:'Cánh hoa trôi trên mặt nước',subtitle:'',src:PHOTO_ART.sakuraRain,fallback:PHOTO_ART.sakuraSunset,effect:'petals'},
+    {title:'Một khoảng lặng giữa những vì sao',subtitle:'',src:PHOTO_ART.galaxy,fallback:PHOTO_ART.starLake,effect:'cosmos'},
+    {title:'Mặt hồ và bóng núi xa',subtitle:'',src:PHOTO_ART.mountain,fallback:PHOTO_ART.ocean,effect:'mist'},
+    {title:'Bình yên bên bờ hồ đêm',subtitle:'',src:PHOTO_ART.ocean,fallback:PHOTO_ART.mistLakeWide,effect:'mist'}
+  ];;
   const IDLE_DELAY_MS = 30000;
   const IDLE_SCENE_INTERVAL_MS = 8000;
   const IDLE_IMAGE_TIMEOUT_MS = 4500;
@@ -2801,7 +2961,8 @@
     incoming.classList.remove('is-active');
     incoming.onload = null;
     incoming.onerror = null;
-    $('idleSceneCaption').textContent = scene.title;
+    const sceneCaption = $('idleSceneCaption');
+    if (sceneCaption) sceneCaption.textContent = scene.title;
     const subtitle = $('idleSceneSubtitle');
     if (subtitle) subtitle.textContent = scene.subtitle || 'Một khoảng lặng nhỏ giữa hành trình học tập.';
     $('idleSanctuary').dataset.scene = scene.effect;
