@@ -312,6 +312,42 @@
   @media(max-width:760px){.badge-ring{width:154px;height:154px}.badge-flame{font-size:30px}}
   @media(prefers-reduced-motion:reduce){.badge-ring:before,.badge-ring:after,.badge-inner:before{animation:none!important}.checkin-button,.month-day{transition:none!important}}
 
+  /* v1.0.5 — mỗi lần điểm danh là một màn ăn mừng ngẫu nhiên */
+  .celebration-card{z-index:2}
+  .celebration-effect-label{margin:2px auto 8px;font-size:11px;font-weight:1000;letter-spacing:.18em;color:#ffd58e;text-transform:uppercase;text-shadow:0 0 16px rgba(255,157,58,.5)}
+  .checkin-fx{position:fixed;inset:0;z-index:10001;overflow:hidden;pointer-events:none;visibility:hidden;isolation:isolate}
+  .checkin-fx.active{visibility:visible}
+  .checkin-fx:before{content:"";position:absolute;inset:0;opacity:0;pointer-events:none}
+  .checkin-fx.fx-lightning:before{background:radial-gradient(ellipse at 50% 48%,rgba(219,247,255,.78),rgba(80,177,255,.2) 32%,transparent 72%);animation:lightningFlash 1.12s ease-out both}
+  .fx-bolt{position:absolute;left:50%;top:-2vh;width:min(56vw,520px);height:104vh;transform:translateX(-50%);overflow:visible}
+  .fx-bolt path{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1800;stroke-dashoffset:1800}
+  .fx-bolt .fx-bolt-halo{stroke:#49baff;stroke-width:36;opacity:.68;filter:blur(8px);animation:boltDraw .62s cubic-bezier(.15,.7,.2,1) forwards}
+  .fx-bolt .fx-bolt-main{stroke:#f5feff;stroke-width:9;filter:drop-shadow(0 0 10px #8ce1ff) drop-shadow(0 0 26px #3caaff);animation:boltDraw .48s cubic-bezier(.15,.7,.2,1) forwards}
+  .fx-bolt .fx-bolt-branch{stroke:#dff8ff;stroke-width:5;filter:drop-shadow(0 0 10px #7bd7ff);animation:boltDraw .38s ease-out .14s forwards}
+  .fx-impact{position:absolute;left:50%;top:59%;width:12px;height:12px;border:3px solid #e9fbff;border-radius:50%;box-shadow:0 0 22px 9px #6bcfff,0 0 65px 25px rgba(70,170,255,.65);transform:translate(-50%,-50%) scale(.2);animation:lightningImpact .82s ease-out .38s both}
+  .checkin-fx.fx-fire:before{background:linear-gradient(0deg,rgba(255,79,18,.2),rgba(255,170,48,.08) 22%,transparent 62%);animation:fireScreenGlow 2.1s ease-out both}
+  .fx-fire-glow{position:absolute;left:-12%;right:-12%;bottom:-22vh;height:64vh;background:radial-gradient(ellipse at 50% 100%,rgba(255,224,103,.8),rgba(255,105,26,.42) 34%,rgba(226,40,12,.12) 65%,transparent 78%);filter:blur(17px);animation:fireGlow 2s ease-out both}
+  .fx-flame-tongue{position:absolute;left:var(--x);bottom:-27vh;width:var(--w);height:var(--h);border-radius:55% 45% 20% 20%;background:radial-gradient(ellipse at 50% 78%,#fffbd2 0 5%,#ffe36b 18%,#ff9b31 43%,#f04417 67%,transparent 78%);filter:drop-shadow(0 0 13px rgba(255,119,30,.72));opacity:0;transform:rotate(var(--tilt)) scale(.75);transform-origin:50% 100%;animation:fireRise var(--duration) cubic-bezier(.16,.62,.23,1) var(--delay) forwards}
+  .fx-ember{position:absolute;left:var(--x);bottom:var(--y);width:var(--size);height:var(--size);border-radius:50%;background:radial-gradient(circle,#fff7b7 0 18%,#ffbd43 42%,#f24d1c 75%);box-shadow:0 0 12px #ff8b32;opacity:0;animation:emberLift var(--duration) ease-out var(--delay) forwards}
+  .checkin-fx.fx-rocket:before{background:radial-gradient(ellipse at 18% 86%,rgba(71,164,255,.18),transparent 48%);animation:rocketBackdrop 2.25s ease-out both}
+  .fx-rocket{position:absolute;left:-18vw;bottom:-18vh;display:block;font-size:clamp(58px,9vw,100px);line-height:1;filter:drop-shadow(0 0 12px rgba(255,182,80,.9)) drop-shadow(0 0 30px rgba(73,165,255,.7));animation:rocketAcross 2.2s cubic-bezier(.15,.68,.28,1) both}
+  .fx-rocket:before{content:"";position:absolute;z-index:-1;left:-175%;top:55%;width:clamp(120px,25vw,280px);height:13px;transform:translateY(-50%);border-radius:99px;background:linear-gradient(90deg,transparent,rgba(80,169,255,.08),rgba(113,207,255,.72),#fff2be);filter:blur(5px)}
+  .fx-star-trail{position:absolute;left:var(--x);top:var(--y);width:var(--size);height:var(--size);border-radius:50%;background:#fff8cb;box-shadow:0 0 10px 3px rgba(120,195,255,.75);opacity:0;animation:rocketStar 1.3s ease-out var(--delay) both}
+  .badge-ring.is-struck{animation:electricRing .8s ease-out!important}
+  @keyframes lightningFlash{0%,100%{opacity:0}7%{opacity:.9}16%{opacity:.18}24%{opacity:.74}40%{opacity:0}}
+  @keyframes boltDraw{0%{stroke-dashoffset:1800;opacity:0}12%{opacity:1}100%{stroke-dashoffset:0;opacity:1}}
+  @keyframes lightningImpact{0%{opacity:0;transform:translate(-50%,-50%) scale(.2)}28%{opacity:1}100%{opacity:0;transform:translate(-50%,-50%) scale(16)}}
+  @keyframes fireScreenGlow{0%{opacity:0}25%{opacity:1}100%{opacity:0}}
+  @keyframes fireGlow{0%{opacity:0;transform:scale(.7)}25%{opacity:1}100%{opacity:.15;transform:scale(1.25)}}
+  @keyframes fireRise{0%{opacity:0;transform:translate3d(0,12vh,0) rotate(var(--tilt)) scale(.55,.7)}18%{opacity:.95}68%{opacity:.86}100%{opacity:0;transform:translate3d(var(--drift),-105vh,0) rotate(calc(var(--tilt) * -1)) scale(1.08,.9)}}
+  @keyframes emberLift{0%{opacity:0;transform:translate3d(0,0,0) scale(.4)}18%{opacity:1}100%{opacity:0;transform:translate3d(var(--drift),-80vh,0) scale(1.6)}}
+  @keyframes rocketBackdrop{0%,100%{opacity:0}18%{opacity:1}}
+  @keyframes rocketAcross{0%{opacity:0;transform:translate3d(0,0,0) rotate(45deg) scale(.62)}12%{opacity:1}82%{opacity:1}100%{opacity:0;transform:translate3d(132vw,-132vh,0) rotate(45deg) scale(1.08)}}
+  @keyframes rocketStar{0%{opacity:0;transform:translate3d(0,0,0) scale(.3)}22%{opacity:1}100%{opacity:0;transform:translate3d(34vw,-34vh,0) scale(1.25)}}
+  @keyframes electricRing{0%,100%{filter:brightness(1);box-shadow:0 13px 34px rgba(226,103,37,.34),inset 0 2px 7px rgba(255,255,255,.95)}24%{filter:brightness(1.7) saturate(1.7);box-shadow:0 0 35px #b7edff,0 0 82px #4bbcff,inset 0 0 24px #fff}60%{filter:brightness(1.25)}}
+  @media(max-width:600px){.fx-bolt{width:82vw}.fx-rocket{font-size:66px}.celebration-effect-label{font-size:10px;letter-spacing:.12em}}
+  @media(prefers-reduced-motion:reduce){.checkin-fx{display:none!important}.badge-ring.is-struck{animation:none!important}}
+
 </style>
 </head>
 <body>
@@ -323,7 +359,7 @@
 
   <div class="connection-banner">
     <span class="connection-state"><i class="connection-dot" id="networkDot"></i><span id="networkLabel">Đang kiểm tra kết nối…</span></span>
-    <span id="appVersionLabel">Study Streak Online · v1.0.4</span>
+    <span id="appVersionLabel">Study Streak Online · v1.0.5</span>
   </div>
   <div class="update-banner" id="updateBanner" role="status">
     <span>✨ Có phiên bản Study Streak mới. Dữ liệu học tập của bạn vẫn được giữ nguyên.</span>
@@ -612,17 +648,20 @@
         <div class="celebration-orbit"></div>
         <span class="celebration-spark s1">✦</span><span class="celebration-spark s2">✧</span><span class="celebration-spark s3">✦</span><span class="celebration-spark s4">✧</span>
         <div class="celebration-ring"><div class="celebration-core">
-          <div class="celebration-flame">🔥</div><div class="celebration-number" id="celebrationDay">1</div><div class="celebration-day">DAY</div>
+          <div class="celebration-flame" id="celebrationFlame">🔥</div><div class="celebration-number" id="celebrationDay">1</div><div class="celebration-day">DAY</div>
         </div></div>
       </div>
+      <p class="celebration-effect-label" id="celebrationEffectLabel">🔥 NGỌN LỬA BẮT ĐẦU BÙNG CHÁY!</p>
       <p class="celebration-message" id="celebrationMessage">Chuỗi học tập bắt đầu!</p>
       <p class="celebration-note" id="celebrationNote">Không cần hoàn hảo. Chỉ cần bạn tiếp tục quay lại.</p>
       <div class="celebration-footer"><button type="button" class="btn btn-primary" id="celebrationContinue">Tiếp tục hành trình ✨</button></div>
     </div>
   </div>
 
+  <div class="checkin-fx" id="checkinFx" aria-hidden="true"></div>
+
   <div class="schedule-toast" id="scheduleToast" role="alert" aria-live="assertive"><button type="button" id="closeScheduleToast" aria-label="Đóng">×</button><strong id="toastTitle">Đến giờ học rồi!</strong><span id="toastText"></span></div>
-  <footer class="footer"><span>Study Streak Online · v1.0.4 · PWA offline-first</span><span>Streak và lịch lưu cục bộ; đồng bộ đám mây là tùy chọn.</span></footer>
+  <footer class="footer"><span>Study Streak Online · v1.0.5 · PWA offline-first</span><span>Streak và lịch lưu cục bộ; đồng bộ đám mây là tùy chọn.</span></footer>
 </div>
 
 <script>
@@ -632,7 +671,7 @@
   const CLOUD_CONFIG_KEY = 'study-streak-cloud-config-v1';
   const CLOUD_SESSION_KEY = 'study-streak-cloud-session-v1';
   const CLOUD_LINKED_PREFIX = 'study-streak-cloud-linked-v1:';
-  const APP_VERSION = '1.0.4';
+  const APP_VERSION = '1.0.5';
   let cloudSession = null;
   let cloudConfig = null;
   let cloudReady = false;
@@ -801,13 +840,116 @@
     if(next<=currentMonth){calendarMonth=next;renderMonthCalendar();}
   });
 
+  let checkInFxTimer = 0;
+  let lastCheckInEffect = '';
+
+  function chooseCheckInEffect() {
+    const effects = ['lightning','fire','rocket'];
+    const available = effects.filter(effect => effect !== lastCheckInEffect);
+    const selected = available[Math.floor(Math.random() * available.length)] || effects[0];
+    lastCheckInEffect = selected;
+    return selected;
+  }
+
+  function stopCheckInFX() {
+    if (checkInFxTimer) window.clearTimeout(checkInFxTimer);
+    checkInFxTimer = 0;
+    const layer = $('checkinFx');
+    if (layer) {
+      layer.className = 'checkin-fx';
+      layer.replaceChildren();
+    }
+    $('badgeRing').classList.remove('is-struck');
+  }
+
+  function playCheckInFX(effect) {
+    const layer = $('checkinFx');
+    if (!layer || window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
+    stopCheckInFX();
+    layer.className = `checkin-fx active fx-${effect}`;
+
+    if (effect === 'lightning') {
+      const svgNS = 'http://www.w3.org/2000/svg';
+      const svg = document.createElementNS(svgNS, 'svg');
+      svg.setAttribute('viewBox', '0 0 300 900');
+      svg.setAttribute('preserveAspectRatio', 'none');
+      svg.classList.add('fx-bolt');
+      svg.innerHTML = `
+        <path class="fx-bolt-halo" d="M202 -25 L166 108 L213 158 L133 282 L194 329 L91 508 L145 545 L68 704"/>
+        <path class="fx-bolt-main" d="M202 -25 L166 108 L213 158 L133 282 L194 329 L91 508 L145 545 L68 704"/>
+        <path class="fx-bolt-branch" d="M166 108 L92 180 L126 221"/>
+        <path class="fx-bolt-branch" d="M194 329 L260 392 L218 430"/>
+      `;
+      layer.append(svg);
+      const impact = document.createElement('span');
+      impact.className = 'fx-impact';
+      layer.append(impact);
+      const ring = $('badgeRing');
+      ring.classList.remove('is-struck');
+      void ring.offsetWidth;
+      ring.classList.add('is-struck');
+    } else if (effect === 'fire') {
+      const glow = document.createElement('span');
+      glow.className = 'fx-fire-glow';
+      layer.append(glow);
+      for (let i = 0; i < 18; i++) {
+        const flame = document.createElement('span');
+        flame.className = 'fx-flame-tongue';
+        flame.style.setProperty('--x', `${Math.round((i / 18) * 104 - 2)}%`);
+        flame.style.setProperty('--w', `${Math.round(42 + Math.random() * 72)}px`);
+        flame.style.setProperty('--h', `${Math.round(38 + Math.random() * 44)}vh`);
+        flame.style.setProperty('--tilt', `${Math.round(Math.random() * 26 - 13)}deg`);
+        flame.style.setProperty('--delay', `${(Math.random() * .38).toFixed(2)}s`);
+        flame.style.setProperty('--duration', `${(1.35 + Math.random() * .55).toFixed(2)}s`);
+        flame.style.setProperty('--drift', `${Math.round(Math.random() * 100 - 50)}px`);
+        layer.append(flame);
+      }
+      for (let i = 0; i < 24; i++) {
+        const ember = document.createElement('span');
+        ember.className = 'fx-ember';
+        ember.style.setProperty('--x', `${Math.round(Math.random() * 100)}%`);
+        ember.style.setProperty('--y', `${Math.round(Math.random() * 16 - 4)}vh`);
+        ember.style.setProperty('--size', `${Math.round(3 + Math.random() * 6)}px`);
+        ember.style.setProperty('--delay', `${(Math.random() * .5).toFixed(2)}s`);
+        ember.style.setProperty('--duration', `${(1.2 + Math.random() * .8).toFixed(2)}s`);
+        ember.style.setProperty('--drift', `${Math.round(Math.random() * 180 - 90)}px`);
+        layer.append(ember);
+      }
+    } else {
+      const rocket = document.createElement('span');
+      rocket.className = 'fx-rocket';
+      rocket.textContent = '🚀';
+      layer.append(rocket);
+      for (let i = 0; i < 16; i++) {
+        const star = document.createElement('span');
+        star.className = 'fx-star-trail';
+        star.style.setProperty('--x', `${Math.round(Math.random() * 78 + 8)}%`);
+        star.style.setProperty('--y', `${Math.round(Math.random() * 72 + 10)}%`);
+        star.style.setProperty('--size', `${Math.round(3 + Math.random() * 5)}px`);
+        star.style.setProperty('--delay', `${(Math.random() * .65).toFixed(2)}s`);
+        layer.append(star);
+      }
+    }
+
+    const duration = effect === 'rocket' ? 2600 : effect === 'fire' ? 2400 : 1500;
+    checkInFxTimer = window.setTimeout(stopCheckInFX, duration);
+  }
+
   function closeCelebration() {
+    stopCheckInFX();
+    $('celebrationFlame').textContent = '🔥';
     $('celebrationModal').hidden = true;
     document.body.classList.remove('celebration-open');
     $('checkinBtn').focus({preventScroll:true});
   }
 
   function celebrateCheckIn() {
+    const effect = chooseCheckInEffect();
+    const effectInfo = {
+      lightning: {icon:'⚡', label:'SÉT ĐÁNH KÍCH HOẠT CHUỖI HỌC!'},
+      fire: {icon:'🔥', label:'BIỂN LỬA BÙNG CHÁY!'},
+      rocket: {icon:'🚀', label:'TÊN LỬA BỨT PHÁ TOÀN MÀN HÌNH!'}
+    }[effect];
     const ring = $('badgeRing');
     const layer = $('celebrationLayer');
     ring.classList.remove('is-celebrating');
@@ -828,6 +970,8 @@
     window.setTimeout(() => layer.replaceChildren(), 2400);
 
     $('celebrationDay').textContent = state.streak;
+    $('celebrationFlame').textContent = effectInfo.icon;
+    $('celebrationEffectLabel').textContent = effectInfo.label;
     $('celebrationSubtitle').textContent = state.streak === 1
       ? 'Hôm nay là bước khởi đầu của một thói quen tốt.'
       : `Bạn đã quay lại và giữ lời hứa với bản thân ${state.streak} ngày liên tiếp.`;
@@ -861,6 +1005,7 @@
     }
     $('celebrationModal').hidden = false;
     document.body.classList.add('celebration-open');
+    playCheckInFX(effect);
     $('celebrationContinue').focus({preventScroll:true});
   }
 
