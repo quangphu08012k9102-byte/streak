@@ -403,9 +403,6 @@
   @keyframes sceneReveal{from{opacity:0;transform:scale(1.12)}to{opacity:.82;transform:scale(1.025)}}
   .checkin-fx.active{visibility:visible}
   .checkin-fx:before{content:"";position:absolute;inset:0;opacity:0;pointer-events:none}
-  .fx-bolt .fx-bolt-halo{stroke:#49baff;stroke-width:36;opacity:.68;filter:blur(8px);animation:boltDraw .62s cubic-bezier(.15,.7,.2,1) forwards}
-  .fx-bolt .fx-bolt-main{stroke:#f5feff;stroke-width:9;filter:drop-shadow(0 0 10px #8ce1ff) drop-shadow(0 0 26px #3caaff);animation:boltDraw .48s cubic-bezier(.15,.7,.2,1) forwards}
-  .fx-bolt .fx-bolt-branch{stroke:#dff8ff;stroke-width:5;filter:drop-shadow(0 0 10px #7bd7ff);animation:boltDraw .38s ease-out .14s forwards}
   .checkin-fx.fx-fire:before{background:linear-gradient(0deg,rgba(255,79,18,.2),rgba(255,170,48,.08) 22%,transparent 62%);animation:fireScreenGlow 2.1s ease-out both}
   .fx-fire-glow{position:absolute;left:-12%;right:-12%;bottom:-22vh;height:64vh;background:radial-gradient(ellipse at 50% 100%,rgba(255,224,103,.8),rgba(255,105,26,.42) 34%,rgba(226,40,12,.12) 65%,transparent 78%);filter:blur(17px);animation:fireGlow 2s ease-out both}
   .fx-flame-tongue{position:absolute;left:var(--x);bottom:-27vh;width:var(--w);height:var(--h);border-radius:55% 45% 20% 20%;background:radial-gradient(ellipse at 50% 78%,#fffbd2 0 5%,#ffe36b 18%,#ff9b31 43%,#f04417 67%,transparent 78%);filter:drop-shadow(0 0 13px rgba(255,119,30,.72));opacity:0;transform:rotate(var(--tilt)) scale(.75);transform-origin:50% 100%;animation:fireRise var(--duration) cubic-bezier(.16,.62,.23,1) var(--delay) forwards}
@@ -422,8 +419,8 @@
   @keyframes rocketAcross{0%{opacity:0;transform:translate3d(0,0,0) rotate(45deg) scale(.62)}12%{opacity:1}82%{opacity:1}100%{opacity:0;transform:translate3d(132vw,-132vh,0) rotate(45deg) scale(1.08)}}
   @keyframes rocketStar{0%{opacity:0;transform:translate3d(0,0,0) scale(.3)}22%{opacity:1}100%{opacity:0;transform:translate3d(34vw,-34vh,0) scale(1.25)}}
   @keyframes electricRing{0%,100%{filter:brightness(1);box-shadow:0 13px 34px rgba(226,103,37,.34),inset 0 2px 7px rgba(255,255,255,.95)}24%{filter:brightness(1.7) saturate(1.7);box-shadow:0 0 35px #b7edff,0 0 82px #4bbcff,inset 0 0 24px #fff}60%{filter:brightness(1.25)}}
-  @media(max-width:600px){.fx-bolt{width:82vw}.fx-rocket{font-size:66px}.celebration-effect-label{font-size:10px;letter-spacing:.12em}}
-  @media(prefers-reduced-motion:reduce){.checkin-fx{display:none!important}.badge-ring.is-struck{animation:none!important}}
+  @media(max-width:600px){.fx-rocket{font-size:66px}.celebration-effect-label{font-size:10px;letter-spacing:.12em}}
+  @media(prefers-reduced-motion:reduce){.checkin-fx{display:none!important}}
 
   /* v1.0.6 — thêm nhiều thế giới hiệu ứng điểm danh */
   .checkin-fx.fx-rain:before{background:linear-gradient(180deg,rgba(28,81,137,.12),rgba(45,142,201,.22));animation:rainMood 2.4s ease-out both}
@@ -739,7 +736,6 @@
 
 
   /* v1.0.15 — temporary world and animation preview controls */
-  .world-preview-tools{width:min(100%,310px);margin:13px auto 0;padding:11px 12px 10px;border:1px solid #414760;border-radius:15px;background:rgba(25,30,46,.72);box-shadow:inset 0 1px 0 rgba(255,255,255,.035)}
   .world-preview-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;font-size:9px;font-weight:950;letter-spacing:.09em;color:#d4c5e5}
   .world-preview-note{font-size:9px;font-weight:650;letter-spacing:0;color:#9fa6bc}
   .world-preview-actions{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
@@ -748,7 +744,6 @@
   .world-preview-actions button:active{transform:translateY(0)}
   .world-preview-actions button[hidden]{display:none}
   .world-preview-status{margin-top:7px;font-size:9px;line-height:1.4;text-align:center;color:#9fa6bc}
-  @media(max-width:520px){.world-preview-tools{width:100%;padding:10px 8px}.world-preview-actions button{font-size:9px;padding:7px 8px}}
 
 
   /* v1.0.16 — cinematic photographic scenes and stronger motion */
@@ -760,14 +755,9 @@
   }
   @keyframes sceneReveal{from{opacity:0}to{opacity:.96}}
   @keyframes sceneDrift{0%{transform:scale(1.04)}100%{transform:scale(1.17) translate3d(-1.5%,-.5%,0)}}
-  .checkin-fx.fx-rain .fx-scene-image,
   @keyframes stormCamera{0%{transform:scale(1.05) translateY(0)}55%{transform:scale(1.16) translateY(-1.2%)}100%{transform:scale(1.12) translateY(.5%)}}
   .checkin-fx.fx-rain .fx-rain-drop{width:3px;box-shadow:0 0 9px rgba(164,220,255,.8);opacity:.9}
   .checkin-fx.fx-rain .fx-rain-ripple{border-color:rgba(220,245,255,.84);border-width:2px}
-  .checkin-fx.fx-lightning:before{
-    background:rgba(214,235,255,.2);
-    animation:stormFlash 1.5s steps(1,end) 2 both;
-  }
   @keyframes stormFlash{0%,100%{opacity:0}8%{opacity:.9}12%{opacity:.12}18%{opacity:.72}23%{opacity:0}61%{opacity:0}66%{opacity:.8}71%{opacity:.08}76%{opacity:0}}
   .checkin-fx.fx-fire .fx-scene-image{
     filter:saturate(1.34) contrast(1.16) brightness(.91)!important;
