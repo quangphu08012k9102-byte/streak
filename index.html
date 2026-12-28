@@ -666,7 +666,7 @@
         <p class="panel-intro">Có thể chọn quiz đời sống hoặc câu hỏi lớp 12 theo môn đang chọn. Mỗi lượt chỉ một câu, kèm giải thích ngắn.</p>
         <div class="random-controls">
           <div class="field"><label for="quizMode">Chủ đề quiz</label>
-            <select id="quizMode"><option value="selected">Theo môn đang chọn</option><option value="life">Kiến thức đời sống</option><option value="all">Ngẫu nhiên</option></select>
+            <select id="quizMode"><option value="selected">Theo môn đang chọn</option><option value="life">Kiến thức đời sống</option><option value="challenge">Toán khó & hack não</option><option value="all">Ngẫu nhiên</option></select>
           </div>
           <button class="btn btn-primary" id="newQuiz">Tạo câu hỏi</button>
         </div>
@@ -1609,6 +1609,75 @@
   let currentQuiz = null;
   let selectedRandomAnswer = null;
   let selectedQuizAnswer = null;
+  let currentTopicChallenge = null;
+  let selectedTopicChallenge = null;
+  let lastTopicChallengeId = '';
+  const challengeDomainNames = {
+    algebra:'Đại số & phương trình',
+    geometry:'Hình học phẳng & không gian',
+    optimization:'Bài toán tối ưu',
+    number:'Số học & tổ hợp',
+    logic:'Logic & hack não'
+  };
+
+  function getTopicChallengePool() {
+    const domain=$('topicChallengeDomain').value;
+    const level=$('topicChallengeLevel').value;
+    return challengeBank.filter(q=>(domain==='all'||q.domain===domain)&&(level==='all'||q.level===level));
+  }
+
+  function drawTopicChallenge() {
+    const pool=getTopicChallengePool();
+    if(!pool.length) return;
+    const q=pickDifferent(pool,lastTopicChallengeId);
+    currentTopicChallenge=q;
+    lastTopicChallengeId=q.id;
+    selectedTopicChallenge=null;
+    $('topicChallengeEmpty').classList.add('hidden');
+    $('topicChallengeResult').classList.add('show');
+    $('topicChallengeTag').textContent=q.tag;
+    $('topicChallengeLevelLabel').textContent=q.level==='extreme'?'CỰC KHÓ':'VẬN DỤNG CAO';
+    $('topicChallengeTitle').textContent=q.title;
+    $('topicChallengePrompt').textContent=q.prompt;
+    $('topicChallengeAnswers').replaceChildren();
+    $('topicChallengeHintBox').classList.add('hidden');
+    $('topicChallengeHintBox').textContent='';
+    $('topicChallengeFeedback').className='feedback';
+    $('topicChallengeFeedback').textContent='';
+    $('topicChallengeCheck').disabled=true;
+    q.options.forEach((option,index)=>{
+      const label=document.createElement('label');label.className='answer';
+      const input=document.createElement('input');input.type='radio';input.name='topic-challenge-answer';input.value=index;
+      input.addEventListener('change',()=>{selectedTopicChallenge=index;$('topicChallengeCheck').disabled=false;});
+      const span=document.createElement('span');span.textContent=option;
+      label.append(input,span);$('topicChallengeAnswers').append(label);
+    });
+  }
+
+  function checkTopicChallenge() {
+    if(!currentTopicChallenge||selectedTopicChallenge===null)return;
+    const q=currentTopicChallenge,correct=selectedTopicChallenge===q.correct;
+    const feedback=$('topicChallengeFeedback');
+    feedback.className='feedback show '+(correct?'correct':'wrong');
+    feedback.textContent=(correct?'Bạn đã giải đúng. ':'Chưa đúng — hãy xem lại cấu trúc lập luận. ')+q.explain;
+    $('topicChallengeCheck').disabled=true;
+  }
+
+  $('topicChallengeStart').addEventListener('click',drawTopicChallenge);
+  $('topicChallengeNext').addEventListener('click',drawTopicChallenge);
+  $('topicChallengeCheck').addEventListener('click',checkTopicChallenge);
+  $('topicChallengeHint').addEventListener('click',()=>{
+    if(!currentTopicChallenge)return;
+    const box=$('topicChallengeHintBox');
+    box.textContent='💡 Gợi ý: '+currentTopicChallenge.hint;
+    box.classList.remove('hidden');
+  });
+  $('topicChallengeDomain').addEventListener('change',()=>{
+    if(currentTopicChallenge)drawTopicChallenge();
+  });
+  $('topicChallengeLevel').addEventListener('change',()=>{
+    if(currentTopicChallenge)drawTopicChallenge();
+  });
 
   function makeQuestionUI(q, prefix) {
     const isRandom = prefix === 'random';
@@ -1675,8 +1744,11 @@
       const pool=questionBank.filter(q=>q.type==='study' && q.subject===topicData().subject);
       const fallback=questionBank.filter(q=>q.type==='study');
       item={kind:'question',data:pickDifferent(pool.length?pool:fallback,lastRandomKey)};
+    } else if(type==='brain') {
+      const pool=questionBank.filter(q=>q.type==='challenge');
+      item={kind:'question',data:pickDifferent(pool,lastRandomKey)};
     } else {
-      const bucket=pick(['rest','life','study']);
+      const bucket=pick(['rest','life','study','brain']);
       return getRandomItem(bucket);
     }
     lastRandomKey=item.kind==='rest'?item.data.title:item.data.id;
@@ -1696,11 +1768,16 @@
       $('resultTag').textContent=item.data.tag;
       $('resultTitle').textContent=item.data.title;
       const selected=topicData();
-      const exactMatch=item.data.chapter===selected.chapter;
-      $('resultText').textContent=exactMatch
-        ? `Câu hỏi đang bám sát chủ đề bạn chọn: ${selected.chapter}.`
-        : 'Câu hỏi mẫu theo môn bạn chọn; ngân hàng hiện chưa có câu riêng cho đúng chương này.';
-      $('resultDuration').textContent='Gợi ý: 1–3 phút, không cần vội.';
+      if(item.data.type==='challenge'){
+        $('resultText').textContent='Thử thách '+(challengeDomainNames[item.data.domain]||'tư duy nâng cao')+' · '+(item.data.level==='extreme'?'cực khó':'vận dụng cao')+'. Hãy thử tự giải trước khi xem gợi ý và lời giải.';
+        $('resultDuration').textContent='Gợi ý: 5–15 phút · Không cần vội.';
+      } else {
+        const exactMatch=item.data.chapter===selected.chapter;
+        $('resultText').textContent=exactMatch
+          ? `Câu hỏi đang bám sát chủ đề bạn chọn: ${selected.chapter}.`
+          : 'Câu hỏi mẫu theo môn bạn chọn; ngân hàng hiện chưa có câu riêng cho đúng chương này.';
+        $('resultDuration').textContent='Gợi ý: 1–3 phút, không cần vội.';
+      }
       renderRandomQuestion(item.data);
     }
   }
@@ -1744,6 +1821,7 @@
   function drawQuiz() {
     let mode=$('quizMode').value, pool;
     if(mode==='life') pool=questionBank.filter(x=>x.type==='life');
+    else if(mode==='challenge') pool=questionBank.filter(x=>x.type==='challenge');
     else if(mode==='selected') {
       const t=topicData();
       const exact=questionBank.filter(x=>x.type==='study' && x.subject===t.subject && x.chapter===t.chapter);
