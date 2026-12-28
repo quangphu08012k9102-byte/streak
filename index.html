@@ -2119,6 +2119,19 @@
       explain:'Tại cực đại trong miền dương: '+a+'/x = '+b+'/y, tức x:y = '+a+':'+b+'. Do x+y='+sum+' nên x = '+a+'·'+sum+'/('+a+'+'+b+') = '+fmtValue(answer)+'.'
     },answer,[other,sum/2,sum*(a+1)/(a+b+1)],fmtValue);
   }
+  function generatedReciprocalAlgebra(){
+    const n=randomInt(3,7);
+    const sums=[2,n];
+    for(let i=2;i<=5;i++)sums[i]=n*sums[i-1]-sums[i-2];
+    const answer=sums[5];
+    return generatedQuestion({
+      domain:'algebra',level:'extreme',tag:'ĐẠI SỐ · TRUY HỒI',
+      title:'Lũy thừa cao không cần khai triển',
+      prompt:'Cho t ≠ 0 và t + 1/t = '+n+'. Tính t⁵ + 1/t⁵.',
+      hint:'Đặt Sₖ=tᵏ+t⁻ᵏ. Nhân biểu thức Sₖ với (t+1/t) để tìm hệ thức truy hồi.',
+      explain:'Ta có S₀=2, S₁='+n+' và Sₖ='+n+'Sₖ₋₁−Sₖ₋₂. Tính lần lượt: S₂='+sums[2]+', S₃='+sums[3]+', S₄='+sums[4]+', S₅='+sums[5]+'. Vậy đáp án là '+answer+'.'
+    },answer,[sums[4],sums[3],answer+n+2],fmtValue);
+  }
   function generatedSquareGeometry(){
     const side=randomInt(2,9),answer=2*side*side;
     return generatedQuestion({
@@ -2178,17 +2191,39 @@
     {domain:'practical',level:'extreme',make:generatedTankLeak},
     {domain:'practical',level:'advanced',make:generatedWorkRate},
     {domain:'optimization',level:'extreme',make:generatedOptimization},
+    {domain:'algebra',level:'extreme',make:generatedReciprocalAlgebra},
     {domain:'geometry',level:'advanced',make:generatedSquareGeometry},
     {domain:'geometry',level:'extreme',make:generatedCubeGeometry},
     {domain:'number',level:'extreme',make:generatedBinaryCount},
     {domain:'number',level:'extreme',make:generatedModularPower},
     {domain:'logic',level:'extreme',make:generatedBalanceLogic}
   ];
+  const GENERATED_HISTORY_KEY='study-streak-generated-question-history-v1';
+  const recentGeneratedPrompts=(()=>{
+    try{
+      const parsed=JSON.parse(localStorage.getItem(GENERATED_HISTORY_KEY)||'[]');
+      return Array.isArray(parsed)?parsed.slice(-32):[];
+    }catch{return [];}
+  })();
   function createGeneratedChallenge(domain='all',level='all'){
     let pool=GENERATED_FACTORIES.filter(factory=>(domain==='all'||domain==='brain' ? (domain!=='brain'||factory.domain!=='practical') : domain==='trap' ? factory.domain==='practical' : factory.domain===domain));
     if(level!=='all')pool=pool.filter(factory=>factory.level===level);
     if(!pool.length)return null;
-    try{return pick(pool).make();}catch{return null;}
+    let fallback=null;
+    for(let attempt=0;attempt<18;attempt++){
+      try{
+        const candidate=pick(pool).make();
+        if(!candidate)continue;
+        fallback=candidate;
+        const signature=candidate.domain+'|'+candidate.prompt;
+        if(recentGeneratedPrompts.includes(signature))continue;
+        recentGeneratedPrompts.push(signature);
+        if(recentGeneratedPrompts.length>32)recentGeneratedPrompts.shift();
+        try{localStorage.setItem(GENERATED_HISTORY_KEY,JSON.stringify(recentGeneratedPrompts));}catch{}
+        return candidate;
+      }catch{}
+    }
+    return fallback;
   }
 
   const challengeDomainNames = {
