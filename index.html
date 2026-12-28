@@ -1043,16 +1043,24 @@
 
   let checkInFxTimer = 0;
   const CHECKIN_FX_KEY = 'study-streak-last-checkin-fx-v1';
-  let lastCheckInEffect = (() => {
-    try { return localStorage.getItem(CHECKIN_FX_KEY) || ''; } catch { return ''; }
+  const recentCheckInEffects = (() => {
+    try {
+      const raw = localStorage.getItem(CHECKIN_FX_KEY) || '[]';
+      const parsed = JSON.parse(raw);
+      return Array.isArray(parsed) ? parsed.slice(-4) : [raw].filter(Boolean);
+    } catch {
+      try { return [localStorage.getItem(CHECKIN_FX_KEY) || ''].filter(Boolean); }
+      catch { return []; }
+    }
   })();
 
   function chooseCheckInEffect() {
     const effects = ['lightning','fire','rocket','rain','dragon','tiger','cosmos','wave','petals'];
-    const available = effects.filter(effect => effect !== lastCheckInEffect);
+    const available = effects.filter(effect => !recentCheckInEffects.includes(effect));
     const selected = available[Math.floor(Math.random() * available.length)] || effects[0];
-    lastCheckInEffect = selected;
-    try { localStorage.setItem(CHECKIN_FX_KEY, selected); } catch {}
+    recentCheckInEffects.push(selected);
+    if (recentCheckInEffects.length > 4) recentCheckInEffects.shift();
+    try { localStorage.setItem(CHECKIN_FX_KEY, JSON.stringify(recentCheckInEffects)); } catch {}
     return selected;
   }
 
