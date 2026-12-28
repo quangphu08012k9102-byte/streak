@@ -312,6 +312,46 @@
   @media(max-width:760px){.badge-ring{width:154px;height:154px}.badge-flame{font-size:30px}}
   @media(prefers-reduced-motion:reduce){.badge-ring:before,.badge-ring:after,.badge-inner:before{animation:none!important}.checkin-button,.month-day{transition:none!important}}
 
+  /* v1.0.6 — chủ đề, lời nhắc và tranh minh họa thay đổi mỗi ngày */
+  .hero-copy.daily-themed{min-height:340px;padding:30px 250px 30px 32px;border-color:var(--theme-border,rgba(255,220,185,.8));background:radial-gradient(circle at 86% 78%,var(--theme-glow,rgba(244,119,53,.2)),transparent 42%),linear-gradient(135deg,#fff 12%,var(--theme-wash,#fff0e3));transition:background .7s ease,border-color .7s ease}
+  .daily-copy{position:relative;z-index:2}
+  .daily-topline{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .daily-date{margin-top:5px;color:var(--muted);font-size:11px;font-weight:800;letter-spacing:.08em}
+  .daily-theme-tag{display:inline-flex;align-items:center;gap:6px;padding:7px 11px;border:1px solid var(--theme-border,rgba(244,119,53,.22));border-radius:999px;background:rgba(255,255,255,.68);color:var(--theme-ink,#8e451d);font-size:10px;font-weight:950;letter-spacing:.08em;box-shadow:0 5px 16px rgba(50,30,15,.05)}
+  .daily-quote{max-width:630px;margin:22px 0 12px;font-size:clamp(26px,3.2vw,39px);line-height:1.14;letter-spacing:-.05em;color:#27231f;text-wrap:balance}
+  .daily-source{max-width:490px;margin:0;color:#776c60;font-size:14px;font-weight:700}
+  .daily-footnote{display:flex;align-items:center;gap:8px;margin-top:23px;color:var(--theme-ink,#965026);font-size:11px;font-weight:850;letter-spacing:.03em}
+  .daily-footnote-icon{display:grid;place-items:center;width:23px;height:23px;border-radius:50%;background:rgba(255,255,255,.78);box-shadow:0 3px 12px rgba(0,0,0,.06)}
+  .daily-art{position:absolute;right:26px;bottom:20px;width:218px;height:218px;display:grid;place-items:center;pointer-events:none;isolation:isolate}
+  .daily-art:before{content:"";position:absolute;inset:12%;border-radius:50%;background:radial-gradient(circle,var(--theme-glow,rgba(244,119,53,.26)),transparent 70%);filter:blur(6px);z-index:-1;animation:dailyAura 3.8s ease-in-out infinite}
+  .daily-art-icon{font-size:clamp(100px,12vw,148px);line-height:1;filter:drop-shadow(0 12px 13px rgba(56,37,22,.18));animation:dailyFloat 3.6s ease-in-out infinite;z-index:2}
+  .daily-art-orbit{position:absolute;inset:12px;border:1.5px dashed var(--theme-border,rgba(244,119,53,.4));border-radius:50%;animation:dailyOrbit 22s linear infinite}
+  .daily-art-orbit.orbit-two{inset:0;border-style:solid;opacity:.35;transform:rotate(28deg) scaleX(.72);animation:dailyOrbit 30s linear infinite reverse}
+  .daily-art-motif{position:absolute;right:16px;top:20px;color:var(--theme-ink,#965026);font-size:29px;text-shadow:0 0 18px var(--theme-glow);animation:dailyTwinkle 2s ease-in-out infinite}
+  .daily-art-title{position:absolute;bottom:4px;left:50%;transform:translateX(-50%);padding:5px 12px;border:1px solid var(--theme-border);border-radius:999px;background:rgba(255,255,255,.76);color:var(--theme-ink);font-size:9px;font-weight:1000;letter-spacing:.18em;white-space:nowrap}
+  .daily-art-spark{position:absolute;color:var(--theme-ink);font-size:21px;animation:dailyTwinkle 1.9s ease-in-out infinite}
+  .daily-art-spark.spark-one{left:12px;top:48px}.daily-art-spark.spark-two{right:22px;bottom:48px;animation-delay:-.9s}
+  .streak-card.daily-themed{border-color:var(--theme-border);background:radial-gradient(circle at 50% 25%,var(--theme-glow),transparent 42%),linear-gradient(155deg,#fff 0%,var(--theme-wash) 100%);transition:background .7s ease,border-color .7s ease}
+  .streak-card.daily-themed:before{border-color:var(--theme-border)}
+  .badge-ring.daily-themed{background:conic-gradient(from 220deg,var(--theme-a),var(--theme-b),#fff7da,var(--theme-c),var(--theme-a));box-shadow:0 13px 34px var(--theme-shadow),inset 0 2px 7px rgba(255,255,255,.95)}
+  .badge-ring.daily-themed:before{border-color:var(--theme-border)}
+  .badge-ring.daily-themed:after{color:var(--theme-b);text-shadow:0 0 10px var(--theme-a),0 0 20px var(--theme-glow)}
+  .badge-inner.daily-themed{background:radial-gradient(circle at 50% 23%,#fff 0,var(--theme-wash) 57%,var(--theme-soft) 100%);border-color:rgba(255,255,255,.9)}
+  .badge-flame{font-size:38px;min-height:45px;display:grid;place-items:center;filter:drop-shadow(0 5px 5px rgba(50,30,15,.2));animation:dailyIconBounce 2.2s ease-in-out infinite}
+  .day-number.daily-themed{color:var(--theme-ink);text-shadow:0 2px 0 rgba(255,255,255,.82),0 5px 14px var(--theme-glow)}
+  .day-word.daily-themed,.day-theme{color:var(--theme-ink)}
+  .day-theme{margin-top:3px;font-size:9px;font-weight:1000;letter-spacing:.16em;opacity:.76}
+  .badge-orbit-dot{position:absolute;z-index:3;top:4px;left:50%;width:10px;height:10px;border-radius:50%;background:#fff;border:3px solid var(--theme-a);box-shadow:0 0 12px var(--theme-glow);transform-origin:0 85px;animation:badgeDotOrbit 8s linear infinite}
+  @keyframes dailyFloat{0%,100%{transform:translateY(3px) rotate(-4deg) scale(.98)}50%{transform:translateY(-9px) rotate(4deg) scale(1.04)}}
+  @keyframes dailyAura{0%,100%{opacity:.55;transform:scale(.84)}50%{opacity:1;transform:scale(1.16)}}
+  @keyframes dailyOrbit{to{transform:rotate(360deg)}}
+  @keyframes dailyTwinkle{0%,100%{opacity:.35;transform:scale(.72) rotate(-15deg)}50%{opacity:1;transform:scale(1.25) rotate(18deg)}}
+  @keyframes dailyIconBounce{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-5px) rotate(4deg)}}
+  @keyframes badgeDotOrbit{to{transform:rotate(360deg)}}
+  @media(max-width:760px){.hero-copy.daily-themed{min-height:390px;padding:23px 22px 175px}.daily-art{width:158px;height:158px;right:50%;bottom:5px;transform:translateX(50%)}.daily-art-icon{font-size:100px}.daily-art-title{bottom:-2px}.daily-quote{font-size:clamp(25px,7vw,34px);margin-top:17px}.daily-footnote{margin-top:15px}.daily-topline{gap:8px}}
+  @media(max-width:420px){.daily-art{width:140px;height:140px}.daily-art-icon{font-size:88px}.daily-theme-tag{font-size:9px;padding:6px 8px}.hero-copy.daily-themed{min-height:390px}}
+  @media(prefers-reduced-motion:reduce){.daily-art-icon,.daily-art:before,.daily-art-orbit,.daily-art-motif,.daily-art-spark,.badge-flame,.badge-orbit-dot{animation:none!important}}
+
   /* v1.0.5 — mỗi lần điểm danh là một màn ăn mừng ngẫu nhiên */
   .celebration-card{z-index:2}
   .celebration-effect-label{margin:2px auto 8px;font-size:11px;font-weight:1000;letter-spacing:.18em;color:#ffd58e;text-transform:uppercase;text-shadow:0 0 16px rgba(255,157,58,.5)}
@@ -348,6 +388,37 @@
   @media(max-width:600px){.fx-bolt{width:82vw}.fx-rocket{font-size:66px}.celebration-effect-label{font-size:10px;letter-spacing:.12em}}
   @media(prefers-reduced-motion:reduce){.checkin-fx{display:none!important}.badge-ring.is-struck{animation:none!important}}
 
+  /* v1.0.6 — thêm nhiều thế giới hiệu ứng điểm danh */
+  .checkin-fx.fx-rain:before{background:linear-gradient(180deg,rgba(28,81,137,.12),rgba(45,142,201,.22));animation:rainMood 2.4s ease-out both}
+  .fx-rain-drop{position:absolute;top:-15vh;left:var(--x);width:2px;height:var(--h);border-radius:99px;background:linear-gradient(transparent,rgba(192,235,255,.95));box-shadow:0 0 7px rgba(104,190,255,.62);opacity:0;animation:rainDrop var(--duration) linear var(--delay) infinite}
+  .fx-rain-ripple{position:absolute;left:var(--x);bottom:var(--y);width:var(--w);height:16px;border:2px solid rgba(176,229,255,.68);border-radius:50%;opacity:0;animation:rainRipple 1.2s ease-out var(--delay) infinite}
+  .checkin-fx.fx-dragon:before{background:radial-gradient(ellipse at 48% 48%,rgba(255,105,35,.23),transparent 58%);animation:fireScreenGlow 2.4s ease-out both}
+  .fx-dragon-beast,.fx-tiger-beast{position:absolute;left:-25vw;top:38%;font-size:clamp(95px,17vw,190px);line-height:1;filter:drop-shadow(0 10px 24px rgba(255,140,55,.62));animation:beastFlight 2.25s cubic-bezier(.16,.66,.25,1) both}
+  .fx-dragon-beast{font-size:clamp(110px,19vw,220px);filter:drop-shadow(0 10px 25px rgba(255,91,34,.7))}
+  .checkin-fx.fx-tiger:before{background:repeating-linear-gradient(130deg,transparent 0 70px,rgba(255,147,38,.08) 72px 84px);animation:lightningFlash 1.4s ease-out both}
+  .fx-paw{position:absolute;left:var(--x);top:var(--y);font-size:var(--size);opacity:0;filter:drop-shadow(0 0 10px rgba(255,175,74,.72));animation:pawStamp 1.2s cubic-bezier(.16,.8,.25,1.2) var(--delay) both}
+  .checkin-fx.fx-cosmos:before{background:radial-gradient(circle at 50% 50%,rgba(119,93,220,.23),rgba(17,18,57,.28) 55%,transparent 80%);animation:cosmosGlow 2.5s ease-out both}
+  .fx-nebula{position:absolute;inset:-25%;background:conic-gradient(from 0deg,transparent,rgba(83,134,255,.13),rgba(199,110,255,.2),transparent,rgba(73,222,222,.13),transparent);filter:blur(24px);animation:nebulaSpin 4s linear both}
+  .fx-comet{position:absolute;left:var(--x);top:var(--y);width:var(--w);height:3px;border-radius:99px;background:linear-gradient(90deg,transparent,#fff,#b7d9ff);box-shadow:0 0 14px #9ebcff;opacity:0;transform:rotate(-35deg);animation:cometFall 1.35s ease-out var(--delay) both}
+  .checkin-fx.fx-wave:before{background:linear-gradient(180deg,transparent,rgba(19,143,181,.17));animation:waveMood 2.3s ease-out both}
+  .fx-wave-surge{position:absolute;left:-18%;bottom:-72vh;width:136%;height:105vh;border-radius:48% 52% 0 0;background:linear-gradient(180deg,rgba(174,244,255,.9),rgba(40,177,213,.88) 30%,rgba(18,110,171,.92) 75%);box-shadow:0 -22px 70px rgba(102,223,255,.48);filter:blur(1px);animation:waveSurge 2.25s cubic-bezier(.18,.7,.28,1) both}
+  .fx-wave-surge:before,.fx-wave-surge:after{content:"";position:absolute;left:-4%;top:12%;width:108%;height:15%;border-radius:50%;border-top:12px solid rgba(238,255,255,.85);filter:blur(3px)}
+  .fx-wave-surge:after{top:23%;left:5%;border-top-width:6px;opacity:.65}
+  .checkin-fx.fx-petals:before{background:radial-gradient(ellipse at 50% 50%,rgba(255,174,208,.18),transparent 72%);animation:cosmosGlow 2.4s ease-out both}
+  .fx-petal{position:absolute;left:var(--x);top:-12vh;width:var(--w);height:var(--h);border-radius:80% 12% 80% 12%;background:linear-gradient(145deg,#fff2f8,#ff9fc6 70%,#ea70a7);box-shadow:0 0 12px rgba(255,164,206,.42);opacity:0;animation:petalFall var(--duration) ease-in-out var(--delay) both}
+  @keyframes rainMood{0%,100%{opacity:0}15%{opacity:1}}
+  @keyframes rainDrop{0%{opacity:0;transform:translateY(-10vh) translateX(0)}10%{opacity:.85}100%{opacity:0;transform:translateY(125vh) translateX(-7vw)}}
+  @keyframes rainRipple{0%{opacity:0;transform:scale(.35)}25%{opacity:.72}100%{opacity:0;transform:scale(2.6)}}
+  @keyframes beastFlight{0%{opacity:0;transform:translate3d(0,24vh,0) rotate(-13deg) scale(.65)}14%{opacity:1}75%{opacity:1}100%{opacity:0;transform:translate3d(145vw,-8vh,0) rotate(8deg) scale(1.08)}}
+  @keyframes pawStamp{0%{opacity:0;transform:scale(2.1) rotate(-25deg)}25%{opacity:.9}100%{opacity:0;transform:scale(.7) rotate(15deg)}}
+  @keyframes cosmosGlow{0%,100%{opacity:0}24%{opacity:1}}
+  @keyframes nebulaSpin{0%{opacity:0;transform:rotate(0) scale(.7)}20%{opacity:1}100%{opacity:.05;transform:rotate(190deg) scale(1.25)}}
+  @keyframes cometFall{0%{opacity:0;transform:translate3d(0,0,0) rotate(-35deg) scaleX(.2);transform-origin:left}15%{opacity:1}100%{opacity:0;transform:translate3d(-32vw,34vh,0) rotate(-35deg) scaleX(1.5);transform-origin:left}}
+  @keyframes waveMood{0%,100%{opacity:0}22%{opacity:1}}
+  @keyframes waveSurge{0%{transform:translateY(0) rotate(-4deg)}38%{transform:translateY(-66vh) rotate(2deg)}68%{transform:translateY(-57vh) rotate(-1deg)}100%{transform:translateY(12vh) rotate(4deg);opacity:0}}
+  @keyframes petalFall{0%{opacity:0;transform:translate3d(0,-8vh,0) rotate(0)}15%{opacity:.95}100%{opacity:0;transform:translate3d(var(--drift),115vh,0) rotate(var(--spin))}}
+  @media(prefers-reduced-motion:reduce){.fx-rain-drop,.fx-rain-ripple,.fx-dragon-beast,.fx-tiger-beast,.fx-paw,.fx-nebula,.fx-comet,.fx-wave-surge,.fx-petal{display:none!important}}
+
 </style>
 </head>
 <body>
@@ -359,7 +430,7 @@
 
   <div class="connection-banner">
     <span class="connection-state"><i class="connection-dot" id="networkDot"></i><span id="networkLabel">Đang kiểm tra kết nối…</span></span>
-    <span id="appVersionLabel">Study Streak Online · v1.0.5</span>
+    <span id="appVersionLabel">Study Streak Online · v1.0.6</span>
   </div>
   <div class="update-banner" id="updateBanner" role="status">
     <span>✨ Có phiên bản Study Streak mới. Dữ liệu học tập của bạn vẫn được giữ nguyên.</span>
@@ -367,19 +438,36 @@
   </div>
 
   <section class="hero">
-    <div class="hero-copy">
-      <div class="eyebrow">Hành trình học tập của bạn</div>
-      <h1>Mỗi ngày một chút,<br>tiến xa từng chút.</h1>
-      <p>Điểm danh để giữ nhịp học tập, chọn đúng phần cần ôn và dành thời gian hồi phục sau mỗi phiên học. Không cần hoàn hảo — chỉ cần quay lại.</p>
-      <div class="spark">✦</div>
+    <div class="hero-copy daily-themed" id="dailyHero">
+      <div class="daily-copy">
+        <div class="daily-topline">
+          <div>
+            <div class="eyebrow" id="dailyEyebrow">GỢI Ý HÔM NAY</div>
+            <div class="daily-date" id="dailyDate">Mỗi ngày một ý tưởng mới</div>
+          </div>
+          <span class="daily-theme-tag" id="dailyThemeTag">✨ CHỦ ĐỀ HÔM NAY</span>
+        </div>
+        <h1 class="daily-quote" id="dailyQuote">Mỗi ngày học thêm một điều, ngày mai sẽ có thêm một cánh cửa.</h1>
+        <p class="daily-source" id="dailyQuoteSource">Lời nhắc dành cho hành trình học tập của bạn.</p>
+        <div class="daily-footnote"><span class="daily-footnote-icon">✦</span><span>Một ý nhỏ hôm nay — một bước tiến ngày mai.</span></div>
+      </div>
+      <div class="daily-art" aria-hidden="true">
+        <span class="daily-art-orbit orbit-one"></span><span class="daily-art-orbit orbit-two"></span>
+        <span class="daily-art-spark spark-one">✦</span><span class="daily-art-spark spark-two">✧</span>
+        <span class="daily-art-icon" id="dailyArtMain">🐯</span>
+        <span class="daily-art-motif" id="dailyArtMotif">✦</span>
+        <span class="daily-art-title" id="dailyArtTitle">NGÀY HỔ</span>
+      </div>
     </div>
     <div class="streak-card">
-      <div class="streak-label">YOUR STUDY STREAK</div>
+      <div class="streak-label">TODAY'S STUDY ADVENTURE</div>
       <div class="badge-ring" id="badgeRing" aria-label="Huy hiệu chuỗi học tập">
+        <span class="badge-orbit-dot"></span>
         <div class="badge-inner">
-          <div class="badge-flame" id="badgeFlame">🔥</div>
-          <div class="day-number" id="badgeDay">0</div>
-          <div class="day-word">DAY</div>
+          <div class="badge-flame" id="badgeFlame">🐯</div>
+          <div class="day-number daily-themed" id="badgeDay">0</div>
+          <div class="day-word daily-themed">DAY</div>
+          <div class="day-theme" id="badgeTheme">NGÀY HỔ</div>
         </div>
       </div>
       <div class="streak-sub" id="badgeCaption">Bấm điểm danh để bắt đầu chuỗi!</div>
@@ -639,7 +727,7 @@
 
   <div class="celebration-overlay" id="celebrationModal" role="dialog" aria-modal="true" aria-labelledby="celebrationTitle" hidden>
     <div class="celebration-particles" id="celebrationParticles" aria-hidden="true"></div>
-    <div class="celebration-card">
+    <div class="celebration-card" id="celebrationCard">
       <button type="button" class="celebration-close" id="celebrationClose" aria-label="Đóng màn ăn mừng">×</button>
       <div class="celebration-kicker">✦ DAILY CHECK-IN UNLOCKED ✦</div>
       <h2 class="celebration-title" id="celebrationTitle">BẠN LÀM ĐƯỢC RỒI!</h2>
@@ -661,7 +749,7 @@
   <div class="checkin-fx" id="checkinFx" aria-hidden="true"></div>
 
   <div class="schedule-toast" id="scheduleToast" role="alert" aria-live="assertive"><button type="button" id="closeScheduleToast" aria-label="Đóng">×</button><strong id="toastTitle">Đến giờ học rồi!</strong><span id="toastText"></span></div>
-  <footer class="footer"><span>Study Streak Online · v1.0.5 · PWA offline-first</span><span>Streak và lịch lưu cục bộ; đồng bộ đám mây là tùy chọn.</span></footer>
+  <footer class="footer"><span>Study Streak Online · v1.0.6 · PWA offline-first</span><span>Streak và lịch lưu cục bộ; đồng bộ đám mây là tùy chọn.</span></footer>
 </div>
 
 <script>
@@ -671,7 +759,7 @@
   const CLOUD_CONFIG_KEY = 'study-streak-cloud-config-v1';
   const CLOUD_SESSION_KEY = 'study-streak-cloud-session-v1';
   const CLOUD_LINKED_PREFIX = 'study-streak-cloud-linked-v1:';
-  const APP_VERSION = '1.0.5';
+  const APP_VERSION = '1.0.6';
   let cloudSession = null;
   let cloudConfig = null;
   let cloudReady = false;
@@ -686,6 +774,105 @@
     const d = new Date();
     return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
   };
+  const DAY_THEMES = [
+    {id:'tiger',name:'Ngày Hổ',short:'NGÀY HỔ',title:'NGÀY HỔ BỨT PHÁ',icon:'🐯',motif:'✦',a:'#f29a36',b:'#ffd27b',c:'#d85b2d',ink:'#813b1d',wash:'#fff0d9',soft:'#ffd79d',glow:'rgba(238,133,47,.28)',border:'rgba(225,133,54,.36)',shadow:'rgba(226,112,36,.3)'},
+    {id:'dragon',name:'Ngày Rồng',short:'NGÀY RỒNG',title:'NGÀY RỒNG THỨC TỈNH',icon:'🐉',motif:'♨',a:'#49a987',b:'#a6e6c5',c:'#417bd0',ink:'#225e58',wash:'#e4f8ef',soft:'#bfe8d5',glow:'rgba(72,173,145,.28)',border:'rgba(65,160,132,.34)',shadow:'rgba(45,146,124,.3)'},
+    {id:'mouse',name:'Ngày Chuột',short:'NGÀY CHUỘT',title:'NHỎ BÉ NHƯNG KIÊN TRÌ',icon:'🐭',motif:'✧',a:'#a9a4c9',b:'#e4dff5',c:'#8e78ae',ink:'#5d527f',wash:'#f1edfb',soft:'#ddd5f0',glow:'rgba(160,143,206,.3)',border:'rgba(149,132,194,.34)',shadow:'rgba(128,105,180,.28)'},
+    {id:'fire',name:'Ngày Rực Lửa',short:'NGÀY RỰC LỬA',title:'NGÀY RỰC LỬA',icon:'🔥',motif:'✹',a:'#ff783a',b:'#ffd36a',c:'#dc3f25',ink:'#9b3c20',wash:'#fff0df',soft:'#ffd0a1',glow:'rgba(255,117,49,.32)',border:'rgba(239,111,48,.38)',shadow:'rgba(234,89,38,.32)'},
+    {id:'rain',name:'Ngày Mưa',short:'NGÀY MƯA',title:'NGÀY MƯA VẪN TIẾN BƯỚC',icon:'🌧️',motif:'💧',a:'#6cb9e8',b:'#c5edff',c:'#477ec1',ink:'#315c85',wash:'#e9f6ff',soft:'#c9eaff',glow:'rgba(91,174,228,.3)',border:'rgba(91,167,219,.35)',shadow:'rgba(72,141,202,.28)'},
+    {id:'storm',name:'Ngày Bão Sét',short:'NGÀY BÃO SÉT',title:'NGÀY ĐÁNH THỨC SỨC MẠNH',icon:'⚡',motif:'ϟ',a:'#7e8de8',b:'#d4dcff',c:'#5665c7',ink:'#3e4d9c',wash:'#edf0ff',soft:'#d0d7ff',glow:'rgba(112,128,235,.3)',border:'rgba(104,119,216,.35)',shadow:'rgba(83,98,202,.3)'},
+    {id:'ocean',name:'Ngày Đại Dương',short:'NGÀY ĐẠI DƯƠNG',title:'CỨ TIẾN LÊN NHƯ SÓNG',icon:'🌊',motif:'〰',a:'#36abc0',b:'#b7f0ef',c:'#237ba9',ink:'#176477',wash:'#e3f8f7',soft:'#b9e9e7',glow:'rgba(49,177,189,.3)',border:'rgba(45,161,177,.35)',shadow:'rgba(31,139,158,.3)'},
+    {id:'forest',name:'Ngày Rừng Xanh',short:'NGÀY RỪNG XANH',title:'LỚN LÊN TỪNG CHÚT MỖI NGÀY',icon:'🌳',motif:'❧',a:'#72a96b',b:'#d4edaa',c:'#468a62',ink:'#365f3c',wash:'#edf7e5',soft:'#d3e8b7',glow:'rgba(102,167,94,.3)',border:'rgba(104,160,91,.35)',shadow:'rgba(79,143,78,.28)'},
+    {id:'galaxy',name:'Ngày Ngân Hà',short:'NGÀY NGÂN HÀ',title:'MỞ RỘNG VŨ TRỤ TRI THỨC',icon:'🌌',motif:'✦',a:'#8d79cb',b:'#e1c8ff',c:'#5266bb',ink:'#55427f',wash:'#f1edff',soft:'#d9cafa',glow:'rgba(132,109,211,.32)',border:'rgba(127,111,199,.36)',shadow:'rgba(105,88,181,.3)'},
+    {id:'phoenix',name:'Ngày Phượng Hoàng',short:'NGÀY PHƯỢNG HOÀNG',title:'TÁI SINH MẠNH MẼ HƠN',icon:'🐦‍🔥',motif:'✹',a:'#ef7655',b:'#ffd48c',c:'#ba4d8b',ink:'#8d3e4d',wash:'#fff0e9',soft:'#fbd0bc',glow:'rgba(240,114,94,.3)',border:'rgba(218,102,93,.36)',shadow:'rgba(207,83,76,.3)'},
+    {id:'snow',name:'Ngày Tuyết',short:'NGÀY TUYẾT',title:'BÌNH TĨNH VÀ BỀN BỈ',icon:'❄️',motif:'✧',a:'#83c8ee',b:'#f2fdff',c:'#7c9fe0',ink:'#456b98',wash:'#effaff',soft:'#d3efff',glow:'rgba(125,197,235,.3)',border:'rgba(116,178,224,.36)',shadow:'rgba(95,158,208,.28)'},
+    {id:'flower',name:'Ngày Hoa Nở',short:'NGÀY HOA NỞ',title:'NỞ HOA THEO NHỊP RIÊNG',icon:'🌸',motif:'❀',a:'#e88bb7',b:'#ffe0ed',c:'#b76bb3',ink:'#874b78',wash:'#fff0f7',soft:'#f9d6e7',glow:'rgba(229,136,184,.3)',border:'rgba(222,130,179,.36)',shadow:'rgba(200,104,158,.28)'},
+    {id:'lion',name:'Ngày Sư Tử',short:'NGÀY SƯ TỬ',title:'DŨNG CẢM ĐỐI MẶT THỬ THÁCH',icon:'🦁',motif:'✦',a:'#d89a41',b:'#ffe4a0',c:'#b96b32',ink:'#80521e',wash:'#fff4df',soft:'#ffdfa7',glow:'rgba(211,156,70,.3)',border:'rgba(206,146,55,.36)',shadow:'rgba(189,126,47,.3)'},
+    {id:'moon',name:'Ngày Trăng',short:'NGÀY TRĂNG',title:'LẶNG LẼ TÍCH LŨY ÁNH SÁNG',icon:'🌙',motif:'✧',a:'#8294c7',b:'#e5e9ff',c:'#6272a7',ink:'#4d5b87',wash:'#f0f2ff',soft:'#dbe1ff',glow:'rgba(130,148,199,.3)',border:'rgba(119,137,190,.35)',shadow:'rgba(99,115,173,.3)'},
+    {id:'butterfly',name:'Ngày Bướm',short:'NGÀY BƯỚM',title:'THAY ĐỔI ĐỂ BAY CAO HƠN',icon:'🦋',motif:'✧',a:'#6e9ee6',b:'#d9e9ff',c:'#9a78d5',ink:'#4a5e9a',wash:'#eef4ff',soft:'#d5e4ff',glow:'rgba(113,149,225,.3)',border:'rgba(117,143,215,.35)',shadow:'rgba(97,120,199,.3)'},
+    {id:'comet',name:'Ngày Sao Chổi',short:'NGÀY SAO CHỔI',title:'BỨT PHÁ KHỎI QUỸ ĐẠO CŨ',icon:'☄️',motif:'✦',a:'#4eb9ca',b:'#d0f5ff',c:'#6f81d8',ink:'#326c83',wash:'#eafaff',soft:'#c9eff7',glow:'rgba(84,185,204,.3)',border:'rgba(83,170,197,.34)',shadow:'rgba(70,151,183,.29)'},
+    {id:'mountain',name:'Ngày Núi Cao',short:'NGÀY NÚI CAO',title:'TỪNG BƯỚC CHINH PHỤC ĐỈNH CAO',icon:'🏔️',motif:'△',a:'#81a9ad',b:'#e5f0e7',c:'#63849b',ink:'#46656e',wash:'#eef6f2',soft:'#d4e6df',glow:'rgba(120,170,167,.3)',border:'rgba(110,151,151,.35)',shadow:'rgba(88,132,139,.28)'},
+    {id:'bamboo',name:'Ngày Tre Xanh',short:'NGÀY TRE XANH',title:'DẺO DAI MÀ KHÔNG GỤC NGÃ',icon:'🎋',motif:'❧',a:'#7cba78',b:'#e3f3bc',c:'#469d83',ink:'#416d45',wash:'#f0f8e7',soft:'#dceebc',glow:'rgba(117,185,113,.3)',border:'rgba(116,174,104,.35)',shadow:'rgba(85,151,92,.28)'},
+    {id:'rainbow',name:'Ngày Cầu Vồng',short:'NGÀY CẦU VỒNG',title:'SAU MƯA TRỜI LẠI SÁNG',icon:'🌈',motif:'✦',a:'#e99a71',b:'#fae2a0',c:'#9e8bd5',ink:'#80536c',wash:'#fff2ed',soft:'#f7dfce',glow:'rgba(224,150,153,.3)',border:'rgba(219,147,142,.36)',shadow:'rgba(199,119,129,.3)'},
+    {id:'sunrise',name:'Ngày Bình Minh',short:'NGÀY BÌNH MINH',title:'BẮT ĐẦU LẠI VỚI NĂNG LƯỢNG MỚI',icon:'🌅',motif:'☼',a:'#ed9a57',b:'#ffe3a9',c:'#e77d78',ink:'#945331',wash:'#fff2e4',soft:'#ffdfba',glow:'rgba(241,157,91,.32)',border:'rgba(229,145,82,.36)',shadow:'rgba(219,125,67,.3)'}
+  ];
+  const DAILY_WISDOM = [
+    {text:'Có công mài sắt, có ngày nên kim.',source:'Tục ngữ Việt Nam'},
+    {text:'Đi một ngày đàng, học một sàng khôn.',source:'Tục ngữ Việt Nam'},
+    {text:'Học thầy không tày học bạn.',source:'Tục ngữ Việt Nam'},
+    {text:'Kiến tha lâu cũng đầy tổ.',source:'Tục ngữ Việt Nam'},
+    {text:'Nước chảy đá mòn.',source:'Tục ngữ Việt Nam'},
+    {text:'Chớ thấy sóng cả mà ngã tay chèo.',source:'Tục ngữ Việt Nam'},
+    {text:'Thất bại là mẹ thành công.',source:'Tục ngữ Việt Nam'},
+    {text:'Văn ôn võ luyện.',source:'Tục ngữ Việt Nam'},
+    {text:'Trăm hay không bằng tay quen.',source:'Tục ngữ Việt Nam'},
+    {text:'Lửa thử vàng, gian nan thử sức.',source:'Tục ngữ Việt Nam'},
+    {text:'Học ăn, học nói, học gói, học mở.',source:'Tục ngữ Việt Nam'},
+    {text:'Không có con đường nào dài với người đi chậm mà không dừng lại.',source:'Lời nhắc tự biên soạn'},
+    {text:'Một bài khó hôm nay có thể trở thành điều bạn giải thích dễ dàng ngày mai.',source:'Lời nhắc tự biên soạn'},
+    {text:'Đừng chỉ học để nhớ đáp án; hãy học để hiểu vì sao đáp án đúng.',source:'Lời nhắc tự biên soạn'},
+    {text:'Mỗi lần sửa được một lỗi là một lần tư duy của bạn tiến bộ.',source:'Lời nhắc tự biên soạn'},
+    {text:'Không cần tiến nhanh hơn người khác. Hãy tiến xa hơn chính mình hôm qua.',source:'Lời nhắc tự biên soạn'},
+    {text:'Sự tò mò là tia lửa; sự kiên trì giữ cho nó cháy lâu.',source:'Lời nhắc tự biên soạn'},
+    {text:'Một câu hỏi tốt đôi khi quý hơn mười câu trả lời thuộc lòng.',source:'Lời nhắc tự biên soạn'},
+    {text:'Hiểu bản chất rồi, công thức sẽ không còn là thứ phải học vẹt.',source:'Lời nhắc tự biên soạn'},
+    {text:'Chậm lại để hiểu sâu không phải là tụt lại phía sau.',source:'Lời nhắc tự biên soạn'},
+    {text:'Đừng sợ bài toán lạ; hãy bắt đầu bằng điều bạn đã biết chắc.',source:'Lời nhắc tự biên soạn'},
+    {text:'Hôm nay hãy làm rõ một điều từng khiến bạn bối rối.',source:'Lời nhắc tự biên soạn'},
+    {text:'Tri thức lớn lên khi bạn dám thử, dám sai và dám kiểm tra lại.',source:'Lời nhắc tự biên soạn'},
+    {text:'Kỷ luật không làm bạn mất tự do; nó giúp bạn đi tới điều mình chọn.',source:'Lời nhắc tự biên soạn'},
+    {text:'Đọc để biết, suy nghĩ để hiểu, thực hành để làm chủ.',source:'Lời nhắc tự biên soạn'},
+    {text:'Mỗi trang sách mở ra một lối đi mà hôm qua bạn chưa nhìn thấy.',source:'Lời nhắc tự biên soạn'},
+    {text:'Tập trung vào bước tiếp theo, không phải toàn bộ ngọn núi.',source:'Lời nhắc tự biên soạn'},
+    {text:'Một ngày học vừa sức vẫn tốt hơn một kế hoạch hoàn hảo bị bỏ quên.',source:'Lời nhắc tự biên soạn'},
+    {text:'Biết mình chưa hiểu là điểm khởi đầu của việc hiểu thật sự.',source:'Lời nhắc tự biên soạn'},
+    {text:'Hãy biến sự ngạc nhiên thành câu hỏi, rồi biến câu hỏi thành hành động.',source:'Lời nhắc tự biên soạn'}
+  ];
+  function dayOrdinal(iso) {
+    const [y,m,d] = iso.split('-').map(Number);
+    return Math.floor(Date.UTC(y,m-1,d) / 86400000);
+  }
+  function applyThemeVars(element, theme) {
+    if (!element) return;
+    element.style.setProperty('--theme-a',theme.a);
+    element.style.setProperty('--theme-b',theme.b);
+    element.style.setProperty('--theme-c',theme.c);
+    element.style.setProperty('--theme-ink',theme.ink);
+    element.style.setProperty('--theme-wash',theme.wash);
+    element.style.setProperty('--theme-soft',theme.soft);
+    element.style.setProperty('--theme-glow',theme.glow);
+    element.style.setProperty('--theme-border',theme.border);
+    element.style.setProperty('--theme-shadow',theme.shadow);
+  }
+  function getDailyTheme(iso) {
+    const ordinal = dayOrdinal(iso);
+    return {theme:DAY_THEMES[((ordinal % DAY_THEMES.length) + DAY_THEMES.length) % DAY_THEMES.length],
+      wisdom:DAILY_WISDOM[((ordinal * 7 % DAILY_WISDOM.length) + DAILY_WISDOM.length) % DAILY_WISDOM.length]};
+  }
+  function renderDailyTheme(iso) {
+    const {theme,wisdom} = getDailyTheme(iso);
+    const hero = $('dailyHero');
+    const streakCard = document.querySelector('.streak-card');
+    const ring = $('badgeRing');
+    const inner = ring?.querySelector('.badge-inner');
+    [hero,streakCard,ring,inner,$('celebrationCard'),$('checkinFx')].forEach(el=>applyThemeVars(el,theme));
+    [hero,streakCard,ring,inner].forEach(el=>el?.classList.add('daily-themed'));
+    const date = new Date(iso+'T12:00:00');
+    $('dailyDate').textContent = new Intl.DateTimeFormat('vi-VN',{weekday:'long',day:'2-digit',month:'long'}).format(date).toUpperCase();
+    $('dailyEyebrow').textContent = 'BÀI HỌC HÔM NAY';
+    $('dailyThemeTag').textContent = theme.icon+' '+theme.name.toUpperCase();
+    $('dailyQuote').textContent = '“'+wisdom.text+'”';
+    $('dailyQuoteSource').textContent = '— '+wisdom.source;
+    $('dailyArtMain').textContent = theme.icon;
+    $('dailyArtMotif').textContent = theme.motif;
+    $('dailyArtTitle').textContent = theme.name.toUpperCase();
+    $('badgeFlame').textContent = theme.icon;
+    $('badgeTheme').textContent = theme.short;
+    ring.setAttribute('aria-label','Chủ đề '+theme.name+' · huy hiệu Day streak');
+    $('celebrationFlame').textContent = theme.icon;
+    $('celebrationCard')?.setAttribute('data-theme',theme.id);
+    return theme;
+  }
   const shiftISO = (iso, delta) => {
     const [y,m,d] = iso.split('-').map(Number);
     const date = new Date(y, m-1, d, 12, 0, 0);
@@ -750,6 +937,7 @@
 
   function renderStreak(celebrated = false) {
     today = todayISO();
+    renderDailyTheme(today);
     const checkedToday = state.lastDate === today;
     const canContinue = state.lastDate === shiftISO(today, -1);
     const activeStreak = checkedToday || canContinue ? state.streak : 0;
@@ -847,7 +1035,7 @@
   })();
 
   function chooseCheckInEffect() {
-    const effects = ['lightning','fire','rocket'];
+    const effects = ['lightning','fire','rocket','rain','dragon','tiger','cosmos','wave','petals'];
     const available = effects.filter(effect => effect !== lastCheckInEffect);
     const selected = available[Math.floor(Math.random() * available.length)] || effects[0];
     lastCheckInEffect = selected;
@@ -870,7 +1058,9 @@
     const layer = $('checkinFx');
     if (!layer || window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
     stopCheckInFX();
-    layer.className = `checkin-fx active fx-${effect}`;
+    const theme = getDailyTheme(today).theme;
+    applyThemeVars(layer,theme);
+    layer.className = 'checkin-fx active fx-'+effect;
 
     if (effect === 'lightning') {
       const svgNS = 'http://www.w3.org/2000/svg';
@@ -878,65 +1068,102 @@
       svg.setAttribute('viewBox', '0 0 300 900');
       svg.setAttribute('preserveAspectRatio', 'none');
       svg.classList.add('fx-bolt');
-      svg.innerHTML = `
-        <path class="fx-bolt-halo" d="M202 -25 L166 108 L213 158 L133 282 L194 329 L91 508 L145 545 L68 704"/>
-        <path class="fx-bolt-main" d="M202 -25 L166 108 L213 158 L133 282 L194 329 L91 508 L145 545 L68 704"/>
-        <path class="fx-bolt-branch" d="M166 108 L92 180 L126 221"/>
-        <path class="fx-bolt-branch" d="M194 329 L260 392 L218 430"/>
-      `;
+      svg.innerHTML = '<path class="fx-bolt-halo" d="M202 -25 L166 108 L213 158 L133 282 L194 329 L91 508 L145 545 L68 704"/><path class="fx-bolt-main" d="M202 -25 L166 108 L213 158 L133 282 L194 329 L91 508 L145 545 L68 704"/><path class="fx-bolt-branch" d="M166 108 L92 180 L126 221"/><path class="fx-bolt-branch" d="M194 329 L260 392 L218 430"/>';
       layer.append(svg);
-      const impact = document.createElement('span');
-      impact.className = 'fx-impact';
-      layer.append(impact);
-      const ring = $('badgeRing');
-      ring.classList.remove('is-struck');
-      void ring.offsetWidth;
-      ring.classList.add('is-struck');
+      const impact=document.createElement('span');impact.className='fx-impact';layer.append(impact);
+      const ring=$('badgeRing');ring.classList.remove('is-struck');void ring.offsetWidth;ring.classList.add('is-struck');
     } else if (effect === 'fire') {
-      const glow = document.createElement('span');
-      glow.className = 'fx-fire-glow';
-      layer.append(glow);
-      for (let i = 0; i < 18; i++) {
-        const flame = document.createElement('span');
-        flame.className = 'fx-flame-tongue';
-        flame.style.setProperty('--x', `${Math.round((i / 18) * 104 - 2)}%`);
-        flame.style.setProperty('--w', `${Math.round(42 + Math.random() * 72)}px`);
-        flame.style.setProperty('--h', `${Math.round(38 + Math.random() * 44)}vh`);
-        flame.style.setProperty('--tilt', `${Math.round(Math.random() * 26 - 13)}deg`);
-        flame.style.setProperty('--delay', `${(Math.random() * .38).toFixed(2)}s`);
-        flame.style.setProperty('--duration', `${(1.35 + Math.random() * .55).toFixed(2)}s`);
-        flame.style.setProperty('--drift', `${Math.round(Math.random() * 100 - 50)}px`);
-        layer.append(flame);
+      const glow=document.createElement('span');glow.className='fx-fire-glow';layer.append(glow);
+      for(let i=0;i<22;i++){
+        const flame=document.createElement('span');flame.className='fx-flame-tongue';
+        flame.style.setProperty('--x',(i/21*104-2)+'%');
+        flame.style.setProperty('--w',Math.round(42+Math.random()*82)+'px');
+        flame.style.setProperty('--h',Math.round(38+Math.random()*48)+'vh');
+        flame.style.setProperty('--tilt',Math.round(Math.random()*26-13)+'deg');
+        flame.style.setProperty('--delay',(Math.random()*.38).toFixed(2)+'s');
+        flame.style.setProperty('--duration',(1.35+Math.random()*.55).toFixed(2)+'s');
+        flame.style.setProperty('--drift',Math.round(Math.random()*100-50)+'px');layer.append(flame);
       }
-      for (let i = 0; i < 24; i++) {
-        const ember = document.createElement('span');
-        ember.className = 'fx-ember';
-        ember.style.setProperty('--x', `${Math.round(Math.random() * 100)}%`);
-        ember.style.setProperty('--y', `${Math.round(Math.random() * 16 - 4)}vh`);
-        ember.style.setProperty('--size', `${Math.round(3 + Math.random() * 6)}px`);
-        ember.style.setProperty('--delay', `${(Math.random() * .5).toFixed(2)}s`);
-        ember.style.setProperty('--duration', `${(1.2 + Math.random() * .8).toFixed(2)}s`);
-        ember.style.setProperty('--drift', `${Math.round(Math.random() * 180 - 90)}px`);
-        layer.append(ember);
+      for(let i=0;i<30;i++){
+        const ember=document.createElement('span');ember.className='fx-ember';
+        ember.style.setProperty('--x',Math.round(Math.random()*100)+'%');
+        ember.style.setProperty('--y',Math.round(Math.random()*16-4)+'vh');
+        ember.style.setProperty('--size',Math.round(3+Math.random()*6)+'px');
+        ember.style.setProperty('--delay',(Math.random()*.5).toFixed(2)+'s');
+        ember.style.setProperty('--duration',(1.2+Math.random()*.8).toFixed(2)+'s');
+        ember.style.setProperty('--drift',Math.round(Math.random()*180-90)+'px');layer.append(ember);
       }
-    } else {
-      const rocket = document.createElement('span');
-      rocket.className = 'fx-rocket';
-      rocket.textContent = '🚀';
-      layer.append(rocket);
-      for (let i = 0; i < 16; i++) {
-        const star = document.createElement('span');
-        star.className = 'fx-star-trail';
-        star.style.setProperty('--x', `${Math.round(Math.random() * 78 + 8)}%`);
-        star.style.setProperty('--y', `${Math.round(Math.random() * 72 + 10)}%`);
-        star.style.setProperty('--size', `${Math.round(3 + Math.random() * 5)}px`);
-        star.style.setProperty('--delay', `${(Math.random() * .65).toFixed(2)}s`);
-        layer.append(star);
+    } else if (effect === 'rocket') {
+      const rocket=document.createElement('span');rocket.className='fx-rocket';rocket.textContent='🚀';layer.append(rocket);
+      for(let i=0;i<22;i++){
+        const star=document.createElement('span');star.className='fx-star-trail';
+        star.style.setProperty('--x',Math.round(Math.random()*78+8)+'%');
+        star.style.setProperty('--y',Math.round(Math.random()*72+10)+'%');
+        star.style.setProperty('--size',Math.round(3+Math.random()*5)+'px');
+        star.style.setProperty('--delay',(Math.random()*.65).toFixed(2)+'s');layer.append(star);
+      }
+    } else if (effect === 'rain') {
+      for(let i=0;i<78;i++){
+        const drop=document.createElement('span');drop.className='fx-rain-drop';
+        drop.style.setProperty('--x',Math.random()*100+'%');
+        drop.style.setProperty('--h',Math.round(20+Math.random()*48)+'px');
+        drop.style.setProperty('--duration',(0.65+Math.random()*.75).toFixed(2)+'s');
+        drop.style.setProperty('--delay',(Math.random()*1.7).toFixed(2)+'s');layer.append(drop);
+      }
+      for(let i=0;i<12;i++){
+        const ripple=document.createElement('span');ripple.className='fx-rain-ripple';
+        ripple.style.setProperty('--x',Math.random()*100+'%');
+        ripple.style.setProperty('--y',Math.round(Math.random()*18)+'vh');
+        ripple.style.setProperty('--w',Math.round(24+Math.random()*55)+'px');
+        ripple.style.setProperty('--delay',(Math.random()*1.2).toFixed(2)+'s');layer.append(ripple);
+      }
+    } else if (effect === 'dragon' || effect === 'tiger') {
+      const beast=document.createElement('span');
+      beast.className=effect==='dragon'?'fx-dragon-beast':'fx-tiger-beast';
+      beast.textContent=effect==='dragon'?'🐉':'🐯';layer.append(beast);
+      if(effect==='tiger'){
+        for(let i=0;i<9;i++){
+          const paw=document.createElement('span');paw.className='fx-paw';paw.textContent='🐾';
+          paw.style.setProperty('--x',Math.round(Math.random()*82+5)+'%');
+          paw.style.setProperty('--y',Math.round(Math.random()*70+10)+'%');
+          paw.style.setProperty('--size',Math.round(24+Math.random()*28)+'px');
+          paw.style.setProperty('--delay',(Math.random()*.9).toFixed(2)+'s');layer.append(paw);
+        }
+      }
+    } else if (effect === 'cosmos') {
+      const nebula=document.createElement('span');nebula.className='fx-nebula';layer.append(nebula);
+      for(let i=0;i<34;i++){
+        const comet=document.createElement('span');comet.className='fx-comet';
+        comet.style.setProperty('--x',Math.random()*100+'%');
+        comet.style.setProperty('--y',Math.random()*75+'%');
+        comet.style.setProperty('--w',Math.round(30+Math.random()*100)+'px');
+        comet.style.setProperty('--delay',(Math.random()*1.25).toFixed(2)+'s');layer.append(comet);
+      }
+    } else if (effect === 'wave') {
+      const wave=document.createElement('span');wave.className='fx-wave-surge';layer.append(wave);
+      for(let i=0;i<18;i++){
+        const star=document.createElement('span');star.className='fx-star-trail';
+        star.style.setProperty('--x',Math.random()*100+'%');
+        star.style.setProperty('--y',Math.round(55+Math.random()*38)+'%');
+        star.style.setProperty('--size',Math.round(3+Math.random()*6)+'px');
+        star.style.setProperty('--delay',(Math.random()*.6).toFixed(2)+'s');layer.append(star);
+      }
+    } else if (effect === 'petals') {
+      for(let i=0;i<56;i++){
+        const petal=document.createElement('span');petal.className='fx-petal';
+        petal.style.setProperty('--x',Math.random()*100+'%');
+        petal.style.setProperty('--w',Math.round(8+Math.random()*12)+'px');
+        petal.style.setProperty('--h',Math.round(15+Math.random()*20)+'px');
+        petal.style.setProperty('--duration',(2+Math.random()*1.8)+'s');
+        petal.style.setProperty('--delay',(Math.random()*1.2)+'s');
+        petal.style.setProperty('--drift',Math.round(Math.random()*220-110)+'px');
+        petal.style.setProperty('--spin',Math.round(Math.random()*1100-550)+'deg');layer.append(petal);
       }
     }
 
-    const duration = effect === 'rocket' ? 2600 : effect === 'fire' ? 2400 : 1500;
-    checkInFxTimer = window.setTimeout(stopCheckInFX, duration);
+    const duration=effect==='rocket'||effect==='dragon'||effect==='tiger'||effect==='wave'?2800:
+      effect==='rain'||effect==='cosmos'||effect==='petals'?3800:2400;
+    checkInFxTimer=window.setTimeout(stopCheckInFX,duration);
   }
 
   function closeCelebration() {
@@ -949,11 +1176,19 @@
 
   function celebrateCheckIn() {
     const effect = chooseCheckInEffect();
+    const {theme} = getDailyTheme(today);
     const effectInfo = {
-      lightning: {icon:'⚡', label:'SÉT ĐÁNH KÍCH HOẠT CHUỖI HỌC!'},
-      fire: {icon:'🔥', label:'BIỂN LỬA BÙNG CHÁY!'},
-      rocket: {icon:'🚀', label:'TÊN LỬA BỨT PHÁ TOÀN MÀN HÌNH!'}
+      lightning: 'SÉT ĐÁNH KÍCH HOẠT CHUỖI HỌC!',
+      fire: 'BIỂN LỬA BÙNG CHÁY!',
+      rocket: 'TÊN LỬA BỨT PHÁ TOÀN MÀN HÌNH!',
+      rain: 'CƠN MƯA ÁNH SÁNG TRÀN QUA MÀN HÌNH!',
+      dragon: 'RỒNG THIÊNG BAY QUA BẦU TRỜI!',
+      tiger: 'HỔ XUẤT SƠN — BỨT PHÁ!',
+      cosmos: 'DẢI NGÂN HÀ BÙNG NỞ!',
+      wave: 'SÓNG LỚN CUỘN TRÀO!',
+      petals: 'CƠN MƯA CÁNH HOA RỰC RỠ!'
     }[effect];
+    applyThemeVars($('celebrationCard'),theme);
     const ring = $('badgeRing');
     const layer = $('celebrationLayer');
     ring.classList.remove('is-celebrating');
@@ -974,8 +1209,9 @@
     window.setTimeout(() => layer.replaceChildren(), 2400);
 
     $('celebrationDay').textContent = state.streak;
-    $('celebrationFlame').textContent = effectInfo.icon;
-    $('celebrationEffectLabel').textContent = effectInfo.label;
+    $('celebrationFlame').textContent = theme.icon;
+    $('celebrationTitle').textContent = theme.title+'!';
+    $('celebrationEffectLabel').textContent = effectInfo;
     $('celebrationSubtitle').textContent = state.streak === 1
       ? 'Hôm nay là bước khởi đầu của một thói quen tốt.'
       : `Bạn đã quay lại và giữ lời hứa với bản thân ${state.streak} ngày liên tiếp.`;
