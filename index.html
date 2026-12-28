@@ -759,6 +759,123 @@
   .world-preview-status{margin-top:7px;font-size:9px;line-height:1.4;text-align:center;color:#9fa6bc}
   @media(max-width:520px){.world-preview-tools{width:100%;padding:10px 8px}.world-preview-actions button{font-size:9px;padding:7px 8px}}
 
+
+  /* v1.0.16 — cinematic photographic scenes and stronger motion */
+  .fx-scene-image{
+    opacity:.96!important;
+    filter:saturate(1.16) contrast(1.13) brightness(.96)!important;
+    animation:sceneReveal .85s ease-out both,sceneDrift 4.6s ease-in-out .85s both;
+    will-change:transform,opacity;
+  }
+  @keyframes sceneReveal{from{opacity:0}to{opacity:.96}}
+  @keyframes sceneDrift{0%{transform:scale(1.04)}100%{transform:scale(1.17) translate3d(-1.5%,-.5%,0)}}
+  .checkin-fx.fx-rain .fx-scene-image,
+  .checkin-fx.fx-lightning .fx-scene-image{
+    filter:saturate(1.2) contrast(1.18) brightness(.84)!important;
+    animation:sceneReveal .65s ease-out both,stormCamera 4.1s ease-in-out .65s both;
+  }
+  @keyframes stormCamera{0%{transform:scale(1.05) translateY(0)}55%{transform:scale(1.16) translateY(-1.2%)}100%{transform:scale(1.12) translateY(.5%)}}
+  .checkin-fx.fx-rain .fx-rain-drop{width:3px;box-shadow:0 0 9px rgba(164,220,255,.8);opacity:.9}
+  .checkin-fx.fx-rain .fx-rain-ripple{border-color:rgba(220,245,255,.84);border-width:2px}
+  .checkin-fx.fx-lightning:before{
+    background:rgba(214,235,255,.2);
+    animation:stormFlash 1.5s steps(1,end) 2 both;
+  }
+  @keyframes stormFlash{0%,100%{opacity:0}8%{opacity:.9}12%{opacity:.12}18%{opacity:.72}23%{opacity:0}61%{opacity:0}66%{opacity:.8}71%{opacity:.08}76%{opacity:0}}
+  .checkin-fx.fx-fire .fx-scene-image{
+    filter:saturate(1.34) contrast(1.16) brightness(.91)!important;
+    animation:sceneReveal .55s ease-out both,eruptionCamera 3.6s cubic-bezier(.15,.7,.2,1) .55s both;
+  }
+  @keyframes eruptionCamera{0%{transform:scale(1.03)}36%{transform:scale(1.2) translateY(-1.5%)}68%{transform:scale(1.15) translateY(-.5%)}100%{transform:scale(1.2) translateY(-1.8%)}}
+  .checkin-fx.fx-fire:before{
+    background:radial-gradient(ellipse at 51% 54%,rgba(255,212,119,.52),rgba(255,82,22,.23) 30%,transparent 70%);
+    animation:eruptionFlash .7s ease-out both,fireScreenGlow 2.6s ease-out .7s both;
+  }
+  @keyframes eruptionFlash{0%{opacity:0;transform:scale(.5)}24%{opacity:1;transform:scale(1.2)}100%{opacity:.22;transform:scale(1.8)}}
+  .checkin-fx.fx-fire .fx-flame-tongue{filter:drop-shadow(0 0 18px rgba(255,142,38,.95));}
+  .checkin-fx.fx-fire .fx-ember{box-shadow:0 0 16px #ff9b38,0 0 28px rgba(255,90,20,.6)}
+  .checkin-fx.fx-rocket .fx-scene-image{
+    filter:saturate(1.12) contrast(1.16) brightness(.88)!important;
+    animation:sceneReveal .55s ease-out both,rocketCamera 4s cubic-bezier(.18,.65,.18,1) .55s both;
+  }
+  @keyframes rocketCamera{0%{transform:scale(1.04) translateY(1%)}42%{transform:scale(1.2) translateY(-2%)}100%{transform:scale(1.34) translateY(-5%)}}
+  .fx-rocket{
+    left:48%!important;bottom:-20vh!important;
+    width:26px;height:104px;
+    border-radius:48% 48% 18% 18%;
+    border:2px solid rgba(255,255,255,.82);
+    background:linear-gradient(90deg,#657184 0%,#e8edf4 28%,#ffffff 52%,#8694a8 100%);
+    box-shadow:0 0 15px rgba(255,226,170,.9),0 0 35px rgba(96,172,255,.75);
+    font-size:0!important;
+    transform:rotate(0deg);
+  }
+  .fx-rocket:before{
+    content:"";position:absolute;left:50%;top:-23px;transform:translateX(-50%);
+    width:0;height:0;border-left:13px solid transparent;border-right:13px solid transparent;
+    border-bottom:25px solid #dbe7f7;filter:drop-shadow(0 0 3px #fff);
+  }
+  .fx-rocket:after{
+    content:"";position:absolute;left:50%;bottom:-46px;transform:translateX(-50%);
+    width:17px;height:48px;border-radius:50% 50% 55% 55%;
+    background:linear-gradient(180deg,#fff9d0 0%,#ffb34d 38%,#ff5c24 72%,transparent 100%);
+    filter:blur(2px);animation:rocketFlameFlicker .16s ease-in-out infinite alternate;
+  }
+  .fx-rocket-exhaust{
+    position:absolute;left:calc(48% + 13px);bottom:-27vh;width:8px;height:76vh;
+    border-radius:99px;background:linear-gradient(180deg,transparent,rgba(255,245,199,.92) 18%,rgba(255,147,54,.68) 55%,transparent);
+    filter:blur(9px);animation:rocketExhaust 2.6s ease-out both;
+  }
+  @keyframes rocketFlameFlicker{to{transform:translateX(-50%) scaleX(1.35) scaleY(1.12);opacity:.8}}
+  @keyframes rocketExhaust{0%{opacity:0;transform:scaleY(.25)}22%{opacity:.9;transform:scaleY(1)}100%{opacity:0;transform:scaleY(1.2) translateY(-12vh)}}
+  .checkin-fx.fx-cosmos .fx-scene-image{
+    filter:saturate(1.25) contrast(1.08) brightness(.95)!important;
+    animation:sceneReveal .7s ease-out both,galaxyRotation 4.8s linear .7s both;
+  }
+  @keyframes galaxyRotation{0%{transform:scale(1.12) rotate(-7deg)}100%{transform:scale(1.32) rotate(13deg)}}
+  .fx-orbit-planet{
+    position:absolute;left:50%;top:50%;width:min(65vw,460px);height:min(65vw,460px);
+    border:1px solid rgba(202,216,255,.5);border-radius:50%;
+    transform:translate(-50%,-50%);animation:planetOrbit 4.6s linear infinite;
+    box-shadow:0 0 36px rgba(145,160,255,.12);
+  }
+  .fx-orbit-planet:before{
+    content:"";position:absolute;left:-22px;top:47%;width:44px;height:44px;border-radius:50%;
+    background:radial-gradient(circle at 32% 28%,#f6e6c8,#b6a4dc 42%,#514d83 78%,#171d3d);
+    box-shadow:0 0 22px rgba(181,167,255,.85),inset -8px -5px 12px rgba(8,13,35,.5);
+  }
+  .fx-orbit-planet:after{
+    content:"";position:absolute;inset:13%;border:2px solid rgba(236,220,255,.32);
+    border-left-color:transparent;border-right-color:rgba(182,211,255,.72);border-radius:50%;
+    transform:rotate(-18deg) scaleY(.36);
+  }
+  @keyframes planetOrbit{to{transform:translate(-50%,-50%) rotate(360deg)}}
+  .checkin-fx.fx-tiger .fx-scene-image{animation:sceneReveal .65s ease-out both,tigerRunCamera 2.9s ease-in-out .65s both}
+  @keyframes tigerRunCamera{0%{transform:scale(1.04) translateX(2%)}50%{transform:scale(1.18) translateX(-2%)}100%{transform:scale(1.13) translateX(-5%)}}
+  .checkin-fx.fx-dragon .fx-scene-image{animation:sceneReveal .65s ease-out both,dragonGlideCamera 4s ease-in-out .65s both}
+  @keyframes dragonGlideCamera{0%{transform:scale(1.08) translate3d(-2%,2%,0)}50%{transform:scale(1.2) translate3d(2%,-2%,0)}100%{transform:scale(1.14) translate3d(-1%,-4%,0)}}
+  .fx-dragon-beast,.fx-tiger-beast{display:none!important}
+  .checkin-fx.fx-bird .fx-scene-image{animation:sceneReveal .65s ease-out both,birdGlideCamera 4s ease-in-out .65s both}
+  @keyframes birdGlideCamera{0%{transform:scale(1.06) translateX(2%)}100%{transform:scale(1.19) translateX(-3%)}}
+  .checkin-fx.fx-petals .fx-scene-image{animation:sceneReveal .65s ease-out both,blossomCamera 4s ease-in-out .65s both}
+  @keyframes blossomCamera{0%{transform:scale(1.04) translateY(1%)}100%{transform:scale(1.18) translateY(-2%)}}
+  .fx-butterfly-flight{
+    position:absolute;left:-12vw;top:var(--fly-y);z-index:3;font-size:clamp(25px,4vw,44px);
+    filter:drop-shadow(0 0 12px rgba(255,225,255,.72));
+    animation:butterflyAcross 3.3s ease-in-out var(--fly-delay) both;
+  }
+  @keyframes butterflyAcross{0%{opacity:0;transform:translate3d(0,20px,0) rotate(-18deg) scale(.5)}20%{opacity:1}55%{transform:translate3d(55vw,-28px,0) rotate(16deg) scale(1.05)}100%{opacity:0;transform:translate3d(118vw,-4px,0) rotate(-12deg) scale(.8)}}
+  .checkin-fx.fx-anime .fx-scene-image,.checkin-fx.fx-cute .fx-scene-image{animation:sceneReveal .75s ease-out both,animeDreamCamera 4s ease-in-out .75s both}
+  @keyframes animeDreamCamera{0%{transform:scale(1.03)}100%{transform:scale(1.16) translateY(-1.5%)}}
+  .daily-art-image{animation:photoDrift 10s ease-in-out infinite alternate}
+  .badge-artwork{animation:badgePhotoDrift 8s ease-in-out infinite alternate}
+  .celebration-artwork{animation:photoDrift 7s ease-in-out infinite alternate}
+  @keyframes photoDrift{0%{transform:scale(1) translateX(-1%)}100%{transform:scale(1.06) translateX(1%)}}
+  @keyframes badgePhotoDrift{0%{transform:scale(1)}100%{transform:scale(1.1)}}
+  @media(prefers-reduced-motion:reduce){
+    .fx-scene-image,.fx-rocket,.fx-rocket-exhaust,.fx-orbit-planet,.fx-butterfly-flight,
+    .daily-art-image,.badge-artwork,.celebration-artwork{animation:none!important}
+  }
+
 </style>
 </head>
 <body>
@@ -771,7 +888,7 @@
 
   <div class="connection-banner">
     <span class="connection-state"><i class="connection-dot" id="networkDot"></i><span id="networkLabel">Đang kiểm tra kết nối…</span></span>
-    <span id="appVersionLabel">Study Streak Online · v1.0.15</span>
+    <span id="appVersionLabel">Study Streak Online · v1.0.16</span>
   </div>
   <div class="update-banner" id="updateBanner" role="status">
     <span>✨ Có phiên bản Study Streak mới. Dữ liệu học tập của bạn vẫn được giữ nguyên.</span>
@@ -1151,7 +1268,7 @@
   <div class="checkin-fx" id="checkinFx" aria-hidden="true"></div>
 
   <div class="schedule-toast" id="scheduleToast" role="alert" aria-live="assertive"><button type="button" id="closeScheduleToast" aria-label="Đóng">×</button><strong id="toastTitle">Đến giờ học rồi!</strong><span id="toastText"></span></div>
-  <footer class="footer"><span>Study Streak Online · v1.0.15 · PWA offline-first</span><span>Streak và lịch lưu cục bộ; đồng bộ đám mây là tùy chọn.</span></footer>
+  <footer class="footer"><span>Study Streak Online · v1.0.16 · PWA offline-first</span><span>Streak và lịch lưu cục bộ; đồng bộ đám mây là tùy chọn.</span></footer>
 </div>
 
 <script>
@@ -1161,7 +1278,7 @@
   const CLOUD_CONFIG_KEY = 'study-streak-cloud-config-v1';
   const CLOUD_SESSION_KEY = 'study-streak-cloud-session-v1';
   const CLOUD_LINKED_PREFIX = 'study-streak-cloud-linked-v1:';
-  const APP_VERSION = '1.0.15';
+  const APP_VERSION = '1.0.16';
   let cloudSession = null;
   let cloudConfig = null;
   let cloudReady = false;
@@ -1209,7 +1326,36 @@
     {id:'desert',name:'Ngày Sa Mạc',short:'NGÀY SA MẠC',title:'TÌM RA ỐC ĐẢO TRI THỨC',icon:'🏜️',motif:'☼',a:'#d6a25d',b:'#f8e3ad',c:'#b97851',ink:'#805b35',wash:'#fbf3e3',soft:'#efddb5',glow:'rgba(215,163,89,.3)',border:'rgba(202,146,72,.36)',shadow:'rgba(184,126,54,.28)'},
     {id:'coral',name:'Ngày San Hô',short:'NGÀY SAN HÔ',title:'RỰC RỠ TỪ NHỮNG ĐIỀU NHỎ',icon:'🪸',motif:'✿',a:'#e78d79',b:'#ffe0c7',c:'#59a9af',ink:'#995b4f',wash:'#fff1ed',soft:'#f7d6cd',glow:'rgba(229,137,122,.3)',border:'rgba(217,124,107,.35)',shadow:'rgba(199,104,91,.28)'}
   ];
+  const PHOTO_ART = {
+    butterfly:'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Butterfly_on_flower_macro.jpg/960px-Butterfly_on_flower_macro.jpg',
+    tiger:'https://upload.wikimedia.org/wikipedia/commons/thumb/b/b9/P.t.altaica_Tomak_Male.jpg/1200px-P.t.altaica_Tomak_Male.jpg',
+    bird:'https://images.unsplash.com/photo-1557401622-cfc0aa5d146c?auto=format&fit=crop&fm=jpg&ixid=NHwxMjA3fDA%3D&ixlib=rb-4.1.0&q=80&w=1800',
+    rain:'https://images.unsplash.com/photo-1600377927594-ceae8f8981a6?auto=format&fit=crop&fm=jpg&ixid=M3wxMjA3fDB8MHxwaG90by1yZWxhdGVkfDExfHx8ZW58MHx8fHx8&ixlib=rb-4.1.0&q=80&w=1800',
+    volcano:'https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/media/images/P1080248.JPG',
+    rocket:'https://live.staticflickr.com/65535/52503608660_599d100890_b.jpg',
+    galaxy:'https://science.nasa.gov/wp-content/uploads/2023/06/spiral-galaxy-jpg.webp',
+    blossom:'https://cdn.pixabay.com/photo/2017/04/15/12/02/petals-2232267_1280.jpg',
+    bamboo:'https://live.staticflickr.com/1507/24086506061_90d140ceef_o.jpg',
+    rainbow:'https://images.unsplash.com/photo-1747985323857-5c1c16b2ac47?auto=format&fit=crop&fm=jpg&ixid=M3wxMjA3fDB8MHxwaG90by1yZWxhdGVkfDE4fHx8ZW58MHx8fHx8&ixlib=rb-4.1.0&q=80&w=1800',
+    mountain:'https://images.unsplash.com/photo-1598100931785-34ea74d5ee4a?auto=format&fit=crop&fm=jpg&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&ixlib=rb-4.1.0&q=80&w=1800',
+    dragon:'./assets/checkin/dragon-glide.svg',
+    anime:'./assets/checkin/anime-sky-world.svg',
+    cute:'./assets/checkin/cute-moon-garden.svg'
+  };
   const THEME_ART = {
+    tiger:PHOTO_ART.tiger,dragon:PHOTO_ART.dragon,mouse:PHOTO_ART.butterfly,
+    fire:PHOTO_ART.volcano,rain:PHOTO_ART.rain,storm:PHOTO_ART.rain,
+    ocean:PHOTO_ART.rainbow,forest:PHOTO_ART.bamboo,galaxy:PHOTO_ART.galaxy,
+    phoenix:PHOTO_ART.bird,snow:PHOTO_ART.mountain,flower:PHOTO_ART.blossom,
+    lion:PHOTO_ART.tiger,moon:PHOTO_ART.galaxy,butterfly:PHOTO_ART.butterfly,
+    comet:PHOTO_ART.rocket,mountain:PHOTO_ART.mountain,bamboo:PHOTO_ART.bamboo,
+    rainbow:PHOTO_ART.rainbow,sunrise:PHOTO_ART.mountain,owl:PHOTO_ART.bird,
+    fox:PHOTO_ART.tiger,wolf:PHOTO_ART.tiger,eagle:PHOTO_ART.bird,
+    panda:PHOTO_ART.bamboo,turtle:PHOTO_ART.bamboo,horse:PHOTO_ART.tiger,
+    elephant:PHOTO_ART.bamboo,volcano:PHOTO_ART.volcano,desert:PHOTO_ART.mountain,
+    coral:PHOTO_ART.blossom
+  };
+  const THEME_ART_FALLBACK = {
     tiger:'./assets/checkin/animal-run.svg',dragon:'./assets/checkin/dragon-glide.svg',
     mouse:'./assets/checkin/cute-moon-garden.svg',fire:'./assets/checkin/volcano.svg',
     rain:'./assets/checkin/rain-storm.svg',storm:'./assets/checkin/rain-storm.svg',
@@ -1278,7 +1424,11 @@
   function getDailyTheme(iso) {
     const ordinal = dayOrdinal(iso);
     const rawTheme=DAY_THEMES[((ordinal % DAY_THEMES.length) + DAY_THEMES.length) % DAY_THEMES.length];
-    const theme={...rawTheme,art:THEME_ART[rawTheme.id]||'./assets/checkin/cute-moon-garden.svg'};
+    const theme={
+      ...rawTheme,
+      art:THEME_ART[rawTheme.id]||PHOTO_ART.cute,
+      fallbackArt:THEME_ART_FALLBACK[rawTheme.id]||'./assets/checkin/cute-moon-garden.svg'
+    };
     return {theme,wisdom:DAILY_WISDOM[((ordinal * 7 % DAILY_WISDOM.length) + DAILY_WISDOM.length) % DAILY_WISDOM.length]};
   }
   function getWorldKind(themeId) {
@@ -1323,13 +1473,24 @@
       mote.style.setProperty('--drift',String((i%2?1:-1)*(12+(i%4)*8))+'px');
     });
   }
-  function loadThemeArtwork(imageId,stageId,src,alt) {
+  function loadThemeArtwork(imageId,stageId,src,alt,fallbackSrc='') {
     const img=$(imageId),stage=$(stageId);
     if(!img||!stage)return;
     stage.classList.remove('has-art');
+    img.dataset.fallbackTried='0';
     img.onload=()=>stage.classList.add('has-art');
-    img.onerror=()=>stage.classList.remove('has-art');
-    img.alt=alt||'Minh họa chủ đề học tập';
+    img.onerror=()=>{
+      if(fallbackSrc && img.dataset.fallbackTried!=='1' && img.src!==fallbackSrc){
+        img.dataset.fallbackTried='1';
+        img.src=fallbackSrc;
+        return;
+      }
+      stage.classList.remove('has-art');
+    };
+    img.alt=alt||'Ảnh chủ đề học tập';
+    img.decoding='async';
+    img.loading='eager';
+    img.referrerPolicy='no-referrer';
     img.src=src;
   }
   function renderDailyTheme(iso) {
@@ -1359,15 +1520,15 @@
     $('dailyQuote').textContent = '“'+wisdom.text+'”';
     $('dailyQuoteSource').textContent = '— '+wisdom.source;
     $('dailyArtMain').textContent = theme.icon;
-    loadThemeArtwork('dailyArtImage','dailyArt',theme.art,theme.name);
+    loadThemeArtwork('dailyArtImage','dailyArt',theme.art,theme.name,theme.fallbackArt);
     $('dailyArtMotif').textContent = theme.motif;
     $('dailyArtTitle').textContent = theme.name.toUpperCase();
     $('badgeFlame').textContent = theme.icon;
-    loadThemeArtwork('badgeArtworkImage','badgeArtStage',theme.art,theme.name);
+    loadThemeArtwork('badgeArtworkImage','badgeArtStage',theme.art,theme.name,theme.fallbackArt);
     $('badgeTheme').textContent = theme.short;
     ring.setAttribute('aria-label','Chủ đề '+theme.name+' · huy hiệu Day streak');
     $('celebrationFlame').textContent = theme.icon;
-    loadThemeArtwork('celebrationArtworkImage','celebrationArtStage',theme.art,theme.name);
+    loadThemeArtwork('celebrationArtworkImage','celebrationArtStage',theme.art,theme.name,theme.fallbackArt);
     $('celebrationCard')?.setAttribute('data-theme',theme.id);
     return theme;
   }
@@ -1540,18 +1701,19 @@
   })();
 
   const CHECKIN_FX_ART = {
-    lightning:'./assets/checkin/rain-storm.svg',
-    fire:'./assets/checkin/volcano.svg',
-    rocket:'./assets/checkin/bird-flight.svg',
-    rain:'./assets/checkin/rain-storm.svg',
-    dragon:'./assets/checkin/dragon-glide.svg',
-    tiger:'./assets/checkin/animal-run.svg',
-    cosmos:'./assets/checkin/galaxy-dream.svg',
-    wave:'./assets/checkin/anime-sky-world.svg',
-    petals:'./assets/checkin/blossom-wind.svg',
-    butterfly:'./assets/checkin/butterfly.svg',
-    bird:'./assets/checkin/bird-flight.svg',
-    anime:'./assets/checkin/anime-sky-world.svg',
+    lightning:PHOTO_ART.rain,fire:PHOTO_ART.volcano,rocket:PHOTO_ART.rocket,
+    rain:PHOTO_ART.rain,dragon:PHOTO_ART.dragon,tiger:PHOTO_ART.tiger,
+    cosmos:PHOTO_ART.galaxy,wave:PHOTO_ART.rainbow,petals:PHOTO_ART.blossom,
+    butterfly:PHOTO_ART.butterfly,bird:PHOTO_ART.bird,anime:PHOTO_ART.mountain,
+    cute:PHOTO_ART.blossom
+  };
+  const CHECKIN_FX_FALLBACK = {
+    lightning:'./assets/checkin/rain-storm.svg',fire:'./assets/checkin/volcano.svg',
+    rocket:'./assets/checkin/bird-flight.svg',rain:'./assets/checkin/rain-storm.svg',
+    dragon:'./assets/checkin/dragon-glide.svg',tiger:'./assets/checkin/animal-run.svg',
+    cosmos:'./assets/checkin/galaxy-dream.svg',wave:'./assets/checkin/anime-sky-world.svg',
+    petals:'./assets/checkin/blossom-wind.svg',butterfly:'./assets/checkin/butterfly.svg',
+    bird:'./assets/checkin/bird-flight.svg',anime:'./assets/checkin/anime-sky-world.svg',
     cute:'./assets/checkin/cute-moon-garden.svg'
   };
   function chooseCheckInEffect() {
@@ -1586,6 +1748,16 @@
     sceneImage.className='fx-scene-image';
     sceneImage.alt='';
     sceneImage.setAttribute('aria-hidden','true');
+    sceneImage.decoding='async';
+    sceneImage.referrerPolicy='no-referrer';
+    sceneImage.onload=()=>sceneImage.classList.add('scene-loaded');
+    sceneImage.onerror=()=>{
+      const fallback=CHECKIN_FX_FALLBACK[effect]||theme.fallbackArt;
+      if(fallback && sceneImage.dataset.fallbackTried!=='1'){
+        sceneImage.dataset.fallbackTried='1';
+        sceneImage.src=fallback;
+      }
+    };
     sceneImage.src=CHECKIN_FX_ART[effect]||theme.art;
     layer.append(sceneImage);
 
@@ -1621,7 +1793,8 @@
         ember.style.setProperty('--drift',Math.round(Math.random()*180-90)+'px');layer.append(ember);
       }
     } else if (effect === 'rocket') {
-      const rocket=document.createElement('span');rocket.className='fx-rocket';rocket.textContent='🚀';layer.append(rocket);
+      const rocket=document.createElement('span');rocket.className='fx-rocket';rocket.setAttribute('aria-hidden','true');layer.append(rocket);
+      const exhaust=document.createElement('span');exhaust.className='fx-rocket-exhaust';layer.append(exhaust);
       for(let i=0;i<22;i++){
         const star=document.createElement('span');star.className='fx-star-trail';
         star.style.setProperty('--x',Math.round(Math.random()*78+8)+'%');
@@ -1647,7 +1820,7 @@
     } else if (effect === 'dragon' || effect === 'tiger') {
       const beast=document.createElement('span');
       beast.className=effect==='dragon'?'fx-dragon-beast':'fx-tiger-beast';
-      beast.textContent=effect==='dragon'?'🐉':'🐯';layer.append(beast);
+      beast.setAttribute('aria-hidden','true');layer.append(beast);
       if(effect==='tiger'){
         for(let i=0;i<9;i++){
           const paw=document.createElement('span');paw.className='fx-paw';paw.textContent='🐾';
@@ -1659,6 +1832,7 @@
       }
     } else if (effect === 'cosmos') {
       const nebula=document.createElement('span');nebula.className='fx-nebula';layer.append(nebula);
+      const planet=document.createElement('span');planet.className='fx-orbit-planet';planet.setAttribute('aria-hidden','true');layer.append(planet);
       for(let i=0;i<34;i++){
         const comet=document.createElement('span');comet.className='fx-comet';
         comet.style.setProperty('--x',Math.random()*100+'%');
@@ -1689,6 +1863,13 @@
     }
 
     if (effect === 'butterfly' || effect === 'bird' || effect === 'anime' || effect === 'cute') {
+      if(effect==='butterfly'){
+        for(let i=0;i<5;i++){
+          const flyer=document.createElement('span');flyer.className='fx-butterfly-flight';flyer.textContent='🦋';
+          flyer.style.setProperty('--fly-y',Math.round(12+i*14)+'vh');
+          flyer.style.setProperty('--fly-delay',(i*.32)+'s');layer.append(flyer);
+        }
+      }
       const total=effect==='butterfly'?30:effect==='bird'?20:effect==='anime'?34:26;
       for(let i=0;i<total;i++){
         const mote=document.createElement('span');
