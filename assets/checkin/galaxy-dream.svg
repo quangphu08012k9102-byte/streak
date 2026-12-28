@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420">
+<defs>
+ <linearGradient id="sky" x2="1" y2="1"><stop stop-color="#111b43"/><stop offset=".5" stop-color="#42376d"/><stop offset="1" stop-color="#9a77a8"/></linearGradient>
+ <radialGradient id="nebula"><stop stop-color="#f9b5da" stop-opacity=".75"/><stop offset=".45" stop-color="#8c8de4" stop-opacity=".48"/><stop offset="1" stop-color="#42376d" stop-opacity="0"/></radialGradient>
+ <linearGradient id="ring" x2="1" y2="1"><stop stop-color="#ffdfb6"/><stop offset=".5" stop-color="#a7d9ff"/><stop offset="1" stop-color="#e9a8e5"/></linearGradient>
+ <filter id="blur"><feGaussianBlur stdDeviation="24"/></filter>
+</defs>
+<style>
+@keyframes rotate{to{transform:rotate(360deg)}}
+@keyframes twinkle{0%,100%{opacity:.2;transform:scale(.7)}50%{opacity:1;transform:scale(1.45)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.neb{animation:float 7s ease-in-out infinite}.galaxy{transform-origin:300px 205px;animation:rotate 38s linear infinite}.star{transform-box:fill-box;transform-origin:center;animation:twinkle 2s ease-in-out infinite}
+</style>
+<rect width="600" height="420" rx="38" fill="url(#sky)"/>
+<ellipse cx="300" cy="205" rx="245" ry="155" fill="url(#nebula)" filter="url(#blur)" class="neb"/>
+<g class="galaxy" fill="none" stroke="url(#ring)" stroke-linecap="round">
+ <path d="M115 235C170 70 418 58 483 188C543 309 345 382 214 306C108 245 176 135 290 126C385 119 443 205 391 263" stroke-width="25" opacity=".25"/>
+ <path d="M145 251C191 112 383 83 459 178C520 255 396 342 291 316" stroke-width="7" opacity=".85"/>
+ <path d="M204 286C146 223 223 149 301 146C379 142 415 214 368 260" stroke-width="4" opacity=".8"/>
+</g>
+<circle cx="300" cy="205" r="42" fill="#fff1d1" opacity=".8"/><circle cx="300" cy="205" r="26" fill="#fff9e9"/>
+<g fill="#fff9e9"><circle class="star" cx="71" cy="66" r="3"/><circle class="star" cx="526" cy="70" r="4" style="animation-delay:-1s"/><circle class="star" cx="490" cy="310" r="3" style="animation-delay:-.5s"/><circle class="star" cx="115" cy="336" r="3" style="animation-delay:-1.4s"/><circle class="star" cx="235" cy="54" r="2"/><circle class="star" cx="390" cy="365" r="2" style="animation-delay:-.7s"/></g>
+<path d="M0 365Q130 328 260 365T600 355V420H0Z" fill="#171e40" opacity=".6"/>
+</svg>
