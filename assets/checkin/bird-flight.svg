@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420">
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#9bd4ed"/><stop offset=".58" stop-color="#d9edff"/><stop offset="1" stop-color="#fff0d4"/></linearGradient>
+ <linearGradient id="bird" x2="1" y2="1"><stop stop-color="#fff5cf"/><stop offset=".55" stop-color="#f4a96d"/><stop offset="1" stop-color="#c46c75"/></linearGradient>
+</defs>
+<style>
+@keyframes flap{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(52deg)}}
+@keyframes glide{0%,100%{transform:translate(0,3px)}50%{transform:translate(17px,-17px)}}
+@keyframes cloud{0%{transform:translateX(-100px)}100%{transform:translateX(180px)}}
+@keyframes shimmer{50%{opacity:.85}}
+.wing{transform-origin:300px 190px;animation:flap .75s ease-in-out infinite}
+.bird{animation:glide 4s ease-in-out infinite}
+.cloud{animation:cloud 18s linear infinite}.cloud2{animation:cloud 24s linear -9s infinite}
+</style>
+<rect width="600" height="420" rx="38" fill="url(#sky)"/>
+<circle cx="470" cy="82" r="54" fill="#fff5d3" opacity=".7"/>
+<g fill="#fff" opacity=".62" class="cloud"><path d="M-80 142q20-30 56-16 18-42 66-23 23 4 27 34 35 0 39 30H-80Z"/></g>
+<g fill="#fff" opacity=".5" class="cloud cloud2"><path d="M370 110q15-25 46-13 15-34 54-19 19 4 23 28 30 0 34 25H370Z"/></g>
+<path d="M0 337Q150 287 270 337T600 320V420H0Z" fill="#9dc5b5" opacity=".5"/>
+<g class="bird">
+ <path d="M300 190 Q236 128 155 110 Q213 168 278 201 Q201 201 160 246 Q245 231 300 210 Q358 237 446 225 Q396 190 324 198 Q405 149 442 100 Q356 128 300 190Z" fill="url(#bird)" stroke="#fff8e8" stroke-width="4"/>
+ <g class="wing"><path d="M298 194 Q252 105 198 61 Q264 91 304 155 Q340 88 411 57 Q357 123 317 197Z" fill="#fff7df" stroke="#d58d87" stroke-width="4"/></g>
+ <path d="M444 188l28 8-29 9" fill="#bd7b58"/>
+ <circle cx="419" cy="186" r="4" fill="#4c5161"/>
+ <path d="M177 250q-43 6-69 30" fill="none" stroke="#fff" stroke-width="3" opacity=".55"/>
+</g>
+<g fill="#fff" opacity=".65"><circle cx="105" cy="83" r="3"/><circle cx="520" cy="225" r="3"/><circle cx="78" cy="276" r="2"/></g>
+</svg>
