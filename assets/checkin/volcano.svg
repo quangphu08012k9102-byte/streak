@@ -10,7 +10,7 @@
 @keyframes lava{0%,100%{transform:scaleY(.8);opacity:.8}50%{transform:scaleY(1.25);opacity:1}}
 @keyframes ember{0%{transform:translate(0,0) scale(.5);opacity:0}20%{opacity:1}100%{transform:translate(var(--dx),-230px) scale(.1);opacity:0}}
 .plume{transform-origin:300px 150px;animation:plume 3.5s ease-in-out infinite}.lava{transform-origin:300px 210px;animation:lava 1.4s ease-in-out infinite}.e{animation:ember 2.6s ease-out infinite}
-</style>
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}</style>
 <rect width="600" height="420" rx="38" fill="url(#sky)"/>
 <circle cx="300" cy="190" r="130" fill="#ff6b38" opacity=".16" filter="url(#glow)"/>
 <g class="plume" fill="#b4a0a0" opacity=".56"><ellipse cx="286" cy="120" rx="64" ry="48"/><ellipse cx="340" cy="101" rx="58" ry="42"/><ellipse cx="244" cy="86" rx="45" ry="35"/><ellipse cx="310" cy="58" rx="49" ry="33"/></g>
