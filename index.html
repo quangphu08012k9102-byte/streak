@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#171a27">
+<meta name="theme-color" content="#071426">
 <meta name="description" content="Study Streak — điểm danh học tập, thời khóa biểu, nhắc giờ, quiz và phần thưởng nhẹ nhàng.">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -906,6 +906,138 @@
   @keyframes butterflyWingReverse{from{transform:rotateY(0deg) rotate(12deg) scaleX(1)}to{transform:rotateY(-65deg) rotate(26deg) scaleX(.72)}}
   @media(prefers-reduced-motion:reduce){.fx-eruption-wave,.fx-butterfly-silhouette,.fx-butterfly-silhouette:before,.fx-butterfly-silhouette:after{animation:none!important}}
 
+
+  /* v1.0.19 — City of Lights: immersive modern megacity at night */
+  :root{
+    color-scheme:dark;
+    --ink:#edf4ff;
+    --muted:#aebbd4;
+    --paper:rgba(8,15,32,.76);
+    --bg:#050b18;
+    --line:rgba(171,198,255,.23);
+    --shadow:0 22px 64px rgba(0,0,0,.34);
+  }
+  html{background:#050b18!important;color-scheme:dark}
+  body{
+    color:#edf4ff!important;
+    background-color:#050b18!important;
+    background-image:
+      linear-gradient(90deg,rgba(4,8,23,.80) 0%,rgba(4,9,25,.58) 46%,rgba(4,8,22,.42) 100%),
+      linear-gradient(180deg,rgba(3,7,20,.16) 0%,rgba(3,8,22,.20) 47%,rgba(3,8,22,.78) 100%),
+      url("https://images.pexels.com/photos/38833571/pexels-photo-38833571.jpeg?auto=compress&cs=tinysrgb&w=2560")!important;
+    background-position:center,center,center 44%!important;
+    background-size:100% 100%,100% 100%,cover!important;
+    background-repeat:no-repeat!important;
+    background-attachment:scroll,scroll,fixed!important;
+  }
+  .shell{
+    width:min(1480px,calc(100% - 56px))!important;
+    padding:22px 0 58px!important;
+  }
+  .world-atmosphere{opacity:.13!important}
+  .world-atmosphere:before{opacity:.52!important;filter:blur(32px)}
+  .hero{gap:22px}
+  .hero-copy,.streak-card,.panel,.stat,.settings-card,.custom-event,
+  .reward-result,.answer,.result,.reward-card,.topic-challenge-panel,
+  .challenge-empty,.challenge-result,.world-preview-tools,
+  .connection-banner,.topnote,.nav{
+    background:rgba(7,14,31,.76)!important;
+    border:1px solid rgba(170,199,255,.24)!important;
+    color:#edf4ff!important;
+    box-shadow:0 20px 54px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.065)!important;
+    -webkit-backdrop-filter:blur(16px) saturate(135%);
+    backdrop-filter:blur(16px) saturate(135%);
+  }
+  .hero-copy.daily-themed{
+    background:
+      radial-gradient(circle at 85% 78%,rgba(91,145,255,.16),transparent 43%),
+      linear-gradient(128deg,rgba(7,14,31,.91),rgba(11,21,43,.72))!important;
+    border-color:rgba(177,204,255,.3)!important;
+  }
+  .streak-card.daily-themed{
+    background:
+      radial-gradient(circle at 50% 22%,rgba(105,154,255,.17),transparent 48%),
+      linear-gradient(155deg,rgba(11,20,42,.9),rgba(7,14,31,.78))!important;
+    border-color:rgba(177,204,255,.3)!important;
+  }
+  .nav{background:rgba(6,13,29,.84)!important}
+  .nav button{color:#c5d1e8!important}
+  .nav button.active{
+    background:linear-gradient(135deg,rgba(64,103,169,.62),rgba(84,69,137,.52))!important;
+    color:#fff!important;
+    box-shadow:0 5px 20px rgba(53,103,204,.24)!important;
+  }
+  .topnote,.connection-banner{background:rgba(7,14,31,.78)!important;color:#bdcbe3!important}
+  .brand,.brand span:last-child{color:#f3f6ff!important}
+  .brandmark{
+    background:linear-gradient(145deg,#6fc7ff,#6f77e8 58%,#bd8aff)!important;
+    box-shadow:0 8px 24px rgba(83,147,255,.32)!important;
+  }
+  h1,h2,h3,h4,.daily-quote,.result h3,.reward-card h3,
+  .stat strong,.day-number,.day-word,.challenge-empty strong,
+  .settings-card h3{color:#f1f5ff!important}
+  p,.panel-intro,.hero-copy p,.result p,.settings-card p,
+  .daily-source,.daily-date,.streak-sub,.checkin-hint,.small-muted,
+  .footer,.month-legend,.cal-day,.daily-world-caption,.daily-footnote{
+    color:#b8c6de!important;
+  }
+  .eyebrow,.daily-eyebrow{color:#ffc18e!important}
+  .daily-quote{text-shadow:0 3px 22px rgba(0,0,0,.42)!important}
+  .daily-theme-tag{
+    background:rgba(19,31,56,.86)!important;
+    border-color:rgba(171,198,255,.28)!important;
+    color:#eaf1ff!important;
+  }
+  .streak-label{color:#d5e4ff!important}
+  .badge-inner,.badge-inner.daily-themed{
+    background:radial-gradient(circle at 50% 22%,#475271 0%,#26334d 66%,#18233a 100%)!important;
+    border-color:rgba(220,233,255,.58)!important;
+  }
+  .day-number,.day-word{color:#f4eddf!important}
+  .day-theme{color:#d7e2f5!important}
+  select,input,textarea{
+    background:rgba(5,11,25,.92)!important;
+    border-color:rgba(163,192,255,.3)!important;
+    color:#edf4ff!important;
+  }
+  select option{background:#101a30;color:#edf4ff}
+  label,.field label{color:#d2def2!important}
+  .selection-summary,.unlock-box,.status-line,.empty-state,.pill{
+    background:rgba(21,32,54,.82)!important;
+    border-color:rgba(171,198,255,.22)!important;
+    color:#cbd8ee!important;
+  }
+  .selection-summary strong{color:#f1f5ff!important}
+  .answer{background:rgba(18,29,51,.82)!important}
+  .answer:hover{background:rgba(36,55,87,.9)!important}
+  .cal-dot,.month-day,.month-day.future{background:rgba(17,28,49,.86)!important;color:#c2cee3!important;border-color:rgba(171,198,255,.2)!important}
+  .month-day.outside{background:transparent!important}
+  .btn-plain,.custom-event-actions button,.world-preview-actions button{
+    background:rgba(41,58,91,.82)!important;
+    border-color:rgba(171,198,255,.28)!important;
+    color:#eff5ff!important;
+  }
+  .btn-soft{background:rgba(100,63,91,.55)!important;border-color:rgba(225,154,197,.35)!important;color:#ffe0f0!important}
+  .btn-primary{background:linear-gradient(135deg,#438ce9,#7166d7)!important;box-shadow:0 9px 24px rgba(59,117,218,.32)!important;color:#fff!important}
+  .update-banner{background:rgba(33,54,87,.9)!important;border-color:rgba(148,192,255,.34)!important}
+  .update-banner span{color:#edf5ff!important}
+  .update-banner button{background:linear-gradient(135deg,#7dc9ff,#9e91ff)!important;color:#101b32!important}
+  a{color:#a9d3ff!important}
+  @media(max-width:760px){
+    body{
+      background-position:center,center,58% center!important;
+      background-attachment:scroll,scroll,scroll!important;
+    }
+    .shell{width:calc(100% - 24px)!important;padding-top:14px!important}
+    .hero{gap:14px}
+    .hero-copy.daily-themed,.streak-card.daily-themed{
+      background-color:rgba(7,14,31,.88)!important;
+    }
+  }
+  @media(prefers-reduced-motion:reduce){
+    body{background-attachment:scroll,scroll,scroll!important}
+  }
+
 </style>
 </head>
 <body>
@@ -918,7 +1050,7 @@
 
   <div class="connection-banner">
     <span class="connection-state"><i class="connection-dot" id="networkDot"></i><span id="networkLabel">Đang kiểm tra kết nối…</span></span>
-    <span id="appVersionLabel">Study Streak Online · v1.0.18</span>
+    <span id="appVersionLabel">Study Streak Online · v1.0.19</span>
   </div>
   <div class="update-banner" id="updateBanner" role="status">
     <span>✨ Có phiên bản Study Streak mới. Dữ liệu học tập của bạn vẫn được giữ nguyên.</span>
@@ -1298,7 +1430,7 @@
   <div class="checkin-fx" id="checkinFx" aria-hidden="true"></div>
 
   <div class="schedule-toast" id="scheduleToast" role="alert" aria-live="assertive"><button type="button" id="closeScheduleToast" aria-label="Đóng">×</button><strong id="toastTitle">Đến giờ học rồi!</strong><span id="toastText"></span></div>
-  <footer class="footer"><span>Study Streak Online · v1.0.18 · PWA offline-first</span><span>Ảnh chụp có nguồn và giấy phép · <a href="./ASSET-CREDITS.html" target="_blank" rel="noopener">Nguồn ảnh</a></span><span>Streak và lịch lưu cục bộ; đồng bộ đám mây là tùy chọn.</span></footer>
+  <footer class="footer"><span>Study Streak Online · v1.0.19 · PWA offline-first</span><span>Ảnh chụp có nguồn và giấy phép · <a href="./ASSET-CREDITS.html" target="_blank" rel="noopener">Nguồn ảnh</a></span><span>Streak và lịch lưu cục bộ; đồng bộ đám mây là tùy chọn.</span></footer>
 </div>
 
 <script>
@@ -1308,7 +1440,7 @@
   const CLOUD_CONFIG_KEY = 'study-streak-cloud-config-v1';
   const CLOUD_SESSION_KEY = 'study-streak-cloud-session-v1';
   const CLOUD_LINKED_PREFIX = 'study-streak-cloud-linked-v1:';
-  const APP_VERSION = '1.0.18';
+  const APP_VERSION = '1.0.19';
   let cloudSession = null;
   let cloudConfig = null;
   let cloudReady = false;
