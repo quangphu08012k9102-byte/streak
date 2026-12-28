@@ -10,7 +10,7 @@
 @keyframes glow{0%,100%{opacity:.45}50%{opacity:.85}}
 .cloud{animation:clouds 24s ease-in-out infinite alternate}.cloud2{animation:clouds 32s ease-in-out -12s infinite alternate}
 .hair{transform-origin:302px 272px;animation:hair 4s ease-in-out infinite}.sun{animation:glow 5s ease-in-out infinite}
-</style>
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}</style>
 <rect width="600" height="420" rx="38" fill="url(#sky)"/>
 <circle class="sun" cx="430" cy="138" r="86" fill="#fff0d0" opacity=".55" filter="url(#soft)"/>
 <circle cx="430" cy="138" r="48" fill="#fff0d0" opacity=".8"/>
