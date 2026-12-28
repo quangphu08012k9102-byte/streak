@@ -9,7 +9,7 @@
 @keyframes bolt{0%,74%,78%,82%,100%{opacity:0}75%,80%{opacity:1}}
 @keyframes cloudmove{0%,100%{transform:translateX(-8px)}50%{transform:translateX(15px)}}
 .d{animation:rain 1.1s linear infinite}.b{animation:bolt 3.7s linear infinite}.c{animation:cloudmove 5s ease-in-out infinite}
-</style>
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}</style>
 <rect width="600" height="420" rx="38" fill="url(#sky)"/>
 <g class="c">
  <path d="M95 181q-12-54 46-68 28-70 111-37 60-49 122 15 72-4 76 76-5 46-59 48H155q-59-2-60-34Z" fill="url(#cloud)"/>
