@@ -510,6 +510,72 @@
     body{transition:none!important}
   }
 
+
+  /* v1.0.13 — Misty Dusk: softer contrast, less white glare */
+  :root{
+    --ink:#353747;
+    --muted:#85869a;
+    --paper:#efeff5;
+    --bg:#e7e8f0;
+    --line:#d8d9e5;
+    --peach:#eee8ed;
+    --green-soft:#e4eee9;
+    --blue-soft:#e5ebf3;
+    --purple-soft:#eae7f1;
+    --shadow:0 14px 36px rgba(45,48,72,.09);
+  }
+  body{
+    background:
+      radial-gradient(ellipse at 12% 10%,rgba(248,247,252,.7),transparent 44%),
+      radial-gradient(ellipse at 92% 0%,var(--theme-glow,rgba(179,190,222,.18)) 0,transparent 34%),
+      linear-gradient(135deg,#e9eaf1 0%,#e2e3ec 54%,#e9e6ee 100%);
+    color:var(--ink);
+  }
+  .hero-copy,.streak-card,.panel,.stat{border-color:#d8d9e5}
+  .hero-copy.daily-themed{
+    background:
+      radial-gradient(circle at 86% 78%,var(--theme-glow,rgba(180,170,210,.14)),transparent 44%),
+      linear-gradient(135deg,#f1f0f6 4%,color-mix(in srgb,var(--theme-wash,#e8e8f2) 72%,#e8e8f0));
+    box-shadow:0 16px 38px rgba(52,54,78,.085),inset 0 1px 0 rgba(255,255,255,.72);
+  }
+  .streak-card.daily-themed{
+    background:
+      radial-gradient(circle at 50% 25%,var(--theme-glow),transparent 45%),
+      linear-gradient(155deg,#f2f1f6 0%,color-mix(in srgb,var(--theme-wash) 70%,#e5e5ed) 100%);
+    box-shadow:0 16px 38px rgba(52,54,78,.085),inset 0 1px 0 rgba(255,255,255,.72);
+  }
+  .panel,.stat,.settings-card,.custom-event{background:#f0eff5;border-color:#d9d9e4}
+  .stat{box-shadow:inset 0 1px 0 rgba(255,255,255,.7)}
+  .nav{background:#dcdee8;border:1px solid #d3d5e1;box-shadow:inset 0 1px 0 rgba(255,255,255,.58)}
+  .nav button{color:#666a7d}
+  .nav button.active{background:#f0eff5;color:#353747;box-shadow:0 3px 10px rgba(45,48,72,.1)}
+  .topnote,.connection-banner{background:#efeff5;border-color:#d8d9e5;color:#737589}
+  select,input,textarea{background:#f6f5f9;border-color:#d6d7e2;color:#37394a}
+  label{color:#66697d}
+  .selection-summary{background:#e8e7ef;border-color:#d2d1df;color:#66677a}
+  .selection-summary strong{color:#38394a}
+  .unlock-box,.status-line{background:#e8e8f0;border-color:#d8d9e5;color:#67697d}
+  .checkmark{background:#f2f1f6;border-color:#c9cad8}
+  .answer{background:#f4f3f8;border-color:#d8d9e5;color:#3e4051}
+  .feedback.correct{background:#e3eee8;color:#365e4d}
+  .feedback.wrong{background:#f2e7e4;color:#85534a}
+  .empty-state{background:#e9e9f0;border-color:#d3d4df;color:#737589}
+  .result{background:linear-gradient(145deg,#eeedf4,#f5f3f7);border-color:#d8d4e3}
+  .result p{color:#707286}
+  .result-tag{background:#e8dce0;color:#81505b}
+  .pill{background:#e2e1eb;color:#66657d}
+  .topic-challenge-panel{background:radial-gradient(circle at 95% 0%,rgba(143,113,214,.09),transparent 38%),linear-gradient(145deg,#efeff5,#e9e8f1)}
+  .challenge-empty{background:rgba(245,244,249,.72);border-color:#d1cde0;color:#747289}
+  .challenge-empty strong{color:#45465c}
+  .challenge-result{background:linear-gradient(145deg,#eeedf5,#f5f3f8);border-color:#d8d3e4}
+  .month-day,.month-day.future{background:#e9e9f0;color:#77798c}
+  .cal-dot{background:#e9e8f0;color:#7d7e90}
+  .settings-card .status-line{background:#e7e9f0}
+  .custom-event-actions button{background:#e6e5ee;color:#65677b}
+  .daily-world-caption{color:var(--theme-ink,#676b84)}
+  .footer{color:#85869a}
+  @media(prefers-reduced-motion:reduce){body{transition:none!important}}
+
 </style>
 </head>
 <body>
@@ -522,7 +588,7 @@
 
   <div class="connection-banner">
     <span class="connection-state"><i class="connection-dot" id="networkDot"></i><span id="networkLabel">Đang kiểm tra kết nối…</span></span>
-    <span id="appVersionLabel">Study Streak Online · v1.0.12</span>
+    <span id="appVersionLabel">Study Streak Online · v1.0.13</span>
   </div>
   <div class="update-banner" id="updateBanner" role="status">
     <span>✨ Có phiên bản Study Streak mới. Dữ liệu học tập của bạn vẫn được giữ nguyên.</span>
@@ -890,7 +956,7 @@
   <div class="checkin-fx" id="checkinFx" aria-hidden="true"></div>
 
   <div class="schedule-toast" id="scheduleToast" role="alert" aria-live="assertive"><button type="button" id="closeScheduleToast" aria-label="Đóng">×</button><strong id="toastTitle">Đến giờ học rồi!</strong><span id="toastText"></span></div>
-  <footer class="footer"><span>Study Streak Online · v1.0.12 · PWA offline-first</span><span>Streak và lịch lưu cục bộ; đồng bộ đám mây là tùy chọn.</span></footer>
+  <footer class="footer"><span>Study Streak Online · v1.0.13 · PWA offline-first</span><span>Streak và lịch lưu cục bộ; đồng bộ đám mây là tùy chọn.</span></footer>
 </div>
 
 <script>
@@ -900,7 +966,7 @@
   const CLOUD_CONFIG_KEY = 'study-streak-cloud-config-v1';
   const CLOUD_SESSION_KEY = 'study-streak-cloud-session-v1';
   const CLOUD_LINKED_PREFIX = 'study-streak-cloud-linked-v1:';
-  const APP_VERSION = '1.0.12';
+  const APP_VERSION = '1.0.13';
   let cloudSession = null;
   let cloudConfig = null;
   let cloudReady = false;
@@ -1931,6 +1997,200 @@
     if(recentChallengeIds.length>6)recentChallengeIds.shift();
     return chosen;
   }
+
+  // Local question generator: fresh parameter sets, exact formulas, no external API key.
+  const randomInt=(min,max)=>Math.floor(Math.random()*(max-min+1))+min;
+  const fmtValue=value=>Number(Number(value).toFixed(2)).toLocaleString('vi-VN',{maximumFractionDigits:2});
+  const fmtMoney=value=>new Intl.NumberFormat('vi-VN',{maximumFractionDigits:0}).format(value)+' đồng';
+  function chooseOptions(correct,wrong,formatter=fmtValue){
+    const values=[];
+    for(const value of [correct,...wrong]){
+      if(!Number.isFinite(Number(value)))continue;
+      const numeric=Number(Number(value).toFixed(6));
+      if(!values.some(x=>Math.abs(x-numeric)<1e-6))values.push(numeric);
+    }
+    let bump=1;
+    while(values.length<4){
+      const candidate=Number((Number(correct)+bump).toFixed(6));
+      if(!values.some(x=>Math.abs(x-candidate)<1e-6))values.push(candidate);
+      bump++;
+    }
+    const choices=values.slice(0,4).map(value=>({value,label:formatter(value)}));
+    for(let i=choices.length-1;i>0;i--){
+      const j=Math.floor(Math.random()*(i+1));
+      [choices[i],choices[j]]=[choices[j],choices[i]];
+    }
+    return {options:choices.map(x=>x.label),correct:choices.findIndex(x=>Math.abs(x.value-Number(correct))<1e-6)};
+  }
+  function generatedQuestion(meta,correct,wrong,formatter=fmtValue){
+    const choice=chooseOptions(correct,wrong,formatter);
+    return {
+      id:'gen-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,9),
+      type:'challenge',subject:'math',domain:meta.domain,level:meta.level,
+      tag:meta.tag+' · TẠO MỚI',title:meta.title,prompt:meta.prompt,
+      options:choice.options,correct:choice.correct,hint:meta.hint,explain:meta.explain
+    };
+  }
+  function combination(n,k){
+    if(k<0||k>n)return 0;
+    k=Math.min(k,n-k);let result=1;
+    for(let i=1;i<=k;i++)result=result*(n-k+i)/i;
+    return Math.round(result);
+  }
+  function modularPower(base,exponent,modulus){
+    let result=1, factor=base%modulus, power=exponent;
+    while(power>0){
+      if(power%2===1)result=(result*factor)%modulus;
+      factor=(factor*factor)%modulus;
+      power=Math.floor(power/2);
+    }
+    return result;
+  }
+  function generatedDiscount(){
+    const base=randomInt(3,12)*100000;
+    const first=randomInt(2,6)*5,second=randomInt(1,4)*5;
+    const answer=base*(1-first/100)*(1-second/100);
+    return generatedQuestion({
+      domain:'practical',level:'advanced',tag:'BẪY THỰC TẾ · GIẢM GIÁ',
+      title:'Hai lớp khuyến mãi — tính đúng giá cuối',
+      prompt:'Một món hàng có giá '+fmtMoney(base)+'. Cửa hàng giảm '+first+'%, sau đó áp dụng tiếp mã giảm '+second+'% trên giá đã giảm. Số tiền cuối cùng là bao nhiêu?',
+      hint:'Tính lần lượt hai lần giảm; lần thứ hai áp dụng trên giá sau lần một.',
+      explain:'Giá cuối = '+fmtMoney(base)+' × '+(1-first/100)+' × '+(1-second/100)+' = '+fmtMoney(answer)+'. Không được cộng hai tỉ lệ giảm trực tiếp vì chúng có hai mức giá làm cơ sở khác nhau.'
+    },answer,[base*(1-(first+second)/100),base*(1-first/100),base*(1-second/100)],fmtMoney);
+  }
+  function generatedAverageSpeed(){
+    const speeds=[30,40,45,50,60,70,80,90];
+    const first=pick(speeds);
+    const rest=speeds.filter(x=>x!==first);
+    const second=pick(rest);
+    const lower=Math.min(first,second),higher=Math.max(first,second);
+    const answer=2*lower*higher/(lower+higher);
+    return generatedQuestion({
+      domain:'practical',level:'extreme',tag:'BẪY THỰC TẾ · TỐC ĐỘ',
+      title:'Hai chặng bằng nhau, tốc độ trung bình?',
+      prompt:'Một chuyến đi gồm hai chặng có cùng độ dài. Xe chạy chặng đầu với tốc độ '+lower+' km/h và chặng sau với tốc độ '+higher+' km/h. Tốc độ trung bình cả chuyến là bao nhiêu?',
+      hint:'Tốc độ trung bình bằng tổng quãng đường chia tổng thời gian. Hai chặng bằng nhau nên thời gian không bằng nhau.',
+      explain:'Gọi mỗi chặng dài d. Tổng thời gian là d/'+lower+' + d/'+higher+'. Vì tổng quãng đường là 2d nên tốc độ trung bình = 2/'+('(1/'+lower+' + 1/'+higher+')')+' = '+fmtValue(answer)+' km/h. Đây là trung bình điều hòa, không phải trung bình cộng.'
+    },answer,[(lower+higher)/2,lower,higher],v=>fmtValue(v)+' km/h');
+  }
+  function generatedPriceChange(){
+    const base=randomInt(2,10)*100000;
+    const rate=pick([10,15,20,25,30]);
+    const answer=base*(1+rate/100)*(1-rate/100);
+    return generatedQuestion({
+      domain:'practical',level:'advanced',tag:'BẪY THỰC TẾ · PHẦN TRĂM',
+      title:'Tăng rồi giảm cùng một tỉ lệ',
+      prompt:'Một món hàng giá '+fmtMoney(base)+'. Giá tăng '+rate+'%, sau đó giảm '+rate+'% trên giá mới. Giá cuối cùng là bao nhiêu?',
+      hint:'Dùng hai hệ số liên tiếp: nhân với (1+r), rồi nhân với (1−r).',
+      explain:'Giá cuối = '+fmtMoney(base)+' × (1+'+rate+'/100) × (1−'+rate+'/100) = '+fmtMoney(answer)+'. Kết quả thấp hơn giá ban đầu vì phần trăm giảm được tính trên mức giá đã tăng.'
+    },answer,[base,base*(1+rate/100),base*(1-rate/100)],fmtMoney);
+  }
+  function generatedTankLeak(){
+    const fill=randomInt(3,9),leak=fill*3;
+    const answer=fill*leak/(leak-fill);
+    return generatedQuestion({
+      domain:'practical',level:'extreme',tag:'BẪY THỰC TẾ · DÒNG CHẢY',
+      title:'Vòi cấp và lỗ rò cùng hoạt động',
+      prompt:'Một vòi có thể làm đầy bể trống trong '+fill+' giờ. Một lỗ rò có thể làm cạn bể đầy trong '+leak+' giờ. Nếu cả hai hoạt động cùng lúc từ đầu, bể đầy sau bao lâu?',
+      hint:'Tốc độ ròng = tốc độ cấp − tốc độ thất thoát; tính theo phần bể mỗi giờ.',
+      explain:'Mỗi giờ vòi cấp 1/'+fill+' bể, lỗ rò mất 1/'+leak+' bể. Tốc độ ròng là 1/'+fill+' − 1/'+leak+' = '+fmtValue(1/fill-1/leak)+' bể/giờ, nên thời gian là '+fmtValue(answer)+' giờ.'
+    },answer,[fill,leak,fill+leak],v=>fmtValue(v)+' giờ');
+  }
+  function generatedWorkRate(){
+    const workers=randomInt(4,12),days=pick([8,12,16,20,24]),newWorkers=workers*2;
+    const answer=workers*days/newWorkers;
+    return generatedQuestion({
+      domain:'practical',level:'advanced',tag:'BẪY THỰC TẾ · NĂNG SUẤT',
+      title:'Tăng gấp đôi nhân lực có giảm nửa thời gian?',
+      prompt:'Một công việc cần '+workers+' người làm trong '+days+' ngày. Giả sử năng suất mỗi người như nhau, độc lập và điều kiện không đổi. Nếu có '+newWorkers+' người cùng làm, cần bao nhiêu ngày?',
+      hint:'Tổng khối lượng công việc tính theo người-ngày không đổi.',
+      explain:'Khối lượng công việc = '+workers+' × '+days+' = '+workers*days+' người-ngày. Chia cho '+newWorkers+' người, thời gian cần là '+fmtValue(answer)+' ngày. Kết quả dựa trên giả định năng suất không đổi và công việc chia được.'
+    },answer,[days,days*2,days/4],v=>fmtValue(v)+' ngày');
+  }
+  function generatedOptimization(){
+    const sum=pick([18,24,30,36]);
+    const pair=pick([[2,3],[3,2],[2,4],[3,5],[4,3]]);
+    const a=pair[0],b=pair[1],answer=sum*a/(a+b),other=sum*b/(a+b);
+    return generatedQuestion({
+      domain:'optimization',level:'extreme',tag:'TỐI ƯU · ĐẠI SỐ',
+      title:'Điểm cực đại của tích có trọng số',
+      prompt:'Cho x,y>0 và x+y='+sum+'. Với P=x^'+a+'·y^'+b+', giá trị x tại đó P đạt cực đại là bao nhiêu?',
+      hint:'Lấy đạo hàm logarit: a/x − b/y = 0, kết hợp x+y='+sum+'.',
+      explain:'Tại cực đại trong miền dương: '+a+'/x = '+b+'/y, tức x:y = '+a+':'+b+'. Do x+y='+sum+' nên x = '+a+'·'+sum+'/('+a+'+'+b+') = '+fmtValue(answer)+'.'
+    },answer,[other,sum/2,sum*(a+1)/(a+b+1)],fmtValue);
+  }
+  function generatedSquareGeometry(){
+    const side=randomInt(2,9),answer=2*side*side;
+    return generatedQuestion({
+      domain:'geometry',level:'advanced',tag:'HÌNH HỌC · ĐIỂM CỰC TIỂU',
+      title:'Tổng bình phương khoảng cách đến bốn đỉnh',
+      prompt:'ABCD là hình vuông cạnh '+side+'. Với P là điểm tùy ý trong hình vuông, giá trị nhỏ nhất của PA²+PB²+PC²+PD² bằng bao nhiêu?',
+      hint:'Gọi O là tâm hình vuông. Ghép các cặp đỉnh đối diện để biểu diễn tổng theo PO².',
+      explain:'Với O là tâm, PA²+PC² = 2PO² + AC²/2 và PB²+PD² = 2PO² + BD²/2. Vì AC²=BD²=2·'+side+'² nên tổng = 4PO² + 2·'+side+'², nhỏ nhất khi P=O. Giá trị là '+answer+'.'
+    },answer,[side*side,3*side*side,4*side*side],fmtValue);
+  }
+  function generatedCubeGeometry(){
+    const edge=randomInt(2,8),answer=6*edge*edge;
+    return generatedQuestion({
+      domain:'geometry',level:'extreme',tag:'HÌNH HỌC KHÔNG GIAN · TỐI ƯU',
+      title:'Một điểm và tám đỉnh của hình lập phương',
+      prompt:'Hình lập phương cạnh '+edge+'. Với P là điểm bất kỳ trong khối lập phương, giá trị nhỏ nhất của tổng bình phương khoảng cách từ P đến cả 8 đỉnh bằng bao nhiêu?',
+      hint:'Dùng tính đối xứng: tổng đạt cực tiểu tại tâm hình lập phương. Tính bình phương khoảng cách từ tâm đến một đỉnh rồi nhân 8.',
+      explain:'Tâm cách mỗi đỉnh một đoạn có bình phương là 3·('+edge+'/2)². Có 8 đỉnh nên tổng tại tâm là 8·3·('+edge+'/2)² = 6·'+edge+'² = '+answer+'. Do tổng bình phương khoảng cách là hàm bậc hai lồi theo P, tâm là điểm cực tiểu.'
+    },answer,[3*edge*edge,4*edge*edge,8*edge*edge],fmtValue);
+  }
+  function generatedBinaryCount(){
+    const n=pick([9,10,11,12,13,14]),k=pick([2,3,4]);
+    const answer=combination(n-k+1,k);
+    return generatedQuestion({
+      domain:'number',level:'extreme',tag:'TỔ HỢP · QUY TẮC KHOẢNG CÁCH',
+      title:'Chuỗi nhị phân không có hai số 1 liền nhau',
+      prompt:'Có bao nhiêu chuỗi nhị phân độ dài '+n+' chứa đúng '+k+' chữ số 1 và không có hai chữ số 1 nào đứng cạnh nhau?',
+      hint:'Chọn k vị trí cho số 1, nhưng giữa hai vị trí được chọn phải có ít nhất một số 0. Hãy biến đổi để thành một bài chọn vị trí thông thường.',
+      explain:'Nếu vị trí các số 1 là i₁<…<i'+k+', điều kiện không kề nhau là iⱼ₊₁≥iⱼ+2. Đặt jⱼ=iⱼ−(j−1), ta chọn k vị trí phân biệt trong n−k+1 vị trí. Số cách = C('+(n-k+1)+','+k+') = '+answer+'.'
+    },answer,[combination(n,k),combination(n-k,k),combination(n-1,k)],fmtValue);
+  }
+  function generatedModularPower(){
+    const base=pick([2,3,5,7,8]),modulus=pick([7,9,11,13]),exponent=pick([2025,2026,2031,2048,2501]);
+    const answer=modularPower(base,exponent,modulus);
+    return generatedQuestion({
+      domain:'number',level:'extreme',tag:'SỐ HỌC · ĐỒNG DƯ',
+      title:'Lũy thừa lớn, số dư nhỏ',
+      prompt:'Tìm số dư của '+base+'^'+exponent+' khi chia cho '+modulus+'.',
+      hint:'Tìm chu kỳ của các lũy thừa modulo '+modulus+' hoặc dùng bình phương liên tiếp; rút gọn sau mỗi bước.',
+      explain:'Dùng lũy thừa modulo (bình phương liên tiếp), rút gọn sau mỗi phép nhân. Kết quả: '+base+'^'+exponent+' ≡ '+answer+' (mod '+modulus+').'
+    },answer,[(answer+1)%modulus,(answer+2)%modulus,(answer+modulus-1)%modulus],fmtValue);
+  }
+  function generatedBalanceLogic(){
+    const coins=pick([9,27,81]),weighings=Math.round(Math.log(coins)/Math.log(3));
+    return generatedQuestion({
+      domain:'logic',level:'extreme',tag:'LOGIC · CHIẾN LƯỢC CÂN',
+      title:'Cân ít lần nhất để tìm đồng xu nhẹ',
+      prompt:'Có '+coins+' đồng xu giống nhau; đúng một đồng nhẹ hơn. Dùng cân hai đĩa không có quả cân chuẩn. Cần ít nhất bao nhiêu lần cân trong trường hợp xấu nhất để chắc chắn tìm được đồng nhẹ?',
+      hint:'Mỗi lần cân có ba kết quả: bên trái nhẹ, bên phải nhẹ hoặc cân bằng. Chia số xu thành ba nhóm bằng nhau ở mỗi bước.',
+      explain:'Mỗi lần cân có tối đa 3 kết quả, nên sau t lần cân phân biệt được tối đa 3^t trường hợp. Với '+coins+' = 3^'+weighings+', cần '+weighings+' lần. Có thể đạt được bằng cách chia nhóm ba đều ở từng lượt.'
+    },weighings,[weighings-1,weighings+1,1],v=>fmtValue(v)+' lần cân');
+  }
+  const GENERATED_FACTORIES=[
+    {domain:'practical',level:'advanced',make:generatedDiscount},
+    {domain:'practical',level:'extreme',make:generatedAverageSpeed},
+    {domain:'practical',level:'advanced',make:generatedPriceChange},
+    {domain:'practical',level:'extreme',make:generatedTankLeak},
+    {domain:'practical',level:'advanced',make:generatedWorkRate},
+    {domain:'optimization',level:'extreme',make:generatedOptimization},
+    {domain:'geometry',level:'advanced',make:generatedSquareGeometry},
+    {domain:'geometry',level:'extreme',make:generatedCubeGeometry},
+    {domain:'number',level:'extreme',make:generatedBinaryCount},
+    {domain:'number',level:'extreme',make:generatedModularPower},
+    {domain:'logic',level:'extreme',make:generatedBalanceLogic}
+  ];
+  function createGeneratedChallenge(domain='all',level='all'){
+    let pool=GENERATED_FACTORIES.filter(factory=>(domain==='all'||domain==='brain' ? (domain!=='brain'||factory.domain!=='practical') : domain==='trap' ? factory.domain==='practical' : factory.domain===domain));
+    if(level!=='all')pool=pool.filter(factory=>factory.level===level);
+    if(!pool.length)return null;
+    try{return pick(pool).make();}catch{return null;}
+  }
+
   const challengeDomainNames = {
     algebra:'Đại số & phương trình',
     geometry:'Hình học phẳng & không gian',
@@ -1943,7 +2203,10 @@
   function getTopicChallengePool() {
     const domain=$('topicChallengeDomain').value;
     const level=$('topicChallengeLevel').value;
-    return [...challengeBank,...realWorldTrapBank].filter(q=>(domain==='all'||q.domain===domain)&&(level==='all'||q.level===level));
+    const pool=[...challengeBank,...realWorldTrapBank].filter(q=>(domain==='all'||q.domain===domain)&&(level==='all'||q.level===level));
+    const generated=createGeneratedChallenge(domain,level);
+    if(generated)pool.push(generated);
+    return pool;
   }
 
   function drawTopicChallenge() {
@@ -2079,9 +2342,13 @@
       item={kind:'question',data:pickDifferent(pool.length?pool:fallback,lastRandomKey)};
     } else if(type==='brain') {
       const pool=questionBank.filter(q=>q.type==='challenge' && q.domain!=='practical');
+      const generated=createGeneratedChallenge('brain');
+      if(generated)pool.push(generated);
       item={kind:'question',data:pickFreshChallenge(pool)};
     } else if(type==='trap') {
       const pool=questionBank.filter(q=>q.type==='challenge' && q.domain==='practical');
+      const generated=createGeneratedChallenge('trap');
+      if(generated)pool.push(generated);
       item={kind:'question',data:pickFreshChallenge(pool)};
     } else {
       const bucket=pick(['rest','life','study','brain','trap']);
@@ -2157,14 +2424,22 @@
   function drawQuiz() {
     let mode=$('quizMode').value, pool;
     if(mode==='life') pool=questionBank.filter(x=>x.type==='life');
-    else if(mode==='trap') pool=questionBank.filter(x=>x.type==='challenge' && x.domain==='practical');
-    else if(mode==='challenge') pool=questionBank.filter(x=>x.type==='challenge' && x.domain!=='practical');
+    else if(mode==='trap') {
+      pool=questionBank.filter(x=>x.type==='challenge' && x.domain==='practical');
+      const generated=createGeneratedChallenge('trap');if(generated)pool.push(generated);
+    } else if(mode==='challenge') {
+      pool=questionBank.filter(x=>x.type==='challenge' && x.domain!=='practical');
+      const generated=createGeneratedChallenge('brain');if(generated)pool.push(generated);
+    }
     else if(mode==='selected') {
       const t=topicData();
       const exact=questionBank.filter(x=>x.type==='study' && x.subject===t.subject && x.chapter===t.chapter);
       const bySubject=questionBank.filter(x=>x.type==='study' && x.subject===t.subject);
       pool=exact.length?exact:(bySubject.length?bySubject:questionBank.filter(x=>x.type==='study'));
-    } else pool=questionBank;
+    } else {
+      pool=[...questionBank];
+      const generated=createGeneratedChallenge('all');if(generated)pool.push(generated);
+    }
     const q=pickDifferent(pool,currentQuiz?currentQuiz.id:'');
     currentQuiz=q;selectedQuizAnswer=null;
     $('quizTag').textContent=q.tag;
