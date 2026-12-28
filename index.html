@@ -1240,7 +1240,7 @@
       : 'Điều đáng quý không phải tốc độ, mà là việc bạn vẫn tiếp tục.';
     const particles = $('celebrationParticles');
     particles.replaceChildren();
-    const palette = ['#ffcc69','#fff3c4','#ff873d','#fa5c38','#75bd91','#93bce8','#d5a8f3','#ffffff'];
+    const palette = [theme.a,theme.b,theme.c,'#fff3c4','#ffffff',theme.soft,theme.ink];
     for (let i=0;i<112;i++) {
       const item = document.createElement('span');
       const kind = i % 5 === 0 ? 'ember' : i % 4 === 0 ? 'streamer' : '';
