@@ -62,7 +62,7 @@
   @media(prefers-reduced-motion:reduce){.badge-ring,.badge-flame,.badge-ring.is-celebrating,.badge-ring.is-celebrating .badge-flame{animation:none}.confetti-piece{display:none}}
 
   body.celebration-open{overflow:hidden}
-  .celebration-overlay{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:22px;overflow:hidden;background:radial-gradient(circle at 50% 42%,rgba(117,49,15,.24),rgba(24,20,20,.88) 66%);backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);animation:celebrateBackdropIn .38s ease-out both}
+  .celebration-overlay{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:22px;overflow:hidden;background:radial-gradient(circle at 50% 42%,rgba(35,30,58,.12),rgba(18,20,39,.46) 72%);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);animation:celebrateBackdropIn .38s ease-out both}
   .celebration-overlay[hidden]{display:none!important}
   .celebration-card{position:relative;isolation:isolate;width:min(510px,100%);min-height:560px;padding:34px 28px 28px;border:1px solid rgba(255,236,197,.9);border-radius:32px;overflow:hidden;text-align:center;color:#fff8ed;background:radial-gradient(ellipse at 50% 18%,#8d431d 0,#49271e 43%,#251b1b 100%);box-shadow:0 28px 100px rgba(0,0,0,.48),0 0 65px rgba(255,137,49,.2);animation:celebrateCardIn .62s cubic-bezier(.17,.9,.22,1.18) both}
   .celebration-card:before,.celebration-card:after{content:"";position:absolute;z-index:-1;left:50%;top:180px;width:310px;height:310px;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none}
@@ -79,7 +79,11 @@
   .celebration-ring{position:relative;width:218px;height:218px;padding:10px;border-radius:50%;background:conic-gradient(from 0deg,#fff0a8,#ff9b32,#fff3bd,#e95b24,#ffd36d,#fff0a8);box-shadow:0 0 18px #ffb34f,0 0 48px rgba(255,124,39,.68),inset 0 0 14px rgba(255,255,255,.72);animation:celebrateRingSpin 7s linear infinite,celebrateRingPulse 1.7s ease-in-out infinite}
   .celebration-ring:before{content:"";position:absolute;inset:-10px;border:2px solid rgba(255,210,120,.4);border-radius:50%;animation:celebrateHalo 3.5s ease-out infinite}
   .celebration-core{position:relative;width:100%;height:100%;border-radius:50%;border:5px solid #fff5d8;background:radial-gradient(circle at 50% 24%,#fff7d9,#ffd17d 62%,#ed862f 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#8c3b13;box-shadow:inset 0 0 30px rgba(174,78,18,.18),inset 0 0 0 3px rgba(170,81,24,.14)}
+  .celebration-art-stage{position:relative;width:164px;height:104px;margin-bottom:7px;display:grid;place-items:center;isolation:isolate}
   .celebration-flame{font-size:43px;line-height:1;filter:drop-shadow(0 4px 5px rgba(149,60,12,.35));animation:celebrateFlame .7s ease-in-out infinite alternate}
+  .celebration-artwork{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:17px;border:2px solid rgba(255,255,255,.82);box-shadow:0 7px 24px rgba(30,20,40,.24);opacity:0;transition:opacity .3s ease}
+  .celebration-art-stage.has-art .celebration-artwork{opacity:1}
+  .celebration-art-stage.has-art .celebration-flame{opacity:0}
   .celebration-number{font-size:89px;line-height:.92;font-weight:1000;letter-spacing:-.09em;text-shadow:0 3px 0 rgba(255,255,255,.5),0 8px 20px rgba(134,51,10,.22);animation:celebrateNumber .8s cubic-bezier(.15,.85,.24,1.2) both}
   .celebration-day{margin-top:3px;font-size:14px;font-weight:1000;letter-spacing:.3em}
   .celebration-message{font-size:17px;font-weight:900;color:#ffe5b6;margin:0 auto 5px}
@@ -347,7 +351,10 @@
   .daily-footnote-icon{display:grid;place-items:center;width:23px;height:23px;border-radius:50%;background:rgba(255,255,255,.78);box-shadow:0 3px 12px rgba(0,0,0,.06)}
   .daily-art{position:absolute;right:26px;bottom:20px;width:218px;height:218px;display:grid;place-items:center;pointer-events:none;isolation:isolate}
   .daily-art:before{content:"";position:absolute;inset:12%;border-radius:50%;background:radial-gradient(circle,var(--theme-glow,rgba(244,119,53,.26)),transparent 70%);filter:blur(6px);z-index:-1;animation:dailyAura 3.8s ease-in-out infinite}
-  .daily-art-icon{font-size:clamp(100px,12vw,148px);line-height:1;filter:drop-shadow(0 12px 13px rgba(56,37,22,.18));animation:dailyFloat 3.6s ease-in-out infinite;z-index:2}
+  .daily-art-icon{font-size:clamp(100px,12vw,148px);line-height:1;filter:drop-shadow(0 12px 13px rgba(56,37,22,.18));animation:dailyFloat 3.6s ease-in-out infinite;z-index:2;position:absolute}
+  .daily-art-image{position:relative;z-index:2;width:100%;height:146px;object-fit:cover;border:3px solid rgba(255,255,255,.82);border-radius:24px;box-shadow:0 15px 36px rgba(50,40,60,.18);opacity:0;transform:translateY(5px);transition:opacity .35s ease,transform .5s ease}
+  .daily-art.has-art .daily-art-image{opacity:1;transform:translateY(0)}
+  .daily-art.has-art .daily-art-icon{opacity:0}
   .daily-art-orbit{position:absolute;inset:12px;border:1.5px dashed var(--theme-border,rgba(244,119,53,.4));border-radius:50%;animation:dailyOrbit 22s linear infinite}
   .daily-art-orbit.orbit-two{inset:0;border-style:solid;opacity:.35;transform:rotate(28deg) scaleX(.72);animation:dailyOrbit 30s linear infinite reverse}
   .daily-art-motif{position:absolute;right:16px;top:20px;color:var(--theme-ink,#965026);font-size:29px;text-shadow:0 0 18px var(--theme-glow);animation:dailyTwinkle 2s ease-in-out infinite}
@@ -360,7 +367,14 @@
   .badge-ring.daily-themed:before{border-color:var(--theme-border)}
   .badge-ring.daily-themed:after{color:var(--theme-b);text-shadow:0 0 10px var(--theme-a),0 0 20px var(--theme-glow)}
   .badge-inner.daily-themed{background:radial-gradient(circle at 50% 23%,#fff 0,var(--theme-wash) 57%,var(--theme-soft) 100%);border-color:rgba(255,255,255,.9)}
+  .badge-art-stage{position:relative;width:108px;height:64px;margin:0 auto 3px;display:grid;place-items:center;isolation:isolate}
   .badge-flame{font-size:38px;min-height:45px;display:grid;place-items:center;filter:drop-shadow(0 5px 5px rgba(50,30,15,.2));animation:dailyIconBounce 2.2s ease-in-out infinite}
+  .badge-artwork{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:14px;border:2px solid rgba(255,255,255,.86);box-shadow:0 4px 15px rgba(70,45,30,.18);opacity:0;transition:opacity .3s ease}
+  .badge-art-stage.has-art .badge-artwork{opacity:1}
+  .badge-art-stage.has-art .badge-flame{opacity:0}
+  .badge-inner .day-number{font-size:48px}
+  .badge-inner .day-word{font-size:10px;margin-top:2px}
+  .badge-inner .day-theme{font-size:8px;margin-top:1px}
   .day-number.daily-themed{color:var(--theme-ink);text-shadow:0 2px 0 rgba(255,255,255,.82),0 5px 14px var(--theme-glow)}
   .day-word.daily-themed,.day-theme{color:var(--theme-ink)}
   .day-theme{margin-top:3px;font-size:9px;font-weight:1000;letter-spacing:.16em;opacity:.76}
@@ -373,14 +387,19 @@
   @keyframes badgeDotOrbit{to{transform:rotate(360deg)}}
   @media(max-width:760px){.hero-copy.daily-themed{min-height:390px;padding:23px 22px 175px}.daily-art{width:158px;height:158px;right:50%;bottom:5px;transform:translateX(50%)}.daily-art-icon{font-size:100px}.daily-art-title{bottom:-2px}.daily-quote{font-size:clamp(25px,7vw,34px);margin-top:17px}.daily-footnote{margin-top:15px}.daily-topline{gap:8px}}
   @media(max-width:420px){.daily-art{width:140px;height:140px}.daily-art-icon{font-size:88px}.daily-theme-tag{font-size:9px;padding:6px 8px}.hero-copy.daily-themed{min-height:390px}}
-  @media(prefers-reduced-motion:reduce){.daily-art-icon,.daily-art:before,.daily-art-orbit,.daily-art-motif,.daily-art-spark,.badge-flame,.badge-orbit-dot{animation:none!important}}
+  @media(max-width:760px){.daily-art-image{height:105px;border-radius:18px}.badge-art-stage{width:88px;height:48px}.badge-inner .day-number{font-size:38px}.badge-inner .day-word{font-size:9px}}
+  @media(max-width:420px){.daily-art-image{height:92px}.badge-art-stage{width:78px;height:43px}.badge-inner .day-number{font-size:35px}}
+  @media(prefers-reduced-motion:reduce){.daily-art-icon,.daily-art:before,.daily-art-orbit,.daily-art-motif,.daily-art-spark,.badge-flame,.badge-orbit-dot{animation:none!important}.fx-scene-image,.daily-art-image,.badge-artwork,.celebration-artwork{animation:none!important;transition:none!important}}
 
   /* v1.0.5 — mỗi lần điểm danh là một màn ăn mừng ngẫu nhiên */
   .celebration-card{z-index:2;background:radial-gradient(ellipse at 50% 18%,var(--theme-c,#8d431d) 0,#3b2930 47%,#201b26 100%);border-color:var(--theme-b,rgba(255,236,197,.9));box-shadow:0 28px 100px rgba(0,0,0,.48),0 0 70px var(--theme-glow,rgba(255,137,49,.2))}
   .celebration-ring{background:conic-gradient(from 0deg,var(--theme-b,#fff0a8),var(--theme-a,#ff9b32),#fff3bd,var(--theme-c,#e95b24),var(--theme-b,#ffd36d));box-shadow:0 0 18px var(--theme-b,#ffb34f),0 0 48px var(--theme-glow,rgba(255,124,39,.68)),inset 0 0 14px rgba(255,255,255,.72)}
   .celebration-core{background:radial-gradient(circle at 50% 24%,#fff7d9,var(--theme-b,#ffd17d) 62%,var(--theme-a,#ed862f) 100%);color:var(--theme-ink,#8c3b13)}
   .celebration-effect-label{margin:2px auto 8px;font-size:11px;font-weight:1000;letter-spacing:.18em;color:#ffd58e;text-transform:uppercase;text-shadow:0 0 16px rgba(255,157,58,.5)}
-  .checkin-fx{position:fixed;inset:0;z-index:10001;overflow:hidden;pointer-events:none;visibility:hidden;isolation:isolate}
+  .checkin-fx{position:fixed;inset:0;z-index:9998;overflow:hidden;pointer-events:none;visibility:hidden;isolation:isolate}
+  .fx-scene-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;opacity:.82;filter:saturate(1.13) contrast(1.04);transform:scale(1.025);animation:sceneReveal .75s cubic-bezier(.18,.7,.25,1) both}
+  .checkin-fx:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(14,19,40,.08),transparent 35%,rgba(18,20,36,.18))}
+  @keyframes sceneReveal{from{opacity:0;transform:scale(1.12)}to{opacity:.82;transform:scale(1.025)}}
   .checkin-fx.active{visibility:visible}
   .checkin-fx:before{content:"";position:absolute;inset:0;opacity:0;pointer-events:none}
   .checkin-fx.fx-lightning:before{background:radial-gradient(ellipse at 50% 48%,rgba(219,247,255,.78),rgba(80,177,255,.2) 32%,transparent 72%);animation:lightningFlash 1.12s ease-out both}
@@ -455,7 +474,7 @@
 
   <div class="connection-banner">
     <span class="connection-state"><i class="connection-dot" id="networkDot"></i><span id="networkLabel">Đang kiểm tra kết nối…</span></span>
-    <span id="appVersionLabel">Study Streak Online · v1.0.8</span>
+    <span id="appVersionLabel">Study Streak Online · v1.0.9</span>
   </div>
   <div class="update-banner" id="updateBanner" role="status">
     <span>✨ Có phiên bản Study Streak mới. Dữ liệu học tập của bạn vẫn được giữ nguyên.</span>
@@ -479,7 +498,7 @@
       <div class="daily-art" aria-hidden="true">
         <span class="daily-art-orbit orbit-one"></span><span class="daily-art-orbit orbit-two"></span>
         <span class="daily-art-spark spark-one">✦</span><span class="daily-art-spark spark-two">✧</span>
-        <span class="daily-art-icon" id="dailyArtMain">🐯</span>
+        <span class="daily-art-icon" id="dailyArtMain">🐯</span><img class="daily-art-image" id="dailyArtImage" alt="" aria-hidden="true">
         <span class="daily-art-motif" id="dailyArtMotif">✦</span>
         <span class="daily-art-title" id="dailyArtTitle">NGÀY HỔ</span>
       </div>
@@ -489,7 +508,7 @@
       <div class="badge-ring" id="badgeRing" aria-label="Huy hiệu chuỗi học tập">
         <span class="badge-orbit-dot"></span>
         <div class="badge-inner">
-          <div class="badge-flame" id="badgeFlame">🐯</div>
+          <div class="badge-art-stage" id="badgeArtStage"><div class="badge-flame" id="badgeFlame">🐯</div><img class="badge-artwork" id="badgeArtworkImage" alt="" aria-hidden="true"></div>
           <div class="day-number daily-themed" id="badgeDay">0</div>
           <div class="day-word daily-themed">DAY</div>
           <div class="day-theme" id="badgeTheme">NGÀY HỔ</div>
@@ -807,7 +826,7 @@
         <div class="celebration-orbit"></div>
         <span class="celebration-spark s1">✦</span><span class="celebration-spark s2">✧</span><span class="celebration-spark s3">✦</span><span class="celebration-spark s4">✧</span>
         <div class="celebration-ring"><div class="celebration-core">
-          <div class="celebration-flame" id="celebrationFlame">🔥</div><div class="celebration-number" id="celebrationDay">1</div><div class="celebration-day">DAY</div>
+          <div class="celebration-art-stage" id="celebrationArtStage"><div class="celebration-flame" id="celebrationFlame">🔥</div><img class="celebration-artwork" id="celebrationArtworkImage" alt="" aria-hidden="true"></div><div class="celebration-number" id="celebrationDay">1</div><div class="celebration-day">DAY</div>
         </div></div>
       </div>
       <p class="celebration-effect-label" id="celebrationEffectLabel">🔥 NGỌN LỬA BẮT ĐẦU BÙNG CHÁY!</p>
@@ -820,7 +839,7 @@
   <div class="checkin-fx" id="checkinFx" aria-hidden="true"></div>
 
   <div class="schedule-toast" id="scheduleToast" role="alert" aria-live="assertive"><button type="button" id="closeScheduleToast" aria-label="Đóng">×</button><strong id="toastTitle">Đến giờ học rồi!</strong><span id="toastText"></span></div>
-  <footer class="footer"><span>Study Streak Online · v1.0.8 · PWA offline-first</span><span>Streak và lịch lưu cục bộ; đồng bộ đám mây là tùy chọn.</span></footer>
+  <footer class="footer"><span>Study Streak Online · v1.0.9 · PWA offline-first</span><span>Streak và lịch lưu cục bộ; đồng bộ đám mây là tùy chọn.</span></footer>
 </div>
 
 <script>
@@ -830,7 +849,7 @@
   const CLOUD_CONFIG_KEY = 'study-streak-cloud-config-v1';
   const CLOUD_SESSION_KEY = 'study-streak-cloud-session-v1';
   const CLOUD_LINKED_PREFIX = 'study-streak-cloud-linked-v1:';
-  const APP_VERSION = '1.0.8';
+  const APP_VERSION = '1.0.9';
   let cloudSession = null;
   let cloudConfig = null;
   let cloudReady = false;
@@ -878,6 +897,24 @@
     {id:'desert',name:'Ngày Sa Mạc',short:'NGÀY SA MẠC',title:'TÌM RA ỐC ĐẢO TRI THỨC',icon:'🏜️',motif:'☼',a:'#d6a25d',b:'#f8e3ad',c:'#b97851',ink:'#805b35',wash:'#fbf3e3',soft:'#efddb5',glow:'rgba(215,163,89,.3)',border:'rgba(202,146,72,.36)',shadow:'rgba(184,126,54,.28)'},
     {id:'coral',name:'Ngày San Hô',short:'NGÀY SAN HÔ',title:'RỰC RỠ TỪ NHỮNG ĐIỀU NHỎ',icon:'🪸',motif:'✿',a:'#e78d79',b:'#ffe0c7',c:'#59a9af',ink:'#995b4f',wash:'#fff1ed',soft:'#f7d6cd',glow:'rgba(229,137,122,.3)',border:'rgba(217,124,107,.35)',shadow:'rgba(199,104,91,.28)'}
   ];
+  const THEME_ART = {
+    tiger:'./assets/checkin/animal-run.svg',dragon:'./assets/checkin/dragon-glide.svg',
+    mouse:'./assets/checkin/cute-moon-garden.svg',fire:'./assets/checkin/volcano.svg',
+    rain:'./assets/checkin/rain-storm.svg',storm:'./assets/checkin/rain-storm.svg',
+    ocean:'./assets/checkin/bird-flight.svg',forest:'./assets/checkin/blossom-wind.svg',
+    galaxy:'./assets/checkin/galaxy-dream.svg',phoenix:'./assets/checkin/butterfly.svg',
+    snow:'./assets/checkin/anime-sky-world.svg',flower:'./assets/checkin/blossom-wind.svg',
+    lion:'./assets/checkin/animal-run.svg',moon:'./assets/checkin/cute-moon-garden.svg',
+    butterfly:'./assets/checkin/butterfly.svg',comet:'./assets/checkin/galaxy-dream.svg',
+    mountain:'./assets/checkin/anime-sky-world.svg',bamboo:'./assets/checkin/blossom-wind.svg',
+    rainbow:'./assets/checkin/bird-flight.svg',sunrise:'./assets/checkin/anime-sky-world.svg',
+    owl:'./assets/checkin/cute-moon-garden.svg',fox:'./assets/checkin/animal-run.svg',
+    wolf:'./assets/checkin/animal-run.svg',eagle:'./assets/checkin/bird-flight.svg',
+    panda:'./assets/checkin/cute-moon-garden.svg',turtle:'./assets/checkin/cute-moon-garden.svg',
+    horse:'./assets/checkin/animal-run.svg',elephant:'./assets/checkin/animal-run.svg',
+    volcano:'./assets/checkin/volcano.svg',desert:'./assets/checkin/anime-sky-world.svg',
+    coral:'./assets/checkin/blossom-wind.svg'
+  };
   const DAILY_WISDOM = [
     {text:'Có công mài sắt, có ngày nên kim.',source:'Tục ngữ Việt Nam'},
     {text:'Đi một ngày đàng, học một sàng khôn.',source:'Tục ngữ Việt Nam'},
@@ -928,8 +965,18 @@
   }
   function getDailyTheme(iso) {
     const ordinal = dayOrdinal(iso);
-    return {theme:DAY_THEMES[((ordinal % DAY_THEMES.length) + DAY_THEMES.length) % DAY_THEMES.length],
-      wisdom:DAILY_WISDOM[((ordinal * 7 % DAILY_WISDOM.length) + DAILY_WISDOM.length) % DAILY_WISDOM.length]};
+    const rawTheme=DAY_THEMES[((ordinal % DAY_THEMES.length) + DAY_THEMES.length) % DAY_THEMES.length];
+    const theme={...rawTheme,art:THEME_ART[rawTheme.id]||'./assets/checkin/cute-moon-garden.svg'};
+    return {theme,wisdom:DAILY_WISDOM[((ordinal * 7 % DAILY_WISDOM.length) + DAILY_WISDOM.length) % DAILY_WISDOM.length]};
+  }
+  function loadThemeArtwork(imageId,stageId,src,alt) {
+    const img=$(imageId),stage=$(stageId);
+    if(!img||!stage)return;
+    stage.classList.remove('has-art');
+    img.onload=()=>stage.classList.add('has-art');
+    img.onerror=()=>stage.classList.remove('has-art');
+    img.alt=alt||'Minh họa chủ đề học tập';
+    img.src=src;
   }
   function renderDailyTheme(iso) {
     const {theme,wisdom} = getDailyTheme(iso);
@@ -946,12 +993,15 @@
     $('dailyQuote').textContent = '“'+wisdom.text+'”';
     $('dailyQuoteSource').textContent = '— '+wisdom.source;
     $('dailyArtMain').textContent = theme.icon;
+    loadThemeArtwork('dailyArtImage','dailyArt',theme.art,theme.name);
     $('dailyArtMotif').textContent = theme.motif;
     $('dailyArtTitle').textContent = theme.name.toUpperCase();
     $('badgeFlame').textContent = theme.icon;
+    loadThemeArtwork('badgeArtworkImage','badgeArtStage',theme.art,theme.name);
     $('badgeTheme').textContent = theme.short;
     ring.setAttribute('aria-label','Chủ đề '+theme.name+' · huy hiệu Day streak');
     $('celebrationFlame').textContent = theme.icon;
+    loadThemeArtwork('celebrationArtworkImage','celebrationArtStage',theme.art,theme.name);
     $('celebrationCard')?.setAttribute('data-theme',theme.id);
     return theme;
   }
@@ -1123,8 +1173,23 @@
     }
   })();
 
+  const CHECKIN_FX_ART = {
+    lightning:'./assets/checkin/rain-storm.svg',
+    fire:'./assets/checkin/volcano.svg',
+    rocket:'./assets/checkin/bird-flight.svg',
+    rain:'./assets/checkin/rain-storm.svg',
+    dragon:'./assets/checkin/dragon-glide.svg',
+    tiger:'./assets/checkin/animal-run.svg',
+    cosmos:'./assets/checkin/galaxy-dream.svg',
+    wave:'./assets/checkin/anime-sky-world.svg',
+    petals:'./assets/checkin/blossom-wind.svg',
+    butterfly:'./assets/checkin/butterfly.svg',
+    bird:'./assets/checkin/bird-flight.svg',
+    anime:'./assets/checkin/anime-sky-world.svg',
+    cute:'./assets/checkin/cute-moon-garden.svg'
+  };
   function chooseCheckInEffect() {
-    const effects = ['lightning','fire','rocket','rain','dragon','tiger','cosmos','wave','petals'];
+    const effects = Object.keys(CHECKIN_FX_ART);
     const available = effects.filter(effect => !recentCheckInEffects.includes(effect));
     const selected = available[Math.floor(Math.random() * available.length)] || effects[0];
     recentCheckInEffects.push(selected);
@@ -1151,6 +1216,12 @@
     const theme = getDailyTheme(today).theme;
     applyThemeVars(layer,theme);
     layer.className = 'checkin-fx active fx-'+effect;
+    const sceneImage=document.createElement('img');
+    sceneImage.className='fx-scene-image';
+    sceneImage.alt='';
+    sceneImage.setAttribute('aria-hidden','true');
+    sceneImage.src=CHECKIN_FX_ART[effect]||theme.art;
+    layer.append(sceneImage);
 
     if (effect === 'lightning') {
       const svgNS = 'http://www.w3.org/2000/svg';
@@ -1251,8 +1322,22 @@
       }
     }
 
-    const duration=effect==='rocket'||effect==='dragon'||effect==='tiger'||effect==='wave'?2800:
-      effect==='rain'||effect==='cosmos'||effect==='petals'?3800:2400;
+    if (effect === 'butterfly' || effect === 'bird' || effect === 'anime' || effect === 'cute') {
+      const total=effect==='butterfly'?30:effect==='bird'?20:effect==='anime'?34:26;
+      for(let i=0;i<total;i++){
+        const mote=document.createElement('span');
+        mote.className=effect==='butterfly'?'fx-star-trail':'fx-ember';
+        mote.style.setProperty('--x',Math.random()*100+'%');
+        mote.style.setProperty('--y',Math.random()*82+'%');
+        mote.style.setProperty('--size',Math.round(3+Math.random()*7)+'px');
+        mote.style.setProperty('--delay',(Math.random()*1.1).toFixed(2)+'s');
+        mote.style.setProperty('--duration',(1.8+Math.random()*1.6).toFixed(2)+'s');
+        mote.style.setProperty('--drift',Math.round(Math.random()*90-45)+'px');
+        layer.append(mote);
+      }
+    }
+    const duration=effect==='rocket'||effect==='dragon'||effect==='tiger'||effect==='wave'||effect==='bird'?3200:
+      effect==='rain'||effect==='cosmos'||effect==='petals'||effect==='butterfly'||effect==='anime'||effect==='cute'?4200:3000;
     checkInFxTimer=window.setTimeout(stopCheckInFX,duration);
   }
 
@@ -1276,7 +1361,11 @@
       tiger: 'HỔ XUẤT SƠN — BỨT PHÁ!',
       cosmos: 'DẢI NGÂN HÀ BÙNG NỞ!',
       wave: 'SÓNG LỚN CUỘN TRÀO!',
-      petals: 'CƠN MƯA CÁNH HOA RỰC RỠ!'
+      petals: 'CƠN MƯA CÁNH HOA RỰC RỠ!',
+      butterfly: 'CÁNH BƯỚM BAY QUA KHU VƯỜN ÁNH SÁNG!',
+      bird: 'CÁNH CHIM XÉ GIÓ BAY LÊN!',
+      anime: 'MỘT THẾ GIỚI RỘNG LỚN ĐANG CHỜ BẠN!',
+      cute: 'KHU VƯỜN TRĂNG MƠ MỘNG ĐÃ MỞ!'
     }[effect];
     applyThemeVars($('celebrationCard'),theme);
     const ring = $('badgeRing');
