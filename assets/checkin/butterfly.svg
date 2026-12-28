@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420">
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#17284e"/><stop offset=".62" stop-color="#615b91"/><stop offset="1" stop-color="#f0a8c2"/></linearGradient>
+ <linearGradient id="wing" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff1b8"/><stop offset=".42" stop-color="#ff8fc4"/><stop offset="1" stop-color="#8a79e8"/></linearGradient>
+ <radialGradient id="glow"><stop stop-color="#fff8c9" stop-opacity=".8"/><stop offset="1" stop-color="#fff8c9" stop-opacity="0"/></radialGradient>
+ <filter id="soft"><feGaussianBlur stdDeviation="12"/></filter>
+</defs>
+<style>
+@keyframes wingL{0%,100%{transform:rotateY(0) rotate(-8deg)}50%{transform:rotateY(64deg) rotate(-18deg)}}
+@keyframes wingR{0%,100%{transform:rotateY(0) rotate(8deg)}50%{transform:rotateY(-64deg) rotate(18deg)}}
+@keyframes float{0%,100%{transform:translate(0,4px)}50%{transform:translate(0,-13px)}}
+@keyframes petal{0%{transform:translate(0,-35px) rotate(0);opacity:0}15%{opacity:.9}100%{transform:translate(85px,470px) rotate(330deg);opacity:0}}
+@keyframes twinkle{0%,100%{opacity:.25}50%{opacity:1}}
+.wl{transform-origin:300px 190px;animation:wingL 1.15s ease-in-out infinite}
+.wr{transform-origin:300px 190px;animation:wingR 1.15s ease-in-out infinite}
+.fly{animation:float 3.2s ease-in-out infinite}
+.spark{animation:twinkle 2s ease-in-out infinite}
+.p{animation:petal 8s linear infinite}
+</style>
+<rect width="600" height="420" rx="38" fill="url(#sky)"/>
+<circle cx="305" cy="190" r="170" fill="url(#glow)" filter="url(#soft)"/>
+<circle cx="95" cy="75" r="2" fill="#fff6d4" class="spark"/><circle cx="485" cy="94" r="3" fill="#fff" class="spark"/>
+<circle cx="420" cy="250" r="2" fill="#ffeab8" class="spark"/><circle cx="160" cy="245" r="2" fill="#fff" class="spark"/>
+<path d="M0 348 Q120 290 240 354 T600 336 V420 H0Z" fill="#273c57" opacity=".8"/>
+<path d="M0 381 Q140 328 275 382 T600 370 V420 H0Z" fill="#1c3444"/>
+<g class="fly">
+ <g class="wl"><path d="M300 191 C255 80 100 54 108 166 C113 232 218 268 300 205 C242 215 220 309 278 299 C308 294 315 242 300 191Z" fill="url(#wing)" stroke="#ffe7dc" stroke-width="5"/><path d="M285 184 Q202 116 137 130 M286 202 Q207 216 150 185" fill="none" stroke="#fff7d9" stroke-opacity=".65" stroke-width="3"/><circle cx="181" cy="149" r="20" fill="#fff2d1" opacity=".35"/></g>
+ <g class="wr"><path d="M300 191 C345 80 500 54 492 166 C487 232 382 268 300 205 C358 215 380 309 322 299 C292 294 285 242 300 191Z" fill="url(#wing)" stroke="#ffe7dc" stroke-width="5"/><path d="M315 184 Q398 116 463 130 M314 202 Q393 216 450 185" fill="none" stroke="#fff7d9" stroke-opacity=".65" stroke-width="3"/><circle cx="419" cy="149" r="20" fill="#fff2d1" opacity=".35"/></g>
+ <path d="M300 177 Q286 145 268 137 M300 177 Q314 145 332 137" fill="none" stroke="#fff0d5" stroke-width="4" stroke-linecap="round"/>
+ <ellipse cx="300" cy="215" rx="10" ry="54" fill="#28385d"/><circle cx="300" cy="172" r="13" fill="#243654"/>
+</g>
+<g fill="#ffe6ef"><path class="p" d="M42 88q15-13 25 0q-10 13-25 0Z"/><path class="p" d="M522 30q14-11 22 0q-8 12-22 0Z" style="animation-delay:-3s"/><path class="p" d="M450 210q13-12 22 0q-9 12-22 0Z" style="animation-delay:-5s"/></g>
+</svg>
