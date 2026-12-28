@@ -1016,7 +1016,7 @@
   }
 
 
-  /* v1.0.28 — immersive idle study worlds */
+  /* v1.0.29 — immersive idle study worlds */
   .idle-sanctuary[hidden]{display:none!important}
   .idle-sanctuary{
     position:fixed;inset:0;z-index:9997;display:grid;place-items:center;overflow:hidden;
@@ -1148,7 +1148,7 @@
   }
 
 
-  /* v1.0.28 — cinematic welcome lobby, scenery-first world cards */
+  /* v1.0.29 — cinematic welcome lobby, scenery-first world cards */
   body.idle-sanctuary-open .shell{visibility:hidden!important}
   .idle-hud{display:flex;flex-direction:column;align-items:center;gap:0}
   .idle-scene-caption{max-width:780px;text-shadow:0 5px 34px rgba(0,0,0,.72)}
@@ -1242,7 +1242,7 @@
   }
 
 
-  /* v1.0.28 — sharper landscape photography and rest control */
+  /* v1.0.29 — sharper landscape photography and rest control */
   .idle-scene-media{
     background:
       radial-gradient(ellipse at 20% 24%,rgba(83,113,205,.24),transparent 42%),
@@ -1291,7 +1291,7 @@
   }
 
 
-  /* v1.0.28 — anime ambience, faster lounge rotation and lighter glass panels */
+  /* v1.0.29 — anime ambience, faster lounge rotation and lighter glass panels */
   body{
     background-image:
       linear-gradient(90deg,rgba(4,8,23,.28) 0%,rgba(4,9,25,.16) 46%,rgba(4,8,22,.12) 100%),
@@ -1336,7 +1336,7 @@
   .idle-enter-btn{backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
 
 
-  /* v1.0.28 — dark glass weekly timetable */
+  /* v1.0.29 — dark glass weekly timetable */
   #view-schedule .panel{
     background:linear-gradient(145deg,rgba(7,17,36,.74),rgba(10,22,43,.62))!important;
     border-color:rgba(165,192,235,.24)!important;
@@ -1414,6 +1414,137 @@
     #view-schedule .schedule-table th,#view-schedule .schedule-table td{padding:11px 8px}
   }
 
+
+  /* v1.0.29 — calm study lounge polish */
+  .idle-sanctuary{cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent}
+  .idle-hud{gap:0;pointer-events:none}
+  .idle-scene-caption{
+    max-width:min(850px,92vw);
+    font-size:clamp(30px,5.2vw,58px);
+    letter-spacing:-.045em;
+    line-height:1.08;
+    text-wrap:balance;
+    text-shadow:0 3px 22px rgba(0,0,0,.46);
+  }
+  .idle-enter-btn{
+    opacity:.46;
+    pointer-events:auto;
+    margin-top:30px;
+    min-width:144px;
+    padding:11px 24px;
+    border:1px solid rgba(231,240,255,.58);
+    background:rgba(10,19,38,.27);
+    color:rgba(248,251,255,.9);
+    box-shadow:0 8px 28px rgba(0,0,0,.14);
+    -webkit-backdrop-filter:blur(7px);
+    backdrop-filter:blur(7px);
+    transition:opacity .24s ease,background .24s ease,transform .24s ease;
+  }
+  .idle-enter-btn:hover,.idle-enter-btn:focus-visible{
+    opacity:.9;
+    background:rgba(10,19,38,.54);
+    transform:translateY(-1px);
+  }
+  .idle-hint{display:none!important}
+  .idle-scene-subtitle{display:none!important}
+
+  /* Clear hierarchy, soft glass cards and consistent controls across study views. */
+  :root{
+    --radius:23px;
+    --shadow:0 18px 44px rgba(2,8,22,.22);
+  }
+  .shell{max-width:1160px}
+  .topbar{margin-bottom:22px}
+  .brandmark{
+    background:linear-gradient(145deg,#f4bd83,#d98468);
+    box-shadow:0 7px 18px rgba(230,157,112,.22);
+  }
+  .hero-copy,.streak-card,.panel,.stat,.settings-card,.custom-event,
+  .reward-result,.answer,.result,.reward-card,.topic-challenge-panel,
+  .challenge-empty,.challenge-result{
+    border-radius:21px!important;
+    -webkit-backdrop-filter:blur(9px) saturate(125%)!important;
+    backdrop-filter:blur(9px) saturate(125%)!important;
+  }
+  .panel{
+    padding:24px;
+    background:linear-gradient(145deg,rgba(9,20,39,.66),rgba(11,23,43,.54))!important;
+  }
+  .panel h2{letter-spacing:-.035em}
+  .panel-intro{line-height:1.65}
+  .hero-copy.daily-themed{
+    background:linear-gradient(130deg,rgba(9,19,37,.69),rgba(13,24,45,.5))!important;
+  }
+  .streak-card.daily-themed{
+    background:linear-gradient(155deg,rgba(14,25,46,.7),rgba(9,18,36,.56))!important;
+  }
+  .stat{
+    background:rgba(12,23,42,.65)!important;
+    border-color:rgba(160,188,228,.2)!important;
+  }
+  .nav{
+    border-radius:18px!important;
+    padding:7px!important;
+  }
+  .nav button{
+    border-radius:12px!important;
+    transition:background .2s ease,color .2s ease,transform .2s ease;
+  }
+  .nav button:hover:not(.active){background:rgba(145,169,210,.12)!important;color:#edf3ff!important}
+  .btn,.rest-mode-button,button:not(.nav button):not(.idle-enter-btn){
+    transition:filter .18s ease,transform .18s ease,box-shadow .18s ease;
+  }
+  .btn-primary{
+    background:linear-gradient(135deg,#e99a63,#cf7156)!important;
+    box-shadow:0 7px 18px rgba(212,119,81,.22)!important;
+  }
+  .btn-primary:hover{filter:brightness(1.08);transform:translateY(-1px)}
+  .btn-soft,.btn-plain{
+    background:rgba(76,91,121,.24)!important;
+    color:#e5ebf8!important;
+    border-color:rgba(161,187,226,.22)!important;
+  }
+  input,select,textarea{
+    background:rgba(8,18,35,.8)!important;
+    border-color:rgba(160,185,222,.26)!important;
+    color:#ecf2ff!important;
+    border-radius:12px!important;
+  }
+  input::placeholder,textarea::placeholder{color:#8493ad!important}
+  input:focus,select:focus,textarea:focus{
+    border-color:rgba(150,190,242,.72)!important;
+    box-shadow:0 0 0 3px rgba(112,158,218,.13)!important;
+  }
+  .footer{color:#8795ad!important}
+  .result,.answer,.reward-card,.settings-card,.custom-event{
+    background:rgba(10,21,39,.66)!important;
+    border-color:rgba(163,189,230,.2)!important;
+  }
+  .result h3,.reward-card h3,.settings-card h3,.custom-event strong{color:#eff4ff!important}
+  .result p,.settings-card p,.custom-event small{color:#bdc9dc!important}
+  #view-schedule .schedule-table td{min-height:76px}
+  #view-schedule .schedule-table tbody td{line-height:1.48}
+  #view-schedule .schedule-wrap{border-radius:17px}
+  #view-schedule .reminder-box,
+  #view-schedule .custom-plan-box,
+  #view-schedule .next-session{border-radius:17px}
+  @media(hover:hover) and (min-width:900px){
+    .panel,.stat,.reward-card,.custom-event{transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease}
+    .panel:hover,.stat:hover,.reward-card:hover,.custom-event:hover{
+      border-color:rgba(171,199,241,.3)!important;
+      box-shadow:0 20px 46px rgba(1,7,20,.28)!important;
+    }
+  }
+  @media(max-width:760px){
+    .panel{padding:18px}
+    .hero-copy,.streak-card,.panel,.stat{border-radius:18px!important}
+    .idle-enter-btn{margin-top:22px;min-width:128px;padding:10px 20px}
+    .idle-scene-caption{font-size:clamp(28px,7vw,42px)}
+  }
+  @media(prefers-reduced-motion:reduce){
+    .idle-enter-btn,.nav button,.panel,.stat,.reward-card,.custom-event{transition:none!important}
+  }
+
 </style>
 </head>
 <body>
@@ -1426,12 +1557,9 @@
   <div class="idle-vignette" aria-hidden="true"></div>
   <div class="idle-particles" id="idleParticles" aria-hidden="true"></div>
   <div class="idle-hud">
-    <div class="idle-brand">✦ STUDY STREAK · A QUIET PLACE TO BEGIN</div>
     <h2 class="idle-scene-caption" id="idleSceneCaption">Một thế giới yên tĩnh đang chờ bạn</h2>
-    <p class="idle-scene-subtitle" id="idleSceneSubtitle">Chậm lại một chút, rồi bắt đầu hành trình học tập của mình.</p>
     <button class="idle-enter-btn" id="idleEnterBtn" type="button">✦ VÀO HỌC</button>
   </div>
-  <div class="idle-hint">Màn hình thư giãn · Chọn “Vào học” khi bạn sẵn sàng</div>
 </div>
 <div class="shell">
   <header class="topbar">
@@ -1446,7 +1574,7 @@
 
   <div class="connection-banner">
     <span class="connection-state"><i class="connection-dot" id="networkDot"></i><span id="networkLabel">Đang kiểm tra kết nối…</span></span>
-    <span id="appVersionLabel">Study Streak Online · v1.0.28</span>
+    <span id="appVersionLabel">Study Streak Online · v1.0.29</span>
   </div>
   <div class="update-banner" id="updateBanner" role="status">
     <span>✨ Có phiên bản Study Streak mới. Dữ liệu học tập của bạn vẫn được giữ nguyên.</span>
@@ -1814,7 +1942,7 @@
   <div class="checkin-fx" id="checkinFx" aria-hidden="true"></div>
 
   <div class="schedule-toast" id="scheduleToast" role="alert" aria-live="assertive"><button type="button" id="closeScheduleToast" aria-label="Đóng">×</button><strong id="toastTitle">Đến giờ học rồi!</strong><span id="toastText"></span></div>
-  <footer class="footer"><span>Study Streak Online · v1.0.28 · PWA offline-first</span><span>Nguồn ảnh & thông tin quyền sử dụng · <a href="./ASSET-CREDITS.html" target="_blank" rel="noopener">Nguồn ảnh</a></span><span>Streak và lịch lưu cục bộ; đồng bộ đám mây là tùy chọn.</span></footer>
+  <footer class="footer"><span>Study Streak Online · v1.0.29 · PWA offline-first</span><span>Nguồn ảnh & thông tin quyền sử dụng · <a href="./ASSET-CREDITS.html" target="_blank" rel="noopener">Nguồn ảnh</a></span><span>Streak và lịch lưu cục bộ; đồng bộ đám mây là tùy chọn.</span></footer>
 </div>
 
 <script>
@@ -1824,7 +1952,7 @@
   const CLOUD_CONFIG_KEY = 'study-streak-cloud-config-v1';
   const CLOUD_SESSION_KEY = 'study-streak-cloud-session-v1';
   const CLOUD_LINKED_PREFIX = 'study-streak-cloud-linked-v1:';
-  const APP_VERSION = '1.0.28';
+  const APP_VERSION = '1.0.29';
   let cloudSession = null;
   let cloudConfig = null;
   let cloudReady = false;
@@ -2588,7 +2716,7 @@
   ];
   const IDLE_DELAY_MS = 30000;
   const IDLE_SCENE_INTERVAL_MS = 8000;
-  const IDLE_IMAGE_TIMEOUT_MS = 6000;
+  const IDLE_IMAGE_TIMEOUT_MS = 4500;
   let idleTimer = 0;
   let idleRotateTimer = 0;
   let idleImageLoadTimer = 0;
@@ -2816,7 +2944,8 @@
     scheduleIdleSanctuary();
   }
 
-  $('idleEnterBtn').addEventListener('click',enterStudyView);
+  // Click anywhere on the scenic welcome screen to enter the study area.
+  $('idleSanctuary').addEventListener('click',enterStudyView);
 
   function handleIdleActivity() {
     if (idleIsActive) return;
