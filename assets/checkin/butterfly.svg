@@ -16,7 +16,7 @@
 .fly{animation:float 3.2s ease-in-out infinite}
 .spark{animation:twinkle 2s ease-in-out infinite}
 .p{animation:petal 8s linear infinite}
-</style>
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}</style>
 <rect width="600" height="420" rx="38" fill="url(#sky)"/>
 <circle cx="305" cy="190" r="170" fill="url(#glow)" filter="url(#soft)"/>
 <circle cx="95" cy="75" r="2" fill="#fff6d4" class="spark"/><circle cx="485" cy="94" r="3" fill="#fff" class="spark"/>
