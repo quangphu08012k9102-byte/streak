@@ -1243,7 +1243,12 @@
 
 
   /* v1.0.27 — sharper landscape photography and rest control */
-  .idle-scene-media{background:#071126}
+  .idle-scene-media{
+    background:
+      radial-gradient(ellipse at 20% 24%,rgba(83,113,205,.24),transparent 42%),
+      radial-gradient(ellipse at 78% 70%,rgba(139,74,184,.18),transparent 44%),
+      linear-gradient(145deg,#061326 0%,#101b3b 54%,#241638 100%);
+  }
   .idle-scene-media img{
     filter:none!important;
     image-rendering:auto;
@@ -1730,7 +1735,7 @@
   <div class="checkin-fx" id="checkinFx" aria-hidden="true"></div>
 
   <div class="schedule-toast" id="scheduleToast" role="alert" aria-live="assertive"><button type="button" id="closeScheduleToast" aria-label="Đóng">×</button><strong id="toastTitle">Đến giờ học rồi!</strong><span id="toastText"></span></div>
-  <footer class="footer"><span>Study Streak Online · v1.0.27 · PWA offline-first</span><span>Ảnh chụp có nguồn và giấy phép · <a href="./ASSET-CREDITS.html" target="_blank" rel="noopener">Nguồn ảnh</a></span><span>Streak và lịch lưu cục bộ; đồng bộ đám mây là tùy chọn.</span></footer>
+  <footer class="footer"><span>Study Streak Online · v1.0.27 · PWA offline-first</span><span>Nguồn ảnh & thông tin quyền sử dụng · <a href="./ASSET-CREDITS.html" target="_blank" rel="noopener">Nguồn ảnh</a></span><span>Streak và lịch lưu cục bộ; đồng bộ đám mây là tùy chọn.</span></footer>
 </div>
 
 <script>
