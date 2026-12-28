@@ -1,6 +1,19 @@
 /* Study Streak PWA service worker — update CACHE_VERSION when publishing a new release. */
-const CACHE_VERSION = 'study-streak-v1.0.8';
-const APP_SHELL = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png'];
+const CACHE_VERSION = 'study-streak-v1.0.9';
+const APP_SHELL = [
+  './', './index.html', './manifest.webmanifest',
+  './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png',
+  './assets/checkin/butterfly.svg',
+  './assets/checkin/animal-run.svg',
+  './assets/checkin/bird-flight.svg',
+  './assets/checkin/dragon-glide.svg',
+  './assets/checkin/rain-storm.svg',
+  './assets/checkin/volcano.svg',
+  './assets/checkin/blossom-wind.svg',
+  './assets/checkin/galaxy-dream.svg',
+  './assets/checkin/anime-sky-world.svg',
+  './assets/checkin/cute-moon-garden.svg'
+];
 
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
