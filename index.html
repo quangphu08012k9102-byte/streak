@@ -1016,7 +1016,7 @@
   }
 
 
-  /* v1.0.25 — immersive idle study worlds */
+  /* v1.0.26 — immersive idle study worlds */
   .idle-sanctuary[hidden]{display:none!important}
   .idle-sanctuary{
     position:fixed;inset:0;z-index:9997;display:grid;place-items:center;overflow:hidden;
@@ -1148,7 +1148,7 @@
   }
 
 
-  /* v1.0.25 — cinematic welcome lobby, scenery-first world cards */
+  /* v1.0.26 — cinematic welcome lobby, scenery-first world cards */
   body.idle-sanctuary-open .shell{visibility:hidden!important}
   .idle-hud{display:flex;flex-direction:column;align-items:center;gap:0}
   .idle-scene-caption{max-width:780px;text-shadow:0 5px 34px rgba(0,0,0,.72)}
@@ -1242,7 +1242,7 @@
   }
 
 
-  /* v1.0.25 — sharper landscape photography and rest control */
+  /* v1.0.26 — sharper landscape photography and rest control */
   .idle-scene-media{background:#071126}
   .idle-scene-media img{
     filter:none!important;
@@ -1286,7 +1286,7 @@
   }
 
 
-  /* v1.0.25 — anime ambience, faster lounge rotation and lighter glass panels */
+  /* v1.0.26 — anime ambience, faster lounge rotation and lighter glass panels */
   body{
     background-image:
       linear-gradient(90deg,rgba(4,8,23,.28) 0%,rgba(4,9,25,.16) 46%,rgba(4,8,22,.12) 100%),
@@ -1362,7 +1362,7 @@
 
   <div class="connection-banner">
     <span class="connection-state"><i class="connection-dot" id="networkDot"></i><span id="networkLabel">Đang kiểm tra kết nối…</span></span>
-    <span id="appVersionLabel">Study Streak Online · v1.0.25</span>
+    <span id="appVersionLabel">Study Streak Online · v1.0.26</span>
   </div>
   <div class="update-banner" id="updateBanner" role="status">
     <span>✨ Có phiên bản Study Streak mới. Dữ liệu học tập của bạn vẫn được giữ nguyên.</span>
@@ -1730,7 +1730,7 @@
   <div class="checkin-fx" id="checkinFx" aria-hidden="true"></div>
 
   <div class="schedule-toast" id="scheduleToast" role="alert" aria-live="assertive"><button type="button" id="closeScheduleToast" aria-label="Đóng">×</button><strong id="toastTitle">Đến giờ học rồi!</strong><span id="toastText"></span></div>
-  <footer class="footer"><span>Study Streak Online · v1.0.25 · PWA offline-first</span><span>Ảnh chụp có nguồn và giấy phép · <a href="./ASSET-CREDITS.html" target="_blank" rel="noopener">Nguồn ảnh</a></span><span>Streak và lịch lưu cục bộ; đồng bộ đám mây là tùy chọn.</span></footer>
+  <footer class="footer"><span>Study Streak Online · v1.0.26 · PWA offline-first</span><span>Ảnh chụp có nguồn và giấy phép · <a href="./ASSET-CREDITS.html" target="_blank" rel="noopener">Nguồn ảnh</a></span><span>Streak và lịch lưu cục bộ; đồng bộ đám mây là tùy chọn.</span></footer>
 </div>
 
 <script>
@@ -1740,7 +1740,7 @@
   const CLOUD_CONFIG_KEY = 'study-streak-cloud-config-v1';
   const CLOUD_SESSION_KEY = 'study-streak-cloud-session-v1';
   const CLOUD_LINKED_PREFIX = 'study-streak-cloud-linked-v1:';
-  const APP_VERSION = '1.0.25';
+  const APP_VERSION = '1.0.26';
   let cloudSession = null;
   let cloudConfig = null;
   let cloudReady = false;
@@ -2346,6 +2346,7 @@
     $('celebrationModal').hidden = true;
     document.body.classList.remove('celebration-open');
     $('checkinBtn').focus({preventScroll:true});
+    scheduleIdleSanctuary();
   }
 
   function celebrateCheckIn() {
