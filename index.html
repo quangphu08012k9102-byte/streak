@@ -194,6 +194,29 @@
   .feedback.show{display:block}.feedback.correct{background:#eaf5ed;color:#285b40}.feedback.wrong{background:#fff0e6;color:#925027}
   .empty-state{border:1px dashed #dacbb8;background:#fcf8f2;border-radius:16px;padding:20px;color:var(--muted);font-size:13px;text-align:center;margin-top:15px}
   .pill{display:inline-flex;align-items:center;gap:6px;border-radius:99px;padding:6px 10px;background:#f3eee6;color:#73685c;font-size:11px;font-weight:800}
+  .topic-challenge-panel{margin-top:18px;position:relative;overflow:hidden;background:radial-gradient(circle at 95% 0%,rgba(143,113,214,.12),transparent 38%),linear-gradient(145deg,#fffdfb,#f8f5ff)}
+  .topic-challenge-panel:before{content:"";position:absolute;right:-70px;top:-110px;width:250px;height:250px;border:1px dashed rgba(131,105,194,.2);border-radius:50%;pointer-events:none}
+  .challenge-controls{display:grid;grid-template-columns:1.2fr 1fr auto;gap:10px;align-items:end;position:relative;z-index:1}
+  .challenge-controls .field{min-width:0}
+  .challenge-controls select{border-color:#e1d9ef;background:#fff}
+  .challenge-controls .btn{white-space:nowrap}
+  .challenge-empty{display:flex;flex-direction:column;align-items:center;gap:7px;padding:26px 16px;margin-top:15px;border:1px dashed #d9cfea;border-radius:17px;background:rgba(255,255,255,.72);text-align:center;color:#706582}
+  .challenge-empty-icon{font-size:34px;filter:drop-shadow(0 5px 10px rgba(107,79,166,.18))}
+  .challenge-empty strong{font-size:14px;color:#493d64}
+  .challenge-empty span{font-size:12px;max-width:440px}
+  .challenge-result{border-color:#ddd2f0;background:linear-gradient(145deg,#fbf9ff,#fff)}
+  .challenge-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .challenge-meta .result-tag{background:#eee8ff;color:#5e4a91}
+  .challenge-level{display:inline-flex;padding:5px 9px;border-radius:99px;background:#342b50;color:#fff;font-size:10px;font-weight:950;letter-spacing:.08em}
+  .challenge-prompt{white-space:pre-line;line-height:1.7;font-size:14px!important;color:#40394e!important;margin:5px 0 14px!important}
+  .challenge-hint{margin-top:12px;padding:12px 14px;border:1px solid #e7dcb1;border-radius:12px;background:#fff9e7;color:#775c24;font-size:12px;line-height:1.55}
+  .challenge-result .answer{border-color:#e4deef}
+  .challenge-result .answer:has(input:checked){border-color:#9983cb;background:#f6f1ff}
+  .challenge-result .answer input{accent-color:#8064a6}
+  .challenge-result .feedback.correct{background:#eaf5ed;color:#285b40}
+  .challenge-result .feedback.wrong{background:#fff0e6;color:#925027}
+  @media(max-width:760px){.challenge-controls{grid-template-columns:1fr 1fr}.challenge-controls .btn{grid-column:1/-1;width:100%}}
+  @media(max-width:440px){.challenge-controls{grid-template-columns:1fr}.challenge-controls .btn{grid-column:auto}}
   .footer{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;color:#938a7f;font-size:11px;margin-top:22px;padding:0 4px}
 
   .schedule-toolbar{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center;margin:14px 0 16px}
@@ -432,7 +455,7 @@
 
   <div class="connection-banner">
     <span class="connection-state"><i class="connection-dot" id="networkDot"></i><span id="networkLabel">Đang kiểm tra kết nối…</span></span>
-    <span id="appVersionLabel">Study Streak Online · v1.0.7</span>
+    <span id="appVersionLabel">Study Streak Online · v1.0.8</span>
   </div>
   <div class="update-banner" id="updateBanner" role="status">
     <span>✨ Có phiên bản Study Streak mới. Dữ liệu học tập của bạn vẫn được giữ nguyên.</span>
@@ -545,7 +568,8 @@
               <option value="all">Ngẫu nhiên tất cả</option>
               <option value="rest">Nghỉ ngơi & hồi phục</option>
               <option value="life">Quiz vui đời sống</option>
-              <option value="study">Thử thách chương trình lớp 12</option>
+              <option value="study">Thử thách theo môn đã chọn</option>
+              <option value="brain">Toán khó & câu đố hack não</option>
             </select>
           </div>
           <button class="btn btn-primary" id="randomBtn" disabled>🎲 Random cho tôi</button>
@@ -657,6 +681,51 @@
         <div class="btn-row"><button class="btn btn-primary" id="saveTopics">Lưu lựa chọn</button><button class="btn btn-plain" id="clearTopics">Xoá lựa chọn</button></div>
         <div class="selection-summary" id="topicSummary"><strong>Thiết lập hiện tại:</strong> Chưa chọn chủ đề.</div>
       </div>
+      <div class="panel topic-challenge-panel">
+        <div class="eyebrow">Khu vực tư duy nâng cao</div>
+        <h2>Thử thách khó — không dành cho học vẹt</h2>
+        <p class="panel-intro">Đại số, hình học, tối ưu, số học, tổ hợp và logic. Chọn một mảng hoặc trộn tất cả; mỗi câu có gợi ý riêng và lời giải chỉ hiện sau khi bạn kiểm tra.</p>
+        <div class="challenge-controls">
+          <div class="field">
+            <label for="topicChallengeDomain">Mảng thử thách</label>
+            <select id="topicChallengeDomain">
+              <option value="all">Trộn tất cả mảng</option>
+              <option value="algebra">Đại số & phương trình</option>
+              <option value="geometry">Hình học phẳng & không gian</option>
+              <option value="optimization">Bài toán tối ưu</option>
+              <option value="number">Số học & tổ hợp</option>
+              <option value="logic">Logic & hack não</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="topicChallengeLevel">Độ khó</label>
+            <select id="topicChallengeLevel">
+              <option value="all">Từ khó đến rất khó</option>
+              <option value="advanced">Vận dụng cao</option>
+              <option value="extreme">Thử thách cực khó</option>
+            </select>
+          </div>
+          <button type="button" class="btn btn-primary" id="topicChallengeStart">⚡ Lấy thử thách</button>
+        </div>
+        <div class="challenge-empty" id="topicChallengeEmpty">
+          <div class="challenge-empty-icon">🧩</div>
+          <strong>Đừng tìm câu dễ — hãy chọn một câu đáng suy nghĩ.</strong>
+          <span>Nhấn “Lấy thử thách” để bắt đầu. Bạn có thể đổi mảng bất cứ lúc nào.</span>
+        </div>
+        <div class="result challenge-result" id="topicChallengeResult" aria-live="polite">
+          <div class="challenge-meta"><span class="result-tag" id="topicChallengeTag">TOÁN NÂNG CAO</span><span class="challenge-level" id="topicChallengeLevelLabel">CỰC KHÓ</span></div>
+          <h3 id="topicChallengeTitle"></h3>
+          <p id="topicChallengePrompt" class="challenge-prompt"></p>
+          <div class="answers" id="topicChallengeAnswers"></div>
+          <div class="challenge-hint hidden" id="topicChallengeHintBox"></div>
+          <div class="feedback" id="topicChallengeFeedback"></div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-plain" id="topicChallengeHint">💡 Gợi ý</button>
+            <button type="button" class="btn btn-primary" id="topicChallengeCheck" disabled>Kiểm tra lời giải</button>
+            <button type="button" class="btn btn-soft" id="topicChallengeNext">Câu tiếp theo ↗</button>
+          </div>
+        </div>
+      </div>
     </section>
 
     <section class="view" id="view-quiz">
@@ -751,7 +820,7 @@
   <div class="checkin-fx" id="checkinFx" aria-hidden="true"></div>
 
   <div class="schedule-toast" id="scheduleToast" role="alert" aria-live="assertive"><button type="button" id="closeScheduleToast" aria-label="Đóng">×</button><strong id="toastTitle">Đến giờ học rồi!</strong><span id="toastText"></span></div>
-  <footer class="footer"><span>Study Streak Online · v1.0.7 · PWA offline-first</span><span>Streak và lịch lưu cục bộ; đồng bộ đám mây là tùy chọn.</span></footer>
+  <footer class="footer"><span>Study Streak Online · v1.0.8 · PWA offline-first</span><span>Streak và lịch lưu cục bộ; đồng bộ đám mây là tùy chọn.</span></footer>
 </div>
 
 <script>
@@ -761,7 +830,7 @@
   const CLOUD_CONFIG_KEY = 'study-streak-cloud-config-v1';
   const CLOUD_SESSION_KEY = 'study-streak-cloud-session-v1';
   const CLOUD_LINKED_PREFIX = 'study-streak-cloud-linked-v1:';
-  const APP_VERSION = '1.0.7';
+  const APP_VERSION = '1.0.8';
   let cloudSession = null;
   let cloudConfig = null;
   let cloudReady = false;
@@ -1521,7 +1590,7 @@
 
   // Danh mục chủ đề học lớp 12.
   const curriculum = {
-    math: {label:'Toán 12', chapters:['Ứng dụng đạo hàm và khảo sát hàm số','Vectơ và hệ tọa độ trong không gian Oxyz','Nguyên hàm và tích phân','Thống kê và xác suất','Số phức','Ôn tập tổng hợp Toán 12']},
+    math: {label:'Toán 12', chapters:['Ứng dụng đạo hàm và khảo sát hàm số','Vectơ và hệ tọa độ trong không gian Oxyz','Nguyên hàm và tích phân','Thống kê và xác suất','Số phức','Đại số nâng cao & phương trình','Hình học nâng cao & Oxyz','Bài toán tối ưu','Số học & tổ hợp','Logic và câu đố hack não','Ôn tập tổng hợp Toán 12']},
     physics: {label:'Vật lý 12', chapters:['Vật lý nhiệt','Khí lý tưởng','Từ trường và cảm ứng điện từ','Vật lý hạt nhân','Ôn tập tổng hợp Vật lý 12']},
     chemistry: {label:'Hóa học 12', chapters:['Ester – Lipid','Carbohydrate','Hợp chất chứa nitrogen','Polymer','Pin điện và điện phân','Đại cương kim loại và kim loại chuyển tiếp','Ôn tập tổng hợp Hóa học 12']},
     english: {label:'Tiếng Anh 12', chapters:['Ngữ pháp và từ vựng','Đọc hiểu','Đọc điền và sắp xếp đoạn văn','Viết và giao tiếp','Ôn tập tổng hợp']},
@@ -1576,6 +1645,34 @@
     {id:'l4',type:'life',tag:'Quiz đời sống',title:'Mẹo khoa học nhỏ',prompt:'Vì sao nắp kim loại của lọ thủy tinh đôi khi dễ mở hơn sau khi được làm ấm nhẹ bằng nước ấm?',options:['Kim loại co lại mạnh hơn thủy tinh','Nắp kim loại nở ra, có thể làm lỏng chỗ vặn','Nước ấm làm mất ma sát hoàn toàn','Thủy tinh tan nhẹ trong nước ấm'],correct:1,explain:'Kim loại thường nở ra khi được làm ấm. Sự nở vì nhiệt có thể làm nắp rộng hơn một chút và dễ vặn hơn.'},
     {id:'l5',type:'life',tag:'Quiz vui',title:'Suy luận nhanh',prompt:'Một chiếc đồng hồ chạy nhanh 5 phút mỗi giờ. Sau 2 giờ thực, nó nhanh hơn bao nhiêu phút?',options:['5 phút','10 phút','15 phút','2 phút'],correct:1,explain:'Mỗi giờ đồng hồ nhanh thêm 5 phút. Sau 2 giờ thực, nó nhanh thêm 5 × 2 = 10 phút.'}
   ];
+  // Challenge bank: advanced questions with verified keys, hints and explanations.
+  const challengeBank = [
+    {id:'a-prod-01',type:'challenge',subject:'math',domain:'algebra',level:'extreme',tag:'ĐẠI SỐ · TỐI ƯU',title:'Tối ưu biểu thức có ràng buộc',prompt:'Cho x, y > 0 và x + y = 5. Giá trị lớn nhất của P = x²y³ bằng bao nhiêu?',options:['96','100','108','125'],correct:2,hint:'Đặt y = 5 − x rồi xét đạo hàm của ln P để điều kiện cực trị gọn hơn.',explain:'Đặt y=5−x. Với P=x²(5−x)³, ta có P′/P=2/x−3/(5−x). Cho P′=0 suy ra x=2, y=3. Hai đầu mút cho P tiến về 0; vậy Pmax=2²·3³=108.'},
+    {id:'a-quartic-02',type:'challenge',subject:'math',domain:'algebra',level:'extreme',tag:'ĐẠI SỐ · ĐA THỨC',title:'Bốn nghiệm, một tổng đối xứng',prompt:'Phương trình x⁴ − 4x² + 1 = 0 có bốn nghiệm thực x₁, x₂, x₃, x₄. Tính x₁² + x₂² + x₃² + x₄².',options:['4','6','8','12'],correct:2,hint:'Đặt t=x². Mỗi nghiệm t dương tạo ra hai nghiệm x đối nhau.',explain:'Đặt t=x², ta có t²−4t+1=0 nên t₁+t₂=4. Mỗi t cho hai nghiệm x có cùng bình phương, vì thế tổng bình phương bốn nghiệm bằng 2(t₁+t₂)=8.'},
+    {id:'a-double-03',type:'challenge',subject:'math',domain:'algebra',level:'advanced',tag:'ĐẠI SỐ · NGHIỆM KÉP',title:'Nghiệm kép buộc hệ số',prompt:'Đa thức P(x) = x³ + ax + b có x = 1 là nghiệm kép. Giá trị a + b bằng bao nhiêu?',options:['−3','−1','1','3'],correct:1,hint:'Nghiệm kép tại x=1 buộc đồng thời P(1)=0 và P′(1)=0.',explain:'P′(x)=3x²+a. Từ P′(1)=0 suy ra a=−3. Từ P(1)=1+a+b=0 suy ra b=2. Do đó a+b=−1.'},
+    {id:'a-power-04',type:'challenge',subject:'math',domain:'algebra',level:'extreme',tag:'ĐẠI SỐ · TRUY HỒI',title:'Lũy thừa không cần khai triển',prompt:'Biết t ≠ 0 và t + 1/t = 3. Tính t⁵ + 1/t⁵.',options:['99','108','117','123'],correct:3,hint:'Đặt Sₙ=tⁿ+t⁻ⁿ. Tìm hệ thức truy hồi giữa Sₙ, Sₙ₋₁ và Sₙ₋₂.',explain:'S₀=2, S₁=3 và Sₙ=3Sₙ₋₁−Sₙ₋₂. Suy ra S₂=7, S₃=18, S₄=47, S₅=3·47−18=123.'},
+
+    {id:'g-square-01',type:'challenge',subject:'math',domain:'geometry',level:'extreme',tag:'HÌNH HỌC · CỰC TRỊ',title:'Bốn khoảng cách trong hình vuông',prompt:'ABCD là hình vuông cạnh 3. Với P là điểm bất kỳ trong hình vuông, giá trị nhỏ nhất của PA² + PB² + PC² + PD² bằng bao nhiêu?',options:['9','13,5','18','27'],correct:2,hint:'Gọi O là tâm hình vuông. Ghép hai đỉnh đối diện và dùng công thức tổng bình phương khoảng cách.',explain:'Với O là tâm, PA²+PC²=2PO²+AC²/2 và PB²+PD²=2PO²+BD²/2. Vì AC²=BD²=18 nên tổng bằng 4PO²+18, nhỏ nhất khi P=O, bằng 18.'},
+    {id:'g-tetra-02',type:'challenge',subject:'math',domain:'geometry',level:'extreme',tag:'HÌNH HỌC KHÔNG GIAN',title:'Hai cạnh đối của tứ diện đều',prompt:'Một tứ diện đều có cạnh bằng 6. Khoảng cách giữa trung điểm của hai cạnh đối diện bằng bao nhiêu?',options:['3','3√2','2√6','6'],correct:1,hint:'Đặt bốn đỉnh ở các tọa độ (1,1,1), (1,−1,−1), (−1,1,−1), (−1,−1,1), rồi chuẩn hóa cạnh.',explain:'Trong mô hình tọa độ trên, cạnh dài 2√2; trung điểm của một cặp cạnh đối có thể là (1,0,0) và (−1,0,0), cách nhau 2. Tỉ số là 1/√2, nên với cạnh 6 khoảng cách bằng 3√2.'},
+    {id:'g-cube-03',type:'challenge',subject:'math',domain:'geometry',level:'advanced',tag:'HÌNH HỌC OXYZ',title:'Đường chéo không gian và đường chéo mặt',prompt:'Trong hình lập phương ABCD.A′B′C′D′, góc giữa đường thẳng AC′ và BD bằng bao nhiêu?',options:['30°','45°','60°','90°'],correct:3,hint:'Đặt A(0,0,0), B(a,0,0), D(0,a,0), C′(a,a,a). Tính tích vô hướng hai vectơ chỉ phương.',explain:'Vectơ AC′=(a,a,a), vectơ BD=(−a,a,0). Tích vô hướng bằng −a²+a²=0, nên hai đường thẳng vuông góc và góc bằng 90°.'},
+    {id:'g-triangle-04',type:'challenge',subject:'math',domain:'geometry',level:'advanced',tag:'HÌNH HỌC PHẲNG',title:'Bán kính đường tròn nội tiếp',prompt:'Một tam giác có ba cạnh 13, 14, 15. Bán kính đường tròn nội tiếp tam giác bằng bao nhiêu?',options:['3','4','5','6'],correct:1,hint:'Tính nửa chu vi, dùng công thức Heron và diện tích bằng bán kính nội tiếp nhân nửa chu vi.',explain:'Nửa chu vi s=21. Theo Heron, diện tích Δ=√(21·8·7·6)=84. Vì Δ=rs nên r=84/21=4.'},
+
+    {id:'o-parabola-01',type:'challenge',subject:'math',domain:'optimization',level:'extreme',tag:'TỐI ƯU · ĐẠO HÀM',title:'Hình chữ nhật dưới parabol',prompt:'Một hình chữ nhật có đáy nằm trên trục Ox, hai đỉnh trên nằm trên parabol y = 12 − x² và đối xứng qua trục Oy. Diện tích lớn nhất bằng bao nhiêu?',options:['24','30','32','36'],correct:2,hint:'Gọi hoành độ đỉnh trên bên phải là x>0. Khi đó chiều rộng là 2x, chiều cao là 12−x².',explain:'A(x)=2x(12−x²), 0<x<√12. A′(x)=24−6x²=0 khi x=2. Chiều cao bằng 8, chiều rộng bằng 4, do đó Amax=32.'},
+    {id:'o-cylinder-02',type:'challenge',subject:'math',domain:'optimization',level:'extreme',tag:'TỐI ƯU · HÌNH HỌC KHÔNG GIAN',title:'Hình trụ lớn nhất trong hình cầu',prompt:'Một hình trụ tròn xoay nội tiếp hình cầu bán kính 3. Thể tích lớn nhất của hình trụ bằng bao nhiêu?',options:['9π√3','12π√3','18π','27π/2'],correct:1,hint:'Gọi r là bán kính đáy và h là nửa chiều cao. Khi đó r²+h²=9, V=2πr²h.',explain:'V(h)=2π(9−h²)h. V′(h)=2π(9−3h²), nên cực đại tại h=√3; r²=6. Vmax=2π·6·√3=12π√3.'},
+    {id:'o-ellipse-03',type:'challenge',subject:'math',domain:'optimization',level:'extreme',tag:'TỐI ƯU · ELIP',title:'Hình chữ nhật nội tiếp elip',prompt:'Một hình chữ nhật có các cạnh song song với trục tọa độ và bốn đỉnh nằm trên elip x²/9 + y²/4 = 1. Diện tích lớn nhất bằng bao nhiêu?',options:['6','9','12','18'],correct:2,hint:'Xét đỉnh ở góc phần tư thứ nhất (x,y). Đặt u=x/3, v=y/2 để điều kiện thành u²+v²=1.',explain:'S=4xy=24uv. Từ (u−v)²≥0 và u²+v²=1 suy ra 2uv≤1, nên S≤12. Dấu bằng khi u=v=1/√2; vậy Smax=12.'},
+    {id:'o-cauchy-04',type:'challenge',subject:'math',domain:'optimization',level:'advanced',tag:'TỐI ƯU · BẤT ĐẲNG THỨC',title:'Cực tiểu phân thức có ràng buộc',prompt:'Cho x,y>0 và x+y=1. Giá trị nhỏ nhất của Q = 1/x + 4/y bằng bao nhiêu?',options:['7','8','9','10'],correct:2,hint:'Viết Q=1²/x+2²/y rồi áp dụng bất đẳng thức Cauchy–Schwarz dạng Engel.',explain:'Q≥(1+2)²/(x+y)=9. Dấu bằng khi x/1=y/2, tức x=1/3, y=2/3. Vậy Qmin=9.'},
+
+    {id:'n-squares-01',type:'challenge',subject:'math',domain:'number',level:'extreme',tag:'SỐ HỌC · TỔNG HAI BÌNH PHƯƠNG',title:'Đếm cặp số nguyên',prompt:'Có bao nhiêu cặp có thứ tự (a,b) ∈ ℤ² thỏa mãn a² + b² = 2025?',options:['4','8','12','16'],correct:2,hint:'Tìm các biểu diễn không âm khác nhau của 2025 thành tổng hai bình phương, rồi xét đổi dấu và đổi chỗ.',explain:'Các biểu diễn không âm là (45,0) và (27,36), ngoài việc đổi chỗ hai tọa độ. Cặp (45,0) tạo 4 cặp có thứ tự có dấu; cặp (27,36) tạo 8 cặp. Tổng cộng 12.'},
+    {id:'n-binary-02',type:'challenge',subject:'math',domain:'number',level:'extreme',tag:'TỔ HỢP · ĐẾM CẤU HÌNH',title:'Chuỗi nhị phân không có hai số 1 kề nhau',prompt:'Có bao nhiêu chuỗi nhị phân độ dài 8 chứa đúng ba chữ số 1 và không có hai chữ số 1 nào đứng cạnh nhau?',options:['15','18','20','24'],correct:2,hint:'Gọi vị trí ba số 1 là i₁<i₂<i₃. Dùng biến đổi để loại bỏ điều kiện không kề nhau.',explain:'Với i₂≥i₁+2 và i₃≥i₂+2, đặt j₁=i₁, j₂=i₂−1, j₃=i₃−2. Ta được 1≤j₁<j₂<j₃≤6, có C(6,3)=20 cách.'},
+    {id:'n-mod-03',type:'challenge',subject:'math',domain:'number',level:'advanced',tag:'SỐ HỌC · ĐỒNG DƯ',title:'Lũy thừa rất lớn, số dư nhỏ',prompt:'Số dư khi chia 7²⁰²⁶ cho 100 là bao nhiêu?',options:['7','21','49','93'],correct:2,hint:'Tìm chu kỳ của các lũy thừa 7 modulo 100; thử tính 7⁴.',explain:'7⁴=2401≡1 (mod 100). Vì 2026=4·506+2 nên 7²⁰²⁶≡7²≡49 (mod 100).'},
+    {id:'n-divisors-04',type:'challenge',subject:'math',domain:'number',level:'advanced',tag:'SỐ HỌC · PHÂN TÍCH NGUYÊN TỐ',title:'Đếm số ước của một số',prompt:'Số nguyên dương 360 có bao nhiêu ước dương?',options:['18','20','24','30'],correct:2,hint:'Phân tích 360 thành tích các lũy thừa nguyên tố, rồi dùng công thức số ước.',explain:'360=2³·3²·5. Số ước dương là (3+1)(2+1)(1+1)=24.'},
+
+    {id:'l-switch-01',type:'challenge',subject:'math',domain:'logic',level:'advanced',tag:'LOGIC · SUY LUẬN THỰC NGHIỆM',title:'Ba công tắc, một bóng đèn',prompt:'Có ba công tắc ở ngoài một căn phòng kín; chỉ một công tắc điều khiển bóng đèn sợi đốt trong phòng. Bạn được thao tác công tắc tùy ý nhưng chỉ vào phòng đúng một lần. Cách nào xác định chính xác công tắc?',options:['Bật công tắc 1 rồi vào phòng ngay; nếu đèn tắt thì chọn công tắc 2.','Bật công tắc 1 vài phút rồi tắt; bật công tắc 2 và vào phòng. Đèn sáng là công tắc 2; đèn tắt nhưng bóng còn ấm là công tắc 1; đèn tắt và nguội là công tắc 3.','Bật cả ba công tắc rồi tắt lần lượt trước khi vào phòng.','Bật công tắc 1 và 2 cùng lúc; nếu đèn sáng thì không thể phân biệt.'],correct:1,hint:'Ngoài trạng thái sáng/tắt, bóng đèn sợi đốt còn lưu lại một dấu vết vật lý sau khi đã tắt.',explain:'Bật công tắc 1 đủ lâu để bóng nóng, sau đó tắt nó; bật công tắc 2 rồi vào phòng. Đèn sáng là công tắc 2; tắt nhưng còn ấm là công tắc 1; tắt và nguội là công tắc 3.'},
+    {id:'l-boxes-02',type:'challenge',subject:'math',domain:'logic',level:'extreme',tag:'LOGIC · LOẠI TRỪ',title:'Ba hộp đều dán nhãn sai',prompt:'Có ba hộp lần lượt ghi “Táo”, “Cam”, “Táo và Cam”. Cả ba nhãn đều sai. Bạn chỉ được lấy một quả từ một hộp, không nhìn vào trong. Nên lấy từ hộp nào để xác định đúng cả ba hộp?',options:['Hộp ghi “Táo”.','Hộp ghi “Cam”.','Hộp ghi “Táo và Cam”.','Bất kỳ hộp nào cũng cho thông tin như nhau.'],correct:2,hint:'Vì mọi nhãn đều sai, hộp ghi “Táo và Cam” chắc chắn không thể chứa hỗn hợp.',explain:'Lấy một quả từ hộp ghi “Táo và Cam”. Hộp này không thể là hỗn hợp nên quả lấy ra xác định nó là hộp chỉ táo hoặc chỉ cam. Hai hộp còn lại cũng có nhãn sai, vì vậy suy ra được cả hai hộp còn lại.'},
+    {id:'l-coins-03',type:'challenge',subject:'math',domain:'logic',level:'extreme',tag:'LOGIC · CHIẾN LƯỢC CÂN',title:'Chín đồng xu, một đồng nhẹ hơn',prompt:'Có 9 đồng xu giống hệt nhau về hình thức; đúng một đồng nhẹ hơn các đồng còn lại. Dùng cân hai đĩa không có quả cân chuẩn, số lần cân ít nhất trong trường hợp xấu nhất để chắc chắn tìm được đồng nhẹ là bao nhiêu?',options:['1 lần','2 lần','3 lần','4 lần'],correct:1,hint:'Chia 9 đồng xu thành ba nhóm bằng nhau. Lần cân đầu xác định nhóm chứa đồng nhẹ.',explain:'Chia thành ba nhóm 3 đồng. Cân nhóm 1 với nhóm 2: nếu cân bằng, đồng nhẹ ở nhóm 3; nếu lệch, nó ở nhóm nhẹ hơn. Còn 3 đồng nghi vấn. Cân 1 đồng với 1 đồng: nếu cân bằng, đồng thứ ba nhẹ; nếu lệch, bên nhẹ là đồng cần tìm. Vậy cần 2 lần cân.'},
+    {id:'l-liars-04',type:'challenge',subject:'math',domain:'logic',level:'advanced',tag:'LOGIC · MỆNH ĐỀ',title:'Một câu nói tự mâu thuẫn?',prompt:'A và B mỗi người hoặc luôn nói thật hoặc luôn nói dối. A nói: “Cả hai chúng tôi đều là người nói dối.” Kết luận nào chắc chắn đúng?',options:['A nói thật, B nói thật.','A nói thật, B nói dối.','A nói dối, B nói thật.','Cả A và B đều nói dối.'],correct:2,hint:'Giả sử phát biểu của A đúng rồi kiểm tra xem có mâu thuẫn với chính loại người của A không.',explain:'Nếu A nói thật thì mệnh đề “cả hai đều nói dối” khiến A vừa nói thật vừa nói dối, mâu thuẫn. Vậy A nói dối. Mệnh đề “cả hai đều nói dối” là sai, nên B nói thật.'}
+  ];
+  questionBank.push(...challengeBank);
   const restIdeas = [
     {title:'Nghỉ mắt và nhìn xa',text:'Rời màn hình, nhìn ra xa qua cửa sổ hoặc nhìn một vật ở cuối phòng. Thả lỏng vai và để mắt nghỉ một chút.',duration:'Gợi ý: 3–5 phút',tag:'Hồi phục nhẹ'},
     {title:'Nằm nghỉ yên tĩnh',text:'Tìm tư thế thoải mái, đặt điện thoại sang một bên và nghỉ ngơi trong yên tĩnh. Không cần cố ngủ.',duration:'Gợi ý: 5–10 phút',tag:'Nạp lại năng lượng'},
