@@ -1039,7 +1039,7 @@
   }
 
 
-  /* v1.0.21 — immersive idle study worlds */
+  /* v1.0.22 — immersive idle study worlds */
   .idle-sanctuary[hidden]{display:none!important}
   .idle-sanctuary{
     position:fixed;inset:0;z-index:9997;display:grid;place-items:center;overflow:hidden;
@@ -1170,6 +1170,100 @@
     .idle-particle{display:none!important}
   }
 
+
+  /* v1.0.22 — cinematic welcome lobby, scenery-first world cards */
+  body.idle-sanctuary-open .shell{visibility:hidden!important}
+  .idle-hud{display:flex;flex-direction:column;align-items:center;gap:0}
+  .idle-scene-caption{max-width:780px;text-shadow:0 5px 34px rgba(0,0,0,.72)}
+  .idle-scene-subtitle{max-width:580px;text-shadow:0 2px 18px rgba(0,0,0,.8)}
+  .idle-enter-btn{
+    pointer-events:auto;margin-top:30px;min-width:190px;padding:14px 28px;
+    border:1px solid rgba(240,247,255,.78);border-radius:999px;
+    color:#10203b;font-size:14px;font-weight:950;letter-spacing:.06em;
+    background:linear-gradient(135deg,#fff 0%,#dceaff 45%,#ffe5ef 100%);
+    box-shadow:0 14px 42px rgba(0,0,0,.34),0 0 35px rgba(189,218,255,.22);
+    transition:transform .22s ease,box-shadow .22s ease,filter .22s ease;
+  }
+  .idle-enter-btn:hover{transform:translateY(-3px) scale(1.035);filter:brightness(1.05);box-shadow:0 18px 52px rgba(0,0,0,.4),0 0 42px rgba(189,218,255,.34)}
+  .idle-enter-btn:active{transform:translateY(0) scale(.985)}
+  .idle-enter-btn:focus-visible{outline:3px solid #fff;outline-offset:5px}
+  .idle-hint{display:none}
+  .daily-art-image{height:100%!important;object-fit:cover;object-position:center;border-radius:27px;filter:saturate(1.12) contrast(1.04)}
+  .daily-art.has-art .daily-art-image{transform:scale(1.015)}
+  .daily-art-stage{overflow:hidden;border-radius:17px}
+  .badge-art-stage{width:118px;height:76px}
+  .badge-artwork{object-fit:cover;object-position:center;border-radius:15px}
+  .celebration-artwork{object-fit:cover;object-position:center}
+  .checkin-fx.fx-fire:before{
+    background:radial-gradient(ellipse at 50% 100%,rgba(255,174,58,.3),rgba(180,42,19,.14) 34%,transparent 72%);
+    animation:fireScreenGlow 3.4s ease-out both;
+  }
+  .checkin-fx.fx-fire .fx-scene-image{
+    filter:saturate(1.26) contrast(1.17) brightness(.82)!important;
+    animation:sceneReveal .7s ease-out both,eruptionCamera 6.2s cubic-bezier(.15,.7,.2,1) .7s both;
+  }
+  .fx-lava-flow{
+    position:absolute;left:-12%;right:-12%;bottom:-20vh;height:46vh;z-index:2;
+    border-radius:50% 50% 0 0;
+    background:
+      radial-gradient(ellipse at 50% 0%,rgba(255,239,174,.7) 0,rgba(255,158,48,.48) 20%,rgba(204,51,23,.35) 45%,transparent 78%),
+      linear-gradient(180deg,rgba(255,124,34,.1),rgba(88,13,10,.06));
+    filter:blur(17px);opacity:0;
+    animation:lavaTide 5.6s cubic-bezier(.2,.62,.28,1) .15s both;
+  }
+  @keyframes lavaTide{
+    0%{opacity:0;transform:translateY(18vh) scaleX(.82)}
+    22%{opacity:.95}
+    58%{opacity:.78;transform:translateY(-5vh) scaleX(1.08)}
+    100%{opacity:.3;transform:translateY(4vh) scaleX(1.02)}
+  }
+  .checkin-fx.fx-rain .fx-scene-image{
+    filter:saturate(.92) contrast(1.1) brightness(.64)!important;
+    animation:sceneReveal .85s ease-out both,stormCamera 6.4s ease-in-out .85s both;
+  }
+  .checkin-fx.fx-rain:after{
+    background:linear-gradient(180deg,rgba(4,12,25,.17) 0%,rgba(6,19,34,.06) 52%,rgba(4,14,27,.18) 68%,rgba(3,12,24,.67) 100%);
+  }
+  .fx-rain-water{
+    position:absolute;left:0;right:0;bottom:0;height:25vh;z-index:2;pointer-events:none;
+    background:
+      radial-gradient(ellipse at 50% 0%,rgba(188,225,250,.16),transparent 50%),
+      linear-gradient(180deg,rgba(7,30,48,.08),rgba(4,17,31,.48) 45%,rgba(3,12,25,.78));
+    border-top:1px solid rgba(205,232,255,.16);
+    box-shadow:0 -12px 44px rgba(20,83,116,.1);
+  }
+  .fx-rain-water:before,.fx-rain-water:after{
+    content:"";position:absolute;left:-8%;width:116%;height:1px;
+    background:linear-gradient(90deg,transparent,rgba(205,235,255,.28),transparent);
+    filter:blur(.5px);
+  }
+  .fx-rain-water:before{top:28%}.fx-rain-water:after{top:67%;opacity:.55}
+  .checkin-fx.fx-rain .fx-rain-ripple{
+    z-index:3;height:13px;border-width:1.5px;
+    border-color:rgba(218,243,255,.84);
+    box-shadow:0 0 16px rgba(134,202,242,.24);
+  }
+  .checkin-fx.fx-rain .fx-rain-drop{z-index:2;opacity:.72}
+  @keyframes rainDrop{
+    0%{opacity:0;transform:translateY(-10vh) translateX(0)}
+    10%{opacity:.72}
+    88%{opacity:.62}
+    100%{opacity:0;transform:translateY(104vh) translateX(-5vw)}
+  }
+  @media(max-width:760px){
+    .idle-enter-btn{margin-top:23px;min-width:170px;padding:13px 23px}
+    .badge-art-stage{width:88px;height:50px}
+  }
+  @media(max-width:420px){
+    .badge-art-stage{width:80px;height:46px}
+    .idle-enter-btn{font-size:13px}
+  }
+  @media(prefers-reduced-motion:reduce){
+    .idle-enter-btn{transition:none!important}
+    .fx-lava-flow{animation:none!important;opacity:.35}
+    .fx-rain-water{animation:none!important}
+  }
+
 </style>
 </head>
 <body>
@@ -1182,11 +1276,12 @@
   <div class="idle-vignette" aria-hidden="true"></div>
   <div class="idle-particles" id="idleParticles" aria-hidden="true"></div>
   <div class="idle-hud">
-    <div class="idle-brand">✦ STUDY STREAK · QUIET MOMENT</div>
+    <div class="idle-brand">✦ STUDY STREAK · A QUIET PLACE TO BEGIN</div>
     <h2 class="idle-scene-caption" id="idleSceneCaption">Một thế giới yên tĩnh đang chờ bạn</h2>
-    <p class="idle-scene-subtitle">Một khoảng lặng nhỏ giữa hành trình học tập</p>
+    <p class="idle-scene-subtitle" id="idleSceneSubtitle">Chậm lại một chút, rồi bắt đầu hành trình học tập của mình.</p>
+    <button class="idle-enter-btn" id="idleEnterBtn" type="button">✦ VÀO HỌC</button>
   </div>
-  <div class="idle-hint">Chạm hoặc nhấn phím bất kỳ để tiếp tục</div>
+  <div class="idle-hint">Màn hình thư giãn · Chọn “Vào học” khi bạn sẵn sàng</div>
 </div>
 <div class="shell">
   <header class="topbar">
@@ -1196,7 +1291,7 @@
 
   <div class="connection-banner">
     <span class="connection-state"><i class="connection-dot" id="networkDot"></i><span id="networkLabel">Đang kiểm tra kết nối…</span></span>
-    <span id="appVersionLabel">Study Streak Online · v1.0.21</span>
+    <span id="appVersionLabel">Study Streak Online · v1.0.22</span>
   </div>
   <div class="update-banner" id="updateBanner" role="status">
     <span>✨ Có phiên bản Study Streak mới. Dữ liệu học tập của bạn vẫn được giữ nguyên.</span>
@@ -1576,7 +1671,7 @@
   <div class="checkin-fx" id="checkinFx" aria-hidden="true"></div>
 
   <div class="schedule-toast" id="scheduleToast" role="alert" aria-live="assertive"><button type="button" id="closeScheduleToast" aria-label="Đóng">×</button><strong id="toastTitle">Đến giờ học rồi!</strong><span id="toastText"></span></div>
-  <footer class="footer"><span>Study Streak Online · v1.0.21 · PWA offline-first</span><span>Ảnh chụp có nguồn và giấy phép · <a href="./ASSET-CREDITS.html" target="_blank" rel="noopener">Nguồn ảnh</a></span><span>Streak và lịch lưu cục bộ; đồng bộ đám mây là tùy chọn.</span></footer>
+  <footer class="footer"><span>Study Streak Online · v1.0.22 · PWA offline-first</span><span>Ảnh chụp có nguồn và giấy phép · <a href="./ASSET-CREDITS.html" target="_blank" rel="noopener">Nguồn ảnh</a></span><span>Streak và lịch lưu cục bộ; đồng bộ đám mây là tùy chọn.</span></footer>
 </div>
 
 <script>
@@ -1586,7 +1681,7 @@
   const CLOUD_CONFIG_KEY = 'study-streak-cloud-config-v1';
   const CLOUD_SESSION_KEY = 'study-streak-cloud-session-v1';
   const CLOUD_LINKED_PREFIX = 'study-streak-cloud-linked-v1:';
-  const APP_VERSION = '1.0.21';
+  const APP_VERSION = '1.0.22';
   let cloudSession = null;
   let cloudConfig = null;
   let cloudReady = false;
@@ -1638,48 +1733,54 @@
     butterfly:'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Butterfly_on_flower_macro.jpg/960px-Butterfly_on_flower_macro.jpg',
     tiger:'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Siberian_Tiger_enjoying_snow_64.jpg/1280px-Siberian_Tiger_enjoying_snow_64.jpg',
     bird:'https://images.unsplash.com/photo-1557401622-cfc0aa5d146c?auto=format&fit=crop&fm=jpg&ixid=NHwxMjA3fDA%3D&ixlib=rb-4.1.0&q=80&w=1800',
-    rain:'https://images.unsplash.com/photo-1600377927594-ceae8f8981a6?auto=format&fit=crop&fm=jpg&ixid=M3wxMjA3fDB8MHxwaG90by1yZWxhdGVkfDExfHx8ZW58MHx8fHx8&ixlib=rb-4.1.0&q=80&w=1800',
+    city:'https://images.pexels.com/photos/1883177/pexels-photo-1883177.jpeg?auto=compress&dpr=1&h=750&w=1260',
+    futureCity:'https://images.pexels.com/photos/33175694/pexels-photo-33175694/free-photo-of-futuristic-skyline-of-illuminated-city-at-night.jpeg?auto=compress&dpr=1&h=750&w=1260',
+    rain:'https://images.pexels.com/photos/28058374/pexels-photo-28058374/free-photo-of-a-view-of-a-lake-through-a-window-with-rain-drops.jpeg?auto=compress&dpr=1&h=750&w=1260',
     volcano:'https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/media/images/P1080248.JPG',
     rocket:'https://live.staticflickr.com/65535/52503608660_599d100890_b.jpg',
     galaxy:'https://science.nasa.gov/wp-content/uploads/2023/06/spiral-galaxy-jpg.webp',
-    blossom:'https://cdn.pixabay.com/photo/2017/04/15/12/02/petals-2232267_1280.jpg',
-    bamboo:'https://live.staticflickr.com/1507/24086506061_90d140ceef_o.jpg',
+    nightLake:'https://images.pexels.com/photos/5195917/pexels-photo-5195917.jpeg?auto=compress&dpr=1&h=750&w=1260',
+    starLake:'https://images.pexels.com/photos/114251/pexels-photo-114251.jpeg?auto=compress&dpr=1&h=750&w=1260',
+    blossom:'https://images.pexels.com/photos/28120254/pexels-photo-28120254/free-photo-of-sakura.jpeg?auto=compress&cs=tinysrgb&dpr=1&h=750&w=1260',
+    bamboo:'https://images.pexels.com/photos/38944340/pexels-photo-38944340/free-photo-of-serene-bamboo-forest-with-sunlight-filtering-through.jpeg?auto=compress&dpr=1&h=750&w=1260',
     rainbow:'https://images.unsplash.com/photo-1747985323857-5c1c16b2ac47?auto=format&fit=crop&fm=jpg&ixid=M3wxMjA3fDB8MHxwaG90by1yZWxhdGVkfDE4fHx8ZW58MHx8fHx8&ixlib=rb-4.1.0&q=80&w=1800',
     mountain:'https://images.unsplash.com/photo-1598100931785-34ea74d5ee4a?auto=format&fit=crop&fm=jpg&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&ixlib=rb-4.1.0&q=80&w=1800',
+    sunrise:'https://images.pexels.com/photos/31469971/pexels-photo-31469971/free-photo-of-serene-mountain-landscape-at-sunrise.jpeg?auto=compress&dpr=1&h=750&w=1260',
+    ocean:'https://images.pexels.com/photos/10731781/pexels-photo-10731781.jpeg?auto=compress&dpr=1&h=750&w=1260',
     dragon:'https://cdn.pixabay.com/photo/2021/05/15/12/10/dragon-6255651_1280.jpg',
     anime:'./assets/checkin/anime-sky-world.svg',
     cute:'./assets/checkin/cute-moon-garden.svg'
   };
   const THEME_ART = {
-    tiger:PHOTO_ART.tiger,dragon:PHOTO_ART.dragon,mouse:PHOTO_ART.butterfly,
-    fire:PHOTO_ART.volcano,rain:PHOTO_ART.rain,storm:PHOTO_ART.rain,
-    ocean:PHOTO_ART.rainbow,forest:PHOTO_ART.bamboo,galaxy:PHOTO_ART.galaxy,
-    phoenix:PHOTO_ART.bird,snow:PHOTO_ART.mountain,flower:PHOTO_ART.blossom,
-    lion:PHOTO_ART.tiger,moon:PHOTO_ART.galaxy,butterfly:PHOTO_ART.butterfly,
-    comet:PHOTO_ART.rocket,mountain:PHOTO_ART.mountain,bamboo:PHOTO_ART.bamboo,
-    rainbow:PHOTO_ART.rainbow,sunrise:PHOTO_ART.mountain,owl:PHOTO_ART.bird,
-    fox:PHOTO_ART.tiger,wolf:PHOTO_ART.tiger,eagle:PHOTO_ART.bird,
-    panda:PHOTO_ART.bamboo,turtle:PHOTO_ART.bamboo,horse:PHOTO_ART.tiger,
-    elephant:PHOTO_ART.bamboo,volcano:PHOTO_ART.volcano,desert:PHOTO_ART.mountain,
-    coral:PHOTO_ART.blossom
+    tiger:PHOTO_ART.mountain,dragon:PHOTO_ART.anime,mouse:PHOTO_ART.rain,
+    fire:PHOTO_ART.volcano,rain:PHOTO_ART.rain,storm:PHOTO_ART.futureCity,
+    ocean:PHOTO_ART.ocean,forest:PHOTO_ART.bamboo,galaxy:PHOTO_ART.starLake,
+    phoenix:PHOTO_ART.sunrise,snow:PHOTO_ART.nightLake,flower:PHOTO_ART.blossom,
+    lion:PHOTO_ART.sunrise,moon:PHOTO_ART.nightLake,butterfly:PHOTO_ART.blossom,
+    comet:PHOTO_ART.galaxy,mountain:PHOTO_ART.mountain,bamboo:PHOTO_ART.bamboo,
+    rainbow:PHOTO_ART.ocean,sunrise:PHOTO_ART.sunrise,owl:PHOTO_ART.starLake,
+    fox:PHOTO_ART.bamboo,wolf:PHOTO_ART.nightLake,eagle:PHOTO_ART.futureCity,
+    panda:PHOTO_ART.bamboo,turtle:PHOTO_ART.rain,horse:PHOTO_ART.sunrise,
+    elephant:PHOTO_ART.mountain,volcano:PHOTO_ART.volcano,desert:PHOTO_ART.sunrise,
+    coral:PHOTO_ART.ocean
   };
   const THEME_ART_FALLBACK = {
-    tiger:'./assets/checkin/animal-run.svg',dragon:'./assets/checkin/dragon-glide.svg',
+    tiger:'./assets/checkin/anime-sky-world.svg',dragon:'./assets/checkin/anime-sky-world.svg',
     mouse:'./assets/checkin/cute-moon-garden.svg',fire:'./assets/checkin/volcano.svg',
     rain:'./assets/checkin/rain-storm.svg',storm:'./assets/checkin/rain-storm.svg',
     ocean:'./assets/checkin/bird-flight.svg',forest:'./assets/checkin/blossom-wind.svg',
-    galaxy:'./assets/checkin/galaxy-dream.svg',phoenix:'./assets/checkin/butterfly.svg',
-    snow:'./assets/checkin/anime-sky-world.svg',flower:'./assets/checkin/blossom-wind.svg',
-    lion:'./assets/checkin/animal-run.svg',moon:'./assets/checkin/cute-moon-garden.svg',
-    butterfly:'./assets/checkin/butterfly.svg',comet:'./assets/checkin/galaxy-dream.svg',
+    galaxy:'./assets/checkin/galaxy-dream.svg',phoenix:'./assets/checkin/anime-sky-world.svg',
+    snow:'./assets/checkin/galaxy-dream.svg',flower:'./assets/checkin/blossom-wind.svg',
+    lion:'./assets/checkin/anime-sky-world.svg',moon:'./assets/checkin/galaxy-dream.svg',
+    butterfly:'./assets/checkin/blossom-wind.svg',comet:'./assets/checkin/galaxy-dream.svg',
     mountain:'./assets/checkin/anime-sky-world.svg',bamboo:'./assets/checkin/blossom-wind.svg',
     rainbow:'./assets/checkin/bird-flight.svg',sunrise:'./assets/checkin/anime-sky-world.svg',
-    owl:'./assets/checkin/cute-moon-garden.svg',fox:'./assets/checkin/animal-run.svg',
-    wolf:'./assets/checkin/animal-run.svg',eagle:'./assets/checkin/bird-flight.svg',
-    panda:'./assets/checkin/cute-moon-garden.svg',turtle:'./assets/checkin/cute-moon-garden.svg',
-    horse:'./assets/checkin/animal-run.svg',elephant:'./assets/checkin/animal-run.svg',
+    owl:'./assets/checkin/galaxy-dream.svg',fox:'./assets/checkin/blossom-wind.svg',
+    wolf:'./assets/checkin/galaxy-dream.svg',eagle:'./assets/checkin/bird-flight.svg',
+    panda:'./assets/checkin/blossom-wind.svg',turtle:'./assets/checkin/cute-moon-garden.svg',
+    horse:'./assets/checkin/anime-sky-world.svg',elephant:'./assets/checkin/bird-flight.svg',
     volcano:'./assets/checkin/volcano.svg',desert:'./assets/checkin/anime-sky-world.svg',
-    coral:'./assets/checkin/blossom-wind.svg'
+    coral:'./assets/checkin/bird-flight.svg'
   };
   const DAILY_WISDOM = [
     {text:'Có công mài sắt, có ngày nên kim.',source:'Tục ngữ Việt Nam'},
@@ -2018,7 +2119,7 @@
   const CHECKIN_FX_FALLBACK = {
     lightning:'./assets/checkin/rain-storm.svg',fire:'./assets/checkin/volcano.svg',
     rocket:'./assets/checkin/bird-flight.svg',rain:'./assets/checkin/rain-storm.svg',
-    dragon:'./assets/checkin/dragon-glide.svg',tiger:'./assets/checkin/animal-run.svg',
+    dragon:'./assets/checkin/dragon-glide.svg',tiger:'./assets/checkin/anime-sky-world.svg',
     cosmos:'./assets/checkin/galaxy-dream.svg',wave:'./assets/checkin/anime-sky-world.svg',
     petals:'./assets/checkin/blossom-wind.svg',butterfly:'./assets/checkin/butterfly.svg',
     bird:'./assets/checkin/bird-flight.svg',anime:'./assets/checkin/anime-sky-world.svg',
@@ -2082,25 +2183,7 @@
     } else if (effect === 'fire') {
       const glow=document.createElement('span');glow.className='fx-fire-glow';layer.append(glow);
       const shockwave=document.createElement('span');shockwave.className='fx-eruption-wave';layer.append(shockwave);
-      for(let i=0;i<38;i++){
-        const flame=document.createElement('span');flame.className='fx-flame-tongue';
-        flame.style.setProperty('--x',(i/21*104-2)+'%');
-        flame.style.setProperty('--w',Math.round(42+Math.random()*82)+'px');
-        flame.style.setProperty('--h',Math.round(38+Math.random()*48)+'vh');
-        flame.style.setProperty('--tilt',Math.round(Math.random()*26-13)+'deg');
-        flame.style.setProperty('--delay',(Math.random()*.38).toFixed(2)+'s');
-        flame.style.setProperty('--duration',(2.4+Math.random()*.8).toFixed(2)+'s');
-        flame.style.setProperty('--drift',Math.round(Math.random()*100-50)+'px');layer.append(flame);
-      }
-      for(let i=0;i<78;i++){
-        const ember=document.createElement('span');ember.className='fx-ember';
-        ember.style.setProperty('--x',Math.round(Math.random()*100)+'%');
-        ember.style.setProperty('--y',Math.round(Math.random()*16-4)+'vh');
-        ember.style.setProperty('--size',Math.round(3+Math.random()*6)+'px');
-        ember.style.setProperty('--delay',(Math.random()*.5).toFixed(2)+'s');
-        ember.style.setProperty('--duration',(2.4+Math.random()*1.4).toFixed(2)+'s');
-        ember.style.setProperty('--drift',Math.round(Math.random()*180-90)+'px');layer.append(ember);
-      }
+      const lavaFlow=document.createElement('span');lavaFlow.className='fx-lava-flow';layer.append(lavaFlow);
     } else if (effect === 'rocket') {
       const rocket=document.createElement('span');rocket.className='fx-rocket';rocket.setAttribute('aria-hidden','true');layer.append(rocket);
       const exhaust=document.createElement('span');exhaust.className='fx-rocket-exhaust';layer.append(exhaust);
@@ -2112,19 +2195,20 @@
         star.style.setProperty('--delay',(Math.random()*.65).toFixed(2)+'s');layer.append(star);
       }
     } else if (effect === 'rain') {
-      for(let i=0;i<160;i++){
+      const water=document.createElement('span');water.className='fx-rain-water';layer.append(water);
+      for(let i=0;i<92;i++){
         const drop=document.createElement('span');drop.className='fx-rain-drop';
         drop.style.setProperty('--x',Math.random()*100+'%');
-        drop.style.setProperty('--h',Math.round(20+Math.random()*48)+'px');
-        drop.style.setProperty('--duration',(0.85+Math.random()*.75).toFixed(2)+'s');
-        drop.style.setProperty('--delay',(Math.random()*1.7).toFixed(2)+'s');layer.append(drop);
+        drop.style.setProperty('--h',Math.round(24+Math.random()*44)+'px');
+        drop.style.setProperty('--duration',(0.9+Math.random()*.7).toFixed(2)+'s');
+        drop.style.setProperty('--delay',(Math.random()*1.8).toFixed(2)+'s');layer.append(drop);
       }
-      for(let i=0;i<18;i++){
+      for(let i=0;i<22;i++){
         const ripple=document.createElement('span');ripple.className='fx-rain-ripple';
         ripple.style.setProperty('--x',Math.random()*100+'%');
-        ripple.style.setProperty('--y',Math.round(Math.random()*18)+'vh');
-        ripple.style.setProperty('--w',Math.round(24+Math.random()*55)+'px');
-        ripple.style.setProperty('--delay',(Math.random()*1.2).toFixed(2)+'s');layer.append(ripple);
+        ripple.style.setProperty('--y',Math.round(3+Math.random()*14)+'vh');
+        ripple.style.setProperty('--w',Math.round(28+Math.random()*68)+'px');
+        ripple.style.setProperty('--delay',(Math.random()*1.3).toFixed(2)+'s');layer.append(ripple);
       }
     } else if (effect === 'dragon' || effect === 'tiger') {
       const beast=document.createElement('span');
@@ -2373,19 +2457,20 @@
 
   // Màn hình thư giãn chỉ xuất hiện khi đang ở Tổng quan và không có tương tác 60 giây.
   const IDLE_SCENES = [
-    {title:'Thành phố ánh sao',src:'https://images.pexels.com/photos/38833571/pexels-photo-38833571.jpeg?cs=srgb&dl=pexels-lywin-55237728-38833571.jpg&fm=jpg',fallback:PHOTO_ART.anime,effect:'city'},
-    {title:'Vườn hoa đào trong gió',src:PHOTO_ART.blossom,fallback:'./assets/checkin/blossom-wind.svg',effect:'petals'},
-    {title:'Dải ngân hà yên tĩnh',src:PHOTO_ART.galaxy,fallback:'./assets/checkin/galaxy-dream.svg',effect:'cosmos'},
-    {title:'Bên kia biển mây',src:PHOTO_ART.anime,fallback:'./assets/checkin/anime-sky-world.svg',effect:'dream'},
-    {title:'Mưa đêm dịu nhẹ',src:PHOTO_ART.rain,fallback:'./assets/checkin/rain-storm.svg',effect:'rain'},
-    {title:'Khu vườn ánh trăng',src:PHOTO_ART.cute,fallback:'./assets/checkin/cute-moon-garden.svg',effect:'dream'},
-    {title:'Rừng xanh tĩnh lặng',src:PHOTO_ART.bamboo,fallback:'./assets/checkin/blossom-wind.svg',effect:'fireflies'},
-    {title:'Mây trôi qua núi',src:PHOTO_ART.mountain,fallback:'./assets/checkin/anime-sky-world.svg',effect:'mist'},
-    {title:'Đường chân trời mộng mơ',src:PHOTO_ART.rainbow,fallback:'./assets/checkin/bird-flight.svg',effect:'mist'},
-    {title:'Khoảng trời rộng mở',src:PHOTO_ART.bird,fallback:'./assets/checkin/bird-flight.svg',effect:'fireflies'}
+    {title:'Một mình giữa thành phố tương lai',subtitle:'Ngồi lặng trên sân thượng, ngắm thành phố rực sáng phía xa.',src:PHOTO_ART.city,fallback:PHOTO_ART.futureCity,effect:'city'},
+    {title:'Vườn sakura bên hồ',subtitle:'Cánh hoa khẽ trôi trên mặt nước, ánh chiều phủ lên cây cầu nhỏ.',src:PHOTO_ART.blossom,fallback:'./assets/checkin/anime-sky-world.svg',effect:'petals'},
+    {title:'Mưa rơi bên khung cửa',subtitle:'Nhìn những hạt mưa chạm vào mặt hồ trong một buổi chiều yên tĩnh.',src:PHOTO_ART.rain,fallback:PHOTO_ART.nightLake,effect:'rain'},
+    {title:'Dải Ngân Hà trên mặt hồ',subtitle:'Bầu trời sao rộng lớn phản chiếu trong làn nước tĩnh lặng.',src:PHOTO_ART.starLake,fallback:PHOTO_ART.galaxy,effect:'cosmos'},
+    {title:'Thành phố ánh sáng',subtitle:'Những tòa tháp hiện đại vươn lên giữa biển ánh đèn đêm.',src:PHOTO_ART.futureCity,fallback:PHOTO_ART.city,effect:'city'},
+    {title:'Biển mây lúc bình minh',subtitle:'Ánh nắng đầu ngày len qua những tầng mây trên đỉnh núi.',src:PHOTO_ART.sunrise,fallback:'./assets/checkin/anime-sky-world.svg',effect:'mist'},
+    {title:'Lối nhỏ trong rừng tre',subtitle:'Ánh nắng lọt qua tán lá, mọi thứ chậm lại và dịu hơn.',src:PHOTO_ART.bamboo,fallback:'./assets/checkin/blossom-wind.svg',effect:'fireflies'},
+    {title:'Đêm sao cô độc',subtitle:'Một khoảng trời rộng mở, chỉ còn tiếng gió và ánh sao.',src:PHOTO_ART.nightLake,fallback:'./assets/checkin/galaxy-dream.svg',effect:'cosmos'},
+    {title:'Bầu trời anime giữa biển mây',subtitle:'Một góc nhìn nhỏ bé trước thế giới rộng lớn và thơ mộng.',src:PHOTO_ART.anime,fallback:'./assets/checkin/cute-moon-garden.svg',effect:'dream'},
+    {title:'Bờ biển lúc hoàng hôn',subtitle:'Sóng nhẹ chạm bờ dưới bầu trời tím xanh.',src:PHOTO_ART.ocean,fallback:PHOTO_ART.rainbow,effect:'mist'},
+    {title:'Khoảng lặng bên hồ',subtitle:'Mặt hồ phẳng lặng, sương mỏng và rừng cây phía xa.',src:PHOTO_ART.mountain,fallback:PHOTO_ART.nightLake,effect:'mist'}
   ];
   const IDLE_DELAY_MS = 60000;
-  const IDLE_SCENE_INTERVAL_MS = 22000;
+  const IDLE_SCENE_INTERVAL_MS = 26000;
   let idleTimer = 0;
   let idleRotateTimer = 0;
   let idleIsActive = false;
@@ -2394,14 +2479,15 @@
   let idleSceneToken = 0;
 
   function canStartIdleSanctuary() {
-    const home = $('view-home');
+    const shell = document.querySelector('.shell');
+    const hasActiveView = !!document.querySelector('.view.active');
     const modal = $('celebrationModal');
     const effectLayer = $('checkinFx');
     const active = document.activeElement;
     const isTyping = active && (['INPUT','TEXTAREA','SELECT'].includes(active.tagName) || active.isContentEditable);
-    return !document.hidden &&
-      (!document.hasFocus || document.hasFocus()) &&
-      !!home && home.classList.contains('active') &&
+    return !idleIsActive &&
+      !document.hidden &&
+      !!shell && hasActiveView &&
       (!modal || modal.hidden) &&
       (!effectLayer || !effectLayer.classList.contains('active')) &&
       !document.body.classList.contains('celebration-open') &&
@@ -2414,13 +2500,13 @@
     layer.replaceChildren();
     if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
     const presets = {
-      city:{type:'glint',count:26,base:7},
-      petals:{type:'petal',count:30,base:12},
-      cosmos:{type:'star',count:42,base:3},
-      dream:{type:'star',count:25,base:4},
-      rain:{type:'rain',count:92,base:1.1},
-      fireflies:{type:'firefly',count:26,base:6},
-      mist:{type:'mist',count:18,base:13}
+      city:{type:'glint',count:22,base:8},
+      petals:{type:'petal',count:38,base:14},
+      cosmos:{type:'star',count:46,base:4},
+      dream:{type:'star',count:28,base:5},
+      rain:{type:'rain',count:48,base:2.4},
+      fireflies:{type:'firefly',count:30,base:7},
+      mist:{type:'mist',count:20,base:15}
     };
     const preset = presets[effect] || presets.dream;
     const fragment = document.createDocumentFragment();
@@ -2432,7 +2518,7 @@
       mote.style.setProperty('--size',Math.round((preset.type==='star'?2:preset.type==='petal'?9:3)+Math.random()*(preset.type==='petal'?9:4))+'px');
       mote.style.setProperty('--height',Math.round(18+Math.random()*36)+'px');
       mote.style.setProperty('--width',Math.round(55+Math.random()*115)+'px');
-      mote.style.setProperty('--duration',(preset.base+Math.random()*(preset.type==='rain'?1.1:6))+'s');
+      mote.style.setProperty('--duration',(preset.base+Math.random()*(preset.type==='rain'?1.1:7))+'s');
       mote.style.setProperty('--delay',(-Math.random()*(preset.base+5))+'s');
       mote.style.setProperty('--drift',Math.round(Math.random()*150-75)+'px');
       fragment.append(mote);
@@ -2454,6 +2540,7 @@
     incoming.classList.remove('is-active');
     incoming.dataset.fallbackTried = '0';
     $('idleSceneCaption').textContent = scene.title;
+    $('idleSceneSubtitle').textContent = scene.subtitle || 'Một khoảng lặng nhỏ giữa hành trình học tập.';
     $('idleSanctuary').dataset.scene = scene.effect;
     renderIdleParticles(scene.effect);
     const finish = () => {
@@ -2494,11 +2581,9 @@
     const shell = document.querySelector('.shell');
     if (shell && 'inert' in shell) shell.inert = true;
     showIdleScene(Math.floor(Math.random()*IDLE_SCENES.length));
+    $('idleEnterBtn')?.focus({preventScroll:true});
     idleRotateTimer = window.setInterval(() => {
-      if (!canStartIdleSanctuary()) {
-        stopIdleSanctuary();
-        return;
-      }
+      if (!idleIsActive || document.hidden) return;
       showIdleScene(idleSceneIndex+1);
     },IDLE_SCENE_INTERVAL_MS);
   }
@@ -2528,26 +2613,32 @@
     idleTimer = window.setTimeout(startIdleSanctuary,IDLE_DELAY_MS);
   }
 
-  function handleIdleActivity(event) {
-    if (idleIsActive) {
-      if (event.cancelable && event.type !== 'pointermove') event.preventDefault();
-      event.stopPropagation();
-      event.stopImmediatePropagation();
-      stopIdleSanctuary();
-    }
+  function enterStudyView() {
+    if (!idleIsActive) return;
+    stopIdleSanctuary();
+    showView('home');
+    scheduleIdleSanctuary();
+  }
+
+  $('idleEnterBtn').addEventListener('click',enterStudyView);
+
+  function handleIdleActivity() {
+    if (idleIsActive) return;
     scheduleIdleSanctuary();
   }
 
   ['pointerdown','pointermove','keydown','wheel','touchstart'].forEach(type => {
-    window.addEventListener(type,handleIdleActivity,{capture:true,passive:false});
+    window.addEventListener(type,handleIdleActivity,{capture:true,passive:true});
   });
   document.addEventListener('visibilitychange',() => {
-    if (document.hidden) stopIdleSanctuary();
-    else scheduleIdleSanctuary();
+    if (!document.hidden && !idleIsActive) scheduleIdleSanctuary();
   });
-  window.addEventListener('blur',stopIdleSanctuary);
-  window.addEventListener('focus',scheduleIdleSanctuary);
-  scheduleIdleSanctuary();
+  window.addEventListener('focus',() => {
+    if (!idleIsActive) scheduleIdleSanctuary();
+  });
+  // The welcome lobby is the default start screen. The 60-second timer starts
+  // only after the learner presses "Vào học".
+  startIdleSanctuary();
 
 
   // Thời khóa biểu được chép theo đúng ảnh người dùng cung cấp.
