@@ -1039,7 +1039,7 @@
   }
 
 
-  /* v1.0.22 — immersive idle study worlds */
+  /* v1.0.23 — immersive idle study worlds */
   .idle-sanctuary[hidden]{display:none!important}
   .idle-sanctuary{
     position:fixed;inset:0;z-index:9997;display:grid;place-items:center;overflow:hidden;
@@ -1171,7 +1171,7 @@
   }
 
 
-  /* v1.0.22 — cinematic welcome lobby, scenery-first world cards */
+  /* v1.0.23 — cinematic welcome lobby, scenery-first world cards */
   body.idle-sanctuary-open .shell{visibility:hidden!important}
   .idle-hud{display:flex;flex-direction:column;align-items:center;gap:0}
   .idle-scene-caption{max-width:780px;text-shadow:0 5px 34px rgba(0,0,0,.72)}
@@ -1264,6 +1264,50 @@
     .fx-rain-water{animation:none!important}
   }
 
+
+  /* v1.0.23 — sharper landscape photography and rest control */
+  .idle-scene-media{background:#071126}
+  .idle-scene-media img{
+    filter:none!important;
+    image-rendering:auto;
+    animation:idleCameraDrift 32s ease-in-out infinite alternate;
+  }
+  @keyframes idleCameraDrift{
+    0%{transform:scale(1.005) translate3d(0,0,0)}
+    100%{transform:scale(1.055) translate3d(-.45%,-.25%,0)}
+  }
+  .idle-vignette{
+    background:linear-gradient(180deg,rgba(3,8,20,.04) 0%,rgba(3,8,20,.02) 42%,rgba(3,8,20,.2) 100%);
+  }
+  .idle-hud{filter:drop-shadow(0 2px 16px rgba(0,0,0,.28))}
+  .idle-scene-caption{text-shadow:0 3px 20px rgba(0,0,0,.5)}
+  .idle-scene-subtitle{text-shadow:0 2px 12px rgba(0,0,0,.62)}
+  .topbar-actions{display:flex;align-items:center;gap:10px}
+  .rest-mode-button{
+    display:inline-flex;align-items:center;justify-content:center;gap:7px;
+    padding:9px 15px;border:1px solid rgba(164,189,235,.32);border-radius:999px;
+    background:linear-gradient(135deg,rgba(31,47,76,.9),rgba(50,49,85,.9));
+    color:#f4f7ff;font-size:12px;font-weight:900;letter-spacing:.025em;
+    cursor:pointer;box-shadow:0 7px 20px rgba(0,0,0,.18);
+    transition:transform .18s ease,filter .18s ease,box-shadow .18s ease;
+  }
+  .rest-mode-button:hover{transform:translateY(-2px);filter:brightness(1.14);box-shadow:0 10px 24px rgba(0,0,0,.24)}
+  .rest-mode-button:active{transform:translateY(0) scale(.97)}
+  .rest-mode-button:focus-visible{outline:2px solid #d5e8ff;outline-offset:3px}
+  .rest-mode-button .rest-icon{font-size:16px;line-height:1}
+  .checkin-fx.fx-rain .fx-scene-image{filter:saturate(1.05) contrast(1.08) brightness(.9)!important}
+  .checkin-fx.fx-rain:after{
+    background:linear-gradient(180deg,rgba(3,10,22,.04) 0%,rgba(3,10,22,.02) 52%,rgba(3,10,22,.38) 100%);
+  }
+  .checkin-fx.fx-rain .fx-rain-drop{opacity:.72;filter:drop-shadow(0 0 2px rgba(214,239,255,.5))}
+  .checkin-fx.fx-rain .fx-rain-ripple{border-color:rgba(223,242,255,.9)}
+  @media(max-width:760px){
+    .topbar{gap:10px;align-items:flex-start}
+    .topbar-actions{gap:0}
+    .rest-mode-button{padding:8px 10px;font-size:11px;white-space:nowrap}
+    .rest-mode-button .rest-icon{font-size:14px}
+  }
+
 </style>
 </head>
 <body>
@@ -1286,12 +1330,17 @@
 <div class="shell">
   <header class="topbar">
     <div class="brand"><span class="brandmark">✦</span><span>STUDY STREAK</span></div>
-    <div class="topnote">Học đều · Nghỉ hợp lý · Tiến bộ bền vững</div>
+    <div class="topbar-actions">
+      <div class="topnote">Học đều · Nghỉ hợp lý · Tiến bộ bền vững</div>
+      <button type="button" class="rest-mode-button" id="restModeBtn" aria-label="Nghỉ ngơi và trở về màn hình chào">
+        <span class="rest-icon" aria-hidden="true">☾</span><span>Nghỉ ngơi</span>
+      </button>
+    </div>
   </header>
 
   <div class="connection-banner">
     <span class="connection-state"><i class="connection-dot" id="networkDot"></i><span id="networkLabel">Đang kiểm tra kết nối…</span></span>
-    <span id="appVersionLabel">Study Streak Online · v1.0.22</span>
+    <span id="appVersionLabel">Study Streak Online · v1.0.23</span>
   </div>
   <div class="update-banner" id="updateBanner" role="status">
     <span>✨ Có phiên bản Study Streak mới. Dữ liệu học tập của bạn vẫn được giữ nguyên.</span>
@@ -1671,7 +1720,7 @@
   <div class="checkin-fx" id="checkinFx" aria-hidden="true"></div>
 
   <div class="schedule-toast" id="scheduleToast" role="alert" aria-live="assertive"><button type="button" id="closeScheduleToast" aria-label="Đóng">×</button><strong id="toastTitle">Đến giờ học rồi!</strong><span id="toastText"></span></div>
-  <footer class="footer"><span>Study Streak Online · v1.0.22 · PWA offline-first</span><span>Ảnh chụp có nguồn và giấy phép · <a href="./ASSET-CREDITS.html" target="_blank" rel="noopener">Nguồn ảnh</a></span><span>Streak và lịch lưu cục bộ; đồng bộ đám mây là tùy chọn.</span></footer>
+  <footer class="footer"><span>Study Streak Online · v1.0.23 · PWA offline-first</span><span>Ảnh chụp có nguồn và giấy phép · <a href="./ASSET-CREDITS.html" target="_blank" rel="noopener">Nguồn ảnh</a></span><span>Streak và lịch lưu cục bộ; đồng bộ đám mây là tùy chọn.</span></footer>
 </div>
 
 <script>
@@ -1681,7 +1730,7 @@
   const CLOUD_CONFIG_KEY = 'study-streak-cloud-config-v1';
   const CLOUD_SESSION_KEY = 'study-streak-cloud-session-v1';
   const CLOUD_LINKED_PREFIX = 'study-streak-cloud-linked-v1:';
-  const APP_VERSION = '1.0.22';
+  const APP_VERSION = '1.0.23';
   let cloudSession = null;
   let cloudConfig = null;
   let cloudReady = false;
@@ -1733,15 +1782,15 @@
     butterfly:'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Butterfly_on_flower_macro.jpg/960px-Butterfly_on_flower_macro.jpg',
     tiger:'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Siberian_Tiger_enjoying_snow_64.jpg/1280px-Siberian_Tiger_enjoying_snow_64.jpg',
     bird:'https://images.unsplash.com/photo-1557401622-cfc0aa5d146c?auto=format&fit=crop&fm=jpg&ixid=NHwxMjA3fDA%3D&ixlib=rb-4.1.0&q=80&w=1800',
-    city:'https://images.pexels.com/photos/1883177/pexels-photo-1883177.jpeg?auto=compress&dpr=1&h=750&w=1260',
-    futureCity:'https://images.pexels.com/photos/33175694/pexels-photo-33175694/free-photo-of-futuristic-skyline-of-illuminated-city-at-night.jpeg?auto=compress&dpr=1&h=750&w=1260',
-    rain:'https://images.pexels.com/photos/28058374/pexels-photo-28058374/free-photo-of-a-view-of-a-lake-through-a-window-with-rain-drops.jpeg?auto=compress&dpr=1&h=750&w=1260',
+    city:'https://wallpaperbat.com/img/61413238-cyberpunk-neon-city-2077-game-car-hd.jpg',
+    futureCity:'https://assets.production.jabali.ai/d1ce6d54-40d1-4f1e-b511-4c91cc090ac7/12e75be8-b8cb-435f-a069-0c61c7912760',
+    rain:'https://scitechdaily.com/images/Stormy-Rain-Lake.jpg',
     volcano:'https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/media/images/P1080248.JPG',
     rocket:'https://live.staticflickr.com/65535/52503608660_599d100890_b.jpg',
-    galaxy:'https://science.nasa.gov/wp-content/uploads/2023/06/spiral-galaxy-jpg.webp',
-    nightLake:'https://images.pexels.com/photos/5195917/pexels-photo-5195917.jpeg?auto=compress&dpr=1&h=750&w=1260',
-    starLake:'https://images.pexels.com/photos/114251/pexels-photo-114251.jpeg?auto=compress&dpr=1&h=750&w=1260',
-    blossom:'https://images.pexels.com/photos/28120254/pexels-photo-28120254/free-photo-of-sakura.jpeg?auto=compress&cs=tinysrgb&dpr=1&h=750&w=1260',
+    galaxy:'https://wallpapercrafter.com/desktop1/538727-nature-landscape-starry-night-Milky-Way-lake-reflection.jpg',
+    nightLake:'https://images.pexels.com/photos/14068837/pexels-photo-14068837.jpeg?auto=compress&cs=tinysrgb&w=2400',
+    starLake:'https://alphauniverseglobal.media.zestyio.com/Alpha-Universe-First-Shots-Nate-Luebbe-DSC6162.jpg',
+    blossom:'https://images.pexels.com/photos/31486428/pexels-photo-31486428.jpeg?auto=compress&cs=tinysrgb&w=2560',
     bamboo:'https://images.pexels.com/photos/38944340/pexels-photo-38944340/free-photo-of-serene-bamboo-forest-with-sunlight-filtering-through.jpeg?auto=compress&dpr=1&h=750&w=1260',
     rainbow:'https://images.unsplash.com/photo-1747985323857-5c1c16b2ac47?auto=format&fit=crop&fm=jpg&ixid=M3wxMjA3fDB8MHxwaG90by1yZWxhdGVkfDE4fHx8ZW58MHx8fHx8&ixlib=rb-4.1.0&q=80&w=1800',
     mountain:'https://images.unsplash.com/photo-1598100931785-34ea74d5ee4a?auto=format&fit=crop&fm=jpg&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&ixlib=rb-4.1.0&q=80&w=1800',
@@ -2457,14 +2506,14 @@
 
   // Màn hình thư giãn chỉ xuất hiện khi đang ở Tổng quan và không có tương tác 60 giây.
   const IDLE_SCENES = [
-    {title:'Một mình giữa thành phố tương lai',subtitle:'Ngồi lặng trên sân thượng, ngắm thành phố rực sáng phía xa.',src:PHOTO_ART.city,fallback:PHOTO_ART.futureCity,effect:'city'},
-    {title:'Vườn sakura bên hồ',subtitle:'Cánh hoa khẽ trôi trên mặt nước, ánh chiều phủ lên cây cầu nhỏ.',src:PHOTO_ART.blossom,fallback:'./assets/checkin/anime-sky-world.svg',effect:'petals'},
-    {title:'Mưa rơi bên khung cửa',subtitle:'Nhìn những hạt mưa chạm vào mặt hồ trong một buổi chiều yên tĩnh.',src:PHOTO_ART.rain,fallback:PHOTO_ART.nightLake,effect:'rain'},
-    {title:'Dải Ngân Hà trên mặt hồ',subtitle:'Bầu trời sao rộng lớn phản chiếu trong làn nước tĩnh lặng.',src:PHOTO_ART.starLake,fallback:PHOTO_ART.galaxy,effect:'cosmos'},
-    {title:'Thành phố ánh sáng',subtitle:'Những tòa tháp hiện đại vươn lên giữa biển ánh đèn đêm.',src:PHOTO_ART.futureCity,fallback:PHOTO_ART.city,effect:'city'},
+    {title:'Thành phố neon nhìn từ sân thượng',subtitle:'Ngắm những tòa tháp tương lai và đường chân trời rực sáng.',src:PHOTO_ART.city,fallback:PHOTO_ART.futureCity,effect:'city'},
+    {title:'Vườn sakura bên hồ lúc hoàng hôn',subtitle:'Cầu gỗ, mặt hồ phản chiếu và cánh hoa hồng bay nhẹ.',src:PHOTO_ART.blossom,fallback:'./assets/checkin/anime-sky-world.svg',effect:'petals'},
+    {title:'Mưa rơi trên mặt hồ tĩnh lặng',subtitle:'Những vòng gợn lan trên mặt nước dưới màn mưa dịu.',src:PHOTO_ART.rain,fallback:PHOTO_ART.nightLake,effect:'rain'},
+    {title:'Dải Ngân Hà phản chiếu trên hồ núi',subtitle:'Bầu trời sao rõ nét và dãy núi soi bóng xuống làn nước.',src:PHOTO_ART.starLake,fallback:PHOTO_ART.galaxy,effect:'cosmos'},
+    {title:'Đô thị tương lai ánh xanh',subtitle:'Những tòa tháp hiện đại nối dài đến tận chân trời.',src:PHOTO_ART.futureCity,fallback:PHOTO_ART.city,effect:'city'},
     {title:'Biển mây lúc bình minh',subtitle:'Ánh nắng đầu ngày len qua những tầng mây trên đỉnh núi.',src:PHOTO_ART.sunrise,fallback:'./assets/checkin/anime-sky-world.svg',effect:'mist'},
     {title:'Lối nhỏ trong rừng tre',subtitle:'Ánh nắng lọt qua tán lá, mọi thứ chậm lại và dịu hơn.',src:PHOTO_ART.bamboo,fallback:'./assets/checkin/blossom-wind.svg',effect:'fireflies'},
-    {title:'Đêm sao cô độc',subtitle:'Một khoảng trời rộng mở, chỉ còn tiếng gió và ánh sao.',src:PHOTO_ART.nightLake,fallback:'./assets/checkin/galaxy-dream.svg',effect:'cosmos'},
+    {title:'Mặt hồ xanh dưới trời đêm',subtitle:'Ánh đèn xa phản chiếu trên mặt hồ phẳng lặng.',src:PHOTO_ART.nightLake,fallback:PHOTO_ART.starLake,effect:'mist'},
     {title:'Bầu trời anime giữa biển mây',subtitle:'Một góc nhìn nhỏ bé trước thế giới rộng lớn và thơ mộng.',src:PHOTO_ART.anime,fallback:'./assets/checkin/cute-moon-garden.svg',effect:'dream'},
     {title:'Bờ biển lúc hoàng hôn',subtitle:'Sóng nhẹ chạm bờ dưới bầu trời tím xanh.',src:PHOTO_ART.ocean,fallback:PHOTO_ART.rainbow,effect:'mist'},
     {title:'Khoảng lặng bên hồ',subtitle:'Mặt hồ phẳng lặng, sương mỏng và rừng cây phía xa.',src:PHOTO_ART.mountain,fallback:PHOTO_ART.nightLake,effect:'mist'}
@@ -2612,6 +2661,13 @@
     if (idleIsActive || !canStartIdleSanctuary()) return;
     idleTimer = window.setTimeout(startIdleSanctuary,IDLE_DELAY_MS);
   }
+
+  function openRestLobby() {
+    stopIdleSanctuary();
+    startIdleSanctuary();
+  }
+
+  $('restModeBtn').addEventListener('click',openRestLobby);
 
   function enterStudyView() {
     if (!idleIsActive) return;
