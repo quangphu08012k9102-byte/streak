@@ -353,7 +353,9 @@
   @media(prefers-reduced-motion:reduce){.daily-art-icon,.daily-art:before,.daily-art-orbit,.daily-art-motif,.daily-art-spark,.badge-flame,.badge-orbit-dot{animation:none!important}}
 
   /* v1.0.5 — mỗi lần điểm danh là một màn ăn mừng ngẫu nhiên */
-  .celebration-card{z-index:2}
+  .celebration-card{z-index:2;background:radial-gradient(ellipse at 50% 18%,var(--theme-c,#8d431d) 0,#3b2930 47%,#201b26 100%);border-color:var(--theme-b,rgba(255,236,197,.9));box-shadow:0 28px 100px rgba(0,0,0,.48),0 0 70px var(--theme-glow,rgba(255,137,49,.2))}
+  .celebration-ring{background:conic-gradient(from 0deg,var(--theme-b,#fff0a8),var(--theme-a,#ff9b32),#fff3bd,var(--theme-c,#e95b24),var(--theme-b,#ffd36d));box-shadow:0 0 18px var(--theme-b,#ffb34f),0 0 48px var(--theme-glow,rgba(255,124,39,.68)),inset 0 0 14px rgba(255,255,255,.72)}
+  .celebration-core{background:radial-gradient(circle at 50% 24%,#fff7d9,var(--theme-b,#ffd17d) 62%,var(--theme-a,#ed862f) 100%);color:var(--theme-ink,#8c3b13)}
   .celebration-effect-label{margin:2px auto 8px;font-size:11px;font-weight:1000;letter-spacing:.18em;color:#ffd58e;text-transform:uppercase;text-shadow:0 0 16px rgba(255,157,58,.5)}
   .checkin-fx{position:fixed;inset:0;z-index:10001;overflow:hidden;pointer-events:none;visibility:hidden;isolation:isolate}
   .checkin-fx.active{visibility:visible}
@@ -430,7 +432,7 @@
 
   <div class="connection-banner">
     <span class="connection-state"><i class="connection-dot" id="networkDot"></i><span id="networkLabel">Đang kiểm tra kết nối…</span></span>
-    <span id="appVersionLabel">Study Streak Online · v1.0.6</span>
+    <span id="appVersionLabel">Study Streak Online · v1.0.7</span>
   </div>
   <div class="update-banner" id="updateBanner" role="status">
     <span>✨ Có phiên bản Study Streak mới. Dữ liệu học tập của bạn vẫn được giữ nguyên.</span>
@@ -749,7 +751,7 @@
   <div class="checkin-fx" id="checkinFx" aria-hidden="true"></div>
 
   <div class="schedule-toast" id="scheduleToast" role="alert" aria-live="assertive"><button type="button" id="closeScheduleToast" aria-label="Đóng">×</button><strong id="toastTitle">Đến giờ học rồi!</strong><span id="toastText"></span></div>
-  <footer class="footer"><span>Study Streak Online · v1.0.6 · PWA offline-first</span><span>Streak và lịch lưu cục bộ; đồng bộ đám mây là tùy chọn.</span></footer>
+  <footer class="footer"><span>Study Streak Online · v1.0.7 · PWA offline-first</span><span>Streak và lịch lưu cục bộ; đồng bộ đám mây là tùy chọn.</span></footer>
 </div>
 
 <script>
@@ -759,7 +761,7 @@
   const CLOUD_CONFIG_KEY = 'study-streak-cloud-config-v1';
   const CLOUD_SESSION_KEY = 'study-streak-cloud-session-v1';
   const CLOUD_LINKED_PREFIX = 'study-streak-cloud-linked-v1:';
-  const APP_VERSION = '1.0.6';
+  const APP_VERSION = '1.0.7';
   let cloudSession = null;
   let cloudConfig = null;
   let cloudReady = false;
@@ -794,7 +796,18 @@
     {id:'mountain',name:'Ngày Núi Cao',short:'NGÀY NÚI CAO',title:'TỪNG BƯỚC CHINH PHỤC ĐỈNH CAO',icon:'🏔️',motif:'△',a:'#81a9ad',b:'#e5f0e7',c:'#63849b',ink:'#46656e',wash:'#eef6f2',soft:'#d4e6df',glow:'rgba(120,170,167,.3)',border:'rgba(110,151,151,.35)',shadow:'rgba(88,132,139,.28)'},
     {id:'bamboo',name:'Ngày Tre Xanh',short:'NGÀY TRE XANH',title:'DẺO DAI MÀ KHÔNG GỤC NGÃ',icon:'🎋',motif:'❧',a:'#7cba78',b:'#e3f3bc',c:'#469d83',ink:'#416d45',wash:'#f0f8e7',soft:'#dceebc',glow:'rgba(117,185,113,.3)',border:'rgba(116,174,104,.35)',shadow:'rgba(85,151,92,.28)'},
     {id:'rainbow',name:'Ngày Cầu Vồng',short:'NGÀY CẦU VỒNG',title:'SAU MƯA TRỜI LẠI SÁNG',icon:'🌈',motif:'✦',a:'#e99a71',b:'#fae2a0',c:'#9e8bd5',ink:'#80536c',wash:'#fff2ed',soft:'#f7dfce',glow:'rgba(224,150,153,.3)',border:'rgba(219,147,142,.36)',shadow:'rgba(199,119,129,.3)'},
-    {id:'sunrise',name:'Ngày Bình Minh',short:'NGÀY BÌNH MINH',title:'BẮT ĐẦU LẠI VỚI NĂNG LƯỢNG MỚI',icon:'🌅',motif:'☼',a:'#ed9a57',b:'#ffe3a9',c:'#e77d78',ink:'#945331',wash:'#fff2e4',soft:'#ffdfba',glow:'rgba(241,157,91,.32)',border:'rgba(229,145,82,.36)',shadow:'rgba(219,125,67,.3)'}
+    {id:'sunrise',name:'Ngày Bình Minh',short:'NGÀY BÌNH MINH',title:'BẮT ĐẦU LẠI VỚI NĂNG LƯỢNG MỚI',icon:'🌅',motif:'☼',a:'#ed9a57',b:'#ffe3a9',c:'#e77d78',ink:'#945331',wash:'#fff2e4',soft:'#ffdfba',glow:'rgba(241,157,91,.32)',border:'rgba(229,145,82,.36)',shadow:'rgba(219,125,67,.3)'},
+    {id:'owl',name:'Ngày Cú Mèo',short:'NGÀY CÚ MÈO',title:'QUAN SÁT SÂU, HIỂU ĐIỀU CỐT LÕI',icon:'🦉',motif:'◉',a:'#9d91c7',b:'#ece5ff',c:'#6b7aa9',ink:'#514a7b',wash:'#f2efff',soft:'#dcd5f4',glow:'rgba(150,136,203,.3)',border:'rgba(143,128,193,.34)',shadow:'rgba(120,103,174,.28)'},
+    {id:'fox',name:'Ngày Cáo',short:'NGÀY CÁO',title:'LINH HOẠT TÌM LỐI GIẢI',icon:'🦊',motif:'✧',a:'#ef9653',b:'#ffe0aa',c:'#d56a54',ink:'#914b2c',wash:'#fff1e4',soft:'#ffd9b6',glow:'rgba(232,144,76,.3)',border:'rgba(222,131,70,.35)',shadow:'rgba(207,115,58,.28)'},
+    {id:'wolf',name:'Ngày Sói',short:'NGÀY SÓI',title:'KIÊN ĐỊNH VỚI MỤC TIÊU',icon:'🐺',motif:'☾',a:'#8295b1',b:'#e1e8f4',c:'#546a91',ink:'#465a78',wash:'#eff4fb',soft:'#d4dfef',glow:'rgba(127,151,185,.3)',border:'rgba(112,137,173,.36)',shadow:'rgba(87,112,152,.28)'},
+    {id:'eagle',name:'Ngày Đại Bàng',short:'NGÀY ĐẠI BÀNG',title:'NHÌN XA HƠN, NGHĨ SÂU HƠN',icon:'🦅',motif:'⌁',a:'#b58c55',b:'#f4dfa9',c:'#6c93ad',ink:'#71552e',wash:'#faf3e5',soft:'#ecdbb7',glow:'rgba(185,148,87,.3)',border:'rgba(174,135,75,.34)',shadow:'rgba(153,112,55,.28)'},
+    {id:'panda',name:'Ngày Gấu Trúc',short:'NGÀY GẤU TRÚC',title:'BỀN BỈ THEO CÁCH RIÊNG',icon:'🐼',motif:'✿',a:'#8eb8a4',b:'#e0f2df',c:'#7895b2',ink:'#4c7060',wash:'#eff8f0',soft:'#d8ecdf',glow:'rgba(132,181,156,.3)',border:'rgba(117,163,140,.34)',shadow:'rgba(89,141,120,.28)'},
+    {id:'turtle',name:'Ngày Rùa',short:'NGÀY RÙA',title:'CHẬM MÀ CHẮC, BỀN MÀ XA',icon:'🐢',motif:'◌',a:'#78ad80',b:'#dbefb9',c:'#4d927e',ink:'#3d694b',wash:'#eff8e6',soft:'#d7e9bc',glow:'rgba(119,174,125,.3)',border:'rgba(105,159,110,.36)',shadow:'rgba(76,139,92,.28)'},
+    {id:'horse',name:'Ngày Tuấn Mã',short:'NGÀY TUẤN MÃ',title:'GIỮ NHỊP VÀ TIẾN VỀ PHÍA TRƯỚC',icon:'🐎',motif:'✦',a:'#c38a59',b:'#f4d6a4',c:'#a65d43',ink:'#78492e',wash:'#fbf0e3',soft:'#efd2b2',glow:'rgba(194,137,87,.3)',border:'rgba(179,120,67,.36)',shadow:'rgba(161,99,56,.28)'},
+    {id:'elephant',name:'Ngày Voi',short:'NGÀY VOI',title:'SỨC MẠNH CỦA SỰ ĐIỀM TĨNH',icon:'🐘',motif:'❋',a:'#8cabb9',b:'#e3f0f4',c:'#728baf',ink:'#4f6878',wash:'#eff7fa',soft:'#d8e8ef',glow:'rgba(137,177,193,.3)',border:'rgba(121,159,176,.35)',shadow:'rgba(93,137,158,.28)'},
+    {id:'volcano',name:'Ngày Núi Lửa',short:'NGÀY NÚI LỬA',title:'NĂNG LƯỢNG TÍCH LŨY THÀNH BỨT PHÁ',icon:'🌋',motif:'♨',a:'#dd6945',b:'#ffcf80',c:'#9f4550',ink:'#873d32',wash:'#fff0e7',soft:'#f7c7a1',glow:'rgba(229,105,64,.32)',border:'rgba(205,91,58,.36)',shadow:'rgba(189,75,54,.3)'},
+    {id:'desert',name:'Ngày Sa Mạc',short:'NGÀY SA MẠC',title:'TÌM RA ỐC ĐẢO TRI THỨC',icon:'🏜️',motif:'☼',a:'#d6a25d',b:'#f8e3ad',c:'#b97851',ink:'#805b35',wash:'#fbf3e3',soft:'#efddb5',glow:'rgba(215,163,89,.3)',border:'rgba(202,146,72,.36)',shadow:'rgba(184,126,54,.28)'},
+    {id:'coral',name:'Ngày San Hô',short:'NGÀY SAN HÔ',title:'RỰC RỠ TỪ NHỮNG ĐIỀU NHỎ',icon:'🪸',motif:'✿',a:'#e78d79',b:'#ffe0c7',c:'#59a9af',ink:'#995b4f',wash:'#fff1ed',soft:'#f7d6cd',glow:'rgba(229,137,122,.3)',border:'rgba(217,124,107,.35)',shadow:'rgba(199,104,91,.28)'}
   ];
   const DAILY_WISDOM = [
     {text:'Có công mài sắt, có ngày nên kim.',source:'Tục ngữ Việt Nam'},
