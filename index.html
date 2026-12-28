@@ -1612,6 +1612,15 @@
   let currentTopicChallenge = null;
   let selectedTopicChallenge = null;
   let lastTopicChallengeId = '';
+  const recentChallengeIds = [];
+  function pickFreshChallenge(pool) {
+    if(!pool.length)return null;
+    const fresh=pool.filter(q=>!recentChallengeIds.includes(q.id));
+    const chosen=pick(fresh.length?fresh:pool);
+    recentChallengeIds.push(chosen.id);
+    if(recentChallengeIds.length>6)recentChallengeIds.shift();
+    return chosen;
+  }
   const challengeDomainNames = {
     algebra:'Đại số & phương trình',
     geometry:'Hình học phẳng & không gian',
@@ -1629,7 +1638,7 @@
   function drawTopicChallenge() {
     const pool=getTopicChallengePool();
     if(!pool.length) return;
-    const q=pickDifferent(pool,lastTopicChallengeId);
+    const q=pickFreshChallenge(pool);
     currentTopicChallenge=q;
     lastTopicChallengeId=q.id;
     selectedTopicChallenge=null;
@@ -1720,10 +1729,23 @@
     $('randomQuestionArea').classList.remove('hidden');
     makeQuestionUI(q,'random');
     $('randomFeedback').className='feedback';
-    const btn=document.createElement('button');btn.className='btn btn-plain';btn.textContent='Kiểm tra đáp án';btn.type='button';
+    $('randomQuestionArea').querySelectorAll('.random-challenge-hint,.random-challenge-hint-toggle,.check-random').forEach(el=>el.remove());
+    if(q.type==='challenge'){
+      const hintToggle=document.createElement('button');
+      hintToggle.type='button';hintToggle.className='btn btn-plain random-challenge-hint-toggle';
+      hintToggle.textContent='💡 Mở gợi ý';
+      const hint=document.createElement('div');hint.className='challenge-hint random-challenge-hint hidden';
+      hint.textContent='💡 Gợi ý: '+q.hint;
+      hintToggle.addEventListener('click',()=>{
+        const opening=hint.classList.contains('hidden');
+        hint.classList.toggle('hidden',!opening);
+        hintToggle.textContent=opening?'Ẩn gợi ý':'💡 Mở gợi ý';
+      });
+      $('randomQuestionArea').append(hintToggle,hint);
+    }
+    const btn=document.createElement('button');btn.className='btn btn-plain check-random';btn.textContent='Kiểm tra đáp án';btn.type='button';
     btn.addEventListener('click',()=>checkQuestion(q,'random'));
-    const old=$('randomQuestionArea').querySelector('.check-random'); if(old) old.remove();
-    btn.classList.add('check-random');$('randomQuestionArea').append(btn);
+    $('randomQuestionArea').append(btn);
   }
   function getStudyQuestion() {
     const t=topicData();
@@ -1746,7 +1768,7 @@
       item={kind:'question',data:pickDifferent(pool.length?pool:fallback,lastRandomKey)};
     } else if(type==='brain') {
       const pool=questionBank.filter(q=>q.type==='challenge');
-      item={kind:'question',data:pickDifferent(pool,lastRandomKey)};
+      item={kind:'question',data:pickFreshChallenge(pool)};
     } else {
       const bucket=pick(['rest','life','study','brain']);
       return getRandomItem(bucket);
