@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420">
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#18264d"/><stop offset=".55" stop-color="#694d86"/><stop offset="1" stop-color="#ec9b72"/></linearGradient>
+ <linearGradient id="scale" x2="0" y2="1"><stop stop-color="#fff0a4"/><stop offset=".45" stop-color="#e98b4a"/><stop offset="1" stop-color="#9f3c51"/></linearGradient>
+ <filter id="aura"><feGaussianBlur stdDeviation="15"/></filter>
+</defs>
+<style>
+@keyframes undulate{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-15px) rotate(2deg)}}
+@keyframes whisk{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(12deg)}}
+@keyframes flame{0%,100%{opacity:.65;transform:scale(.85)}50%{opacity:1;transform:scale(1.2)}}
+@keyframes cloud{0%{transform:translateX(-100px)}100%{transform:translateX(120px)}}
+.body{animation:undulate 3.8s ease-in-out infinite}.whisk{transform-origin:440px 183px;animation:whisk 2s ease-in-out infinite}
+</style>
+<rect width="600" height="420" rx="38" fill="url(#sky)"/>
+<circle cx="300" cy="210" r="180" fill="#ffb86f" opacity=".12" filter="url(#aura)"/>
+<g fill="#f7c8ba" opacity=".15"><path d="M-20 120q30-35 70-8 35-50 82-9 28 0 34 35H-20Z"/><path d="M390 90q27-32 62-8 28-43 69-8 26 0 30 32H390Z"/></g>
+<path d="M0 350Q130 300 260 350T600 340V420H0Z" fill="#253451"/>
+<g class="body">
+ <path d="M111 214 C170 105 245 322 316 211 S423 107 451 180" fill="none" stroke="#733b53" stroke-width="53" stroke-linecap="round"/>
+ <path d="M111 210 C170 101 245 318 316 207 S423 103 451 176" fill="none" stroke="url(#scale)" stroke-width="40" stroke-linecap="round"/>
+ <path d="M123 199q24-20 46 5m23 32q28-18 49 7m23 20q24-18 45 4m22-33q25-20 46 1m20-39q23-20 44 0" fill="none" stroke="#fff0b7" stroke-opacity=".52" stroke-width="5"/>
+ <path d="M421 165q25-35 66-16l38 30-27 29-62-8Z" fill="#dd804a" stroke="#ffe0a0" stroke-width="4"/>
+ <path d="M449 156l-4-32 27 23m31-1 22-23-5 39" fill="#f7b36d" stroke="#ffe3a4" stroke-width="4"/>
+ <circle cx="481" cy="170" r="5" fill="#fff8d0"/><circle cx="482" cy="170" r="2.5" fill="#4b3046"/>
+ <path d="M506 191q26 4 40-8" stroke="#f8e6b5" stroke-width="4" fill="none" class="whisk"/>
+ <path d="M455 221q-23 25-50 29" fill="none" stroke="#ffe2a1" stroke-width="7" stroke-linecap="round"/>
+ <path d="M408 250q-25 7-36 28" stroke="#e87645" stroke-width="8" fill="none" stroke-linecap="round"/>
+</g>
+<g fill="#ffe7a4"><circle cx="105" cy="80" r="3"/><circle cx="530" cy="280" r="2"/><circle cx="240" cy="90" r="2"/></g>
+<g fill="#ffb469" class="whisk"><path d="M65 170q25-25 55 0q-30 24-55 0Z"/><path d="M530 90q18-17 36 0q-18 18-36 0Z"/></g>
+</svg>
