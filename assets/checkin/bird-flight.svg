@@ -11,7 +11,7 @@
 .wing{transform-origin:300px 190px;animation:flap .75s ease-in-out infinite}
 .bird{animation:glide 4s ease-in-out infinite}
 .cloud{animation:cloud 18s linear infinite}.cloud2{animation:cloud 24s linear -9s infinite}
-</style>
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}</style>
 <rect width="600" height="420" rx="38" fill="url(#sky)"/>
 <circle cx="470" cy="82" r="54" fill="#fff5d3" opacity=".7"/>
 <g fill="#fff" opacity=".62" class="cloud"><path d="M-80 142q20-30 56-16 18-42 66-23 23 4 27 34 35 0 39 30H-80Z"/></g>
