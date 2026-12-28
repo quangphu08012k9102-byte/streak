@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420">
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#6d93c9"/><stop offset=".47" stop-color="#d5c4da"/><stop offset=".78" stop-color="#f7c4b0"/><stop offset="1" stop-color="#f8dfb7"/></linearGradient>
+ <linearGradient id="cliff" x2="0" y2="1"><stop stop-color="#61707f"/><stop offset="1" stop-color="#293847"/></linearGradient>
+ <filter id="soft"><feGaussianBlur stdDeviation="14"/></filter>
+</defs>
+<style>
+@keyframes clouds{0%{transform:translateX(-65px)}100%{transform:translateX(75px)}}
+@keyframes hair{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(4deg)}}
+@keyframes glow{0%,100%{opacity:.45}50%{opacity:.85}}
+.cloud{animation:clouds 24s ease-in-out infinite alternate}.cloud2{animation:clouds 32s ease-in-out -12s infinite alternate}
+.hair{transform-origin:302px 272px;animation:hair 4s ease-in-out infinite}.sun{animation:glow 5s ease-in-out infinite}
+</style>
+<rect width="600" height="420" rx="38" fill="url(#sky)"/>
+<circle class="sun" cx="430" cy="138" r="86" fill="#fff0d0" opacity=".55" filter="url(#soft)"/>
+<circle cx="430" cy="138" r="48" fill="#fff0d0" opacity=".8"/>
+<g fill="#fff" opacity=".68" class="cloud"><path d="M-60 155q26-44 80-19 30-57 91-25 40 2 46 44 47-3 57 35H-60Z"/><path d="M320 225q25-42 77-19 27-52 86-23 34 1 41 41 45-2 54 33H320Z"/></g>
+<g fill="#fff" opacity=".5" class="cloud cloud2"><path d="M120 94q22-34 64-14 26-44 73-18 31 0 37 34 35-1 42 27H120Z"/></g>
+<path d="M0 345L95 302 177 326 257 277 336 310 430 260 600 313V420H0Z" fill="#8999a7" opacity=".48"/>
+<path d="M0 390L108 338 190 376 270 310 360 362 456 307 600 352V420H0Z" fill="url(#cliff)"/>
+<g>
+ <path d="M280 313q-6-43 6-62l18-2q12 24 9 64l27 32h-90Z" fill="#34445b"/>
+ <path d="M281 263q-7-21 4-32 19-13 31 4l-1 28Z" fill="#26364c"/>
+ <path class="hair" d="M280 244q-18-15-4-29 25-22 47 3l-4 25-9-10-3 17-7-14-8 13-4-14Z" fill="#24344d"/>
+ <path d="M277 277l-35 52 31 8 20-39 28 40 25-8-37-55Z" fill="#d8a8a6" opacity=".9"/>
+ <path d="M292 270l-7 44M307 270l7 44" stroke="#f0c8bd" stroke-width="5"/>
+</g>
+<g fill="#fff5dc"><circle cx="90" cy="88" r="2"/><circle cx="540" cy="60" r="2"/><circle cx="190" cy="185" r="2"/></g>
+</svg>
