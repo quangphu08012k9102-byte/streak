@@ -10,7 +10,7 @@
 @keyframes twinkle{0%,100%{opacity:.2;transform:scale(.7)}50%{opacity:1;transform:scale(1.45)}}
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
 .neb{animation:float 7s ease-in-out infinite}.galaxy{transform-origin:300px 205px;animation:rotate 38s linear infinite}.star{transform-box:fill-box;transform-origin:center;animation:twinkle 2s ease-in-out infinite}
-</style>
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}</style>
 <rect width="600" height="420" rx="38" fill="url(#sky)"/>
 <ellipse cx="300" cy="205" rx="245" ry="155" fill="url(#nebula)" filter="url(#blur)" class="neb"/>
 <g class="galaxy" fill="none" stroke="url(#ring)" stroke-linecap="round">
