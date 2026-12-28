@@ -79,12 +79,12 @@
   .celebration-ring{position:relative;width:218px;height:218px;padding:10px;border-radius:50%;background:conic-gradient(from 0deg,#fff0a8,#ff9b32,#fff3bd,#e95b24,#ffd36d,#fff0a8);box-shadow:0 0 18px #ffb34f,0 0 48px rgba(255,124,39,.68),inset 0 0 14px rgba(255,255,255,.72);animation:celebrateRingSpin 7s linear infinite,celebrateRingPulse 1.7s ease-in-out infinite}
   .celebration-ring:before{content:"";position:absolute;inset:-10px;border:2px solid rgba(255,210,120,.4);border-radius:50%;animation:celebrateHalo 3.5s ease-out infinite}
   .celebration-core{position:relative;width:100%;height:100%;border-radius:50%;border:5px solid #fff5d8;background:radial-gradient(circle at 50% 24%,#fff7d9,#ffd17d 62%,#ed862f 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#8c3b13;box-shadow:inset 0 0 30px rgba(174,78,18,.18),inset 0 0 0 3px rgba(170,81,24,.14)}
-  .celebration-art-stage{position:relative;width:164px;height:104px;margin-bottom:7px;display:grid;place-items:center;isolation:isolate}
+  .celebration-art-stage{position:relative;width:150px;height:88px;margin-bottom:6px;display:grid;place-items:center;isolation:isolate}
   .celebration-flame{font-size:43px;line-height:1;filter:drop-shadow(0 4px 5px rgba(149,60,12,.35));animation:celebrateFlame .7s ease-in-out infinite alternate}
   .celebration-artwork{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:17px;border:2px solid rgba(255,255,255,.82);box-shadow:0 7px 24px rgba(30,20,40,.24);opacity:0;transition:opacity .3s ease}
   .celebration-art-stage.has-art .celebration-artwork{opacity:1}
   .celebration-art-stage.has-art .celebration-flame{opacity:0}
-  .celebration-number{font-size:89px;line-height:.92;font-weight:1000;letter-spacing:-.09em;text-shadow:0 3px 0 rgba(255,255,255,.5),0 8px 20px rgba(134,51,10,.22);animation:celebrateNumber .8s cubic-bezier(.15,.85,.24,1.2) both}
+  .celebration-number{font-size:78px;line-height:.92;font-weight:1000;letter-spacing:-.09em;text-shadow:0 3px 0 rgba(255,255,255,.5),0 8px 20px rgba(134,51,10,.22);animation:celebrateNumber .8s cubic-bezier(.15,.85,.24,1.2) both}
   .celebration-day{margin-top:3px;font-size:14px;font-weight:1000;letter-spacing:.3em}
   .celebration-message{font-size:17px;font-weight:900;color:#ffe5b6;margin:0 auto 5px}
   .celebration-note{font-size:12px;color:#e9c9a8;margin:0 auto;max-width:330px}
@@ -109,6 +109,7 @@
   @keyframes celebrateEmber{0%{opacity:0;transform:translate3d(0,0,0) scale(.45)}15%{opacity:.95}100%{opacity:0;transform:translate3d(var(--drift),-70vh,0) scale(1.7)}}
   @keyframes celebrateStreamer{0%{opacity:0;transform:translate3d(0,-20px,0) rotate(0)}12%{opacity:.9}100%{opacity:0;transform:translate3d(var(--drift),110vh,0) rotate(var(--spin))}}
   @media(max-width:520px){.celebration-overlay{padding:12px}.celebration-card{min-height:530px;padding:31px 16px 22px;border-radius:26px}.celebration-stage{width:245px;height:245px;margin:20px auto 13px}.celebration-ring{width:194px;height:194px}.celebration-number{font-size:79px}}
+  @media(max-width:520px){.celebration-art-stage{width:136px;height:78px}.celebration-number{font-size:68px}}
   @media(prefers-reduced-motion:reduce){.celebration-overlay,.celebration-card,.celebration-orbit,.celebration-ring,.celebration-flame,.celebration-number,.celebration-spark,.celebration-particle{animation:none!important}.celebration-particle{display:none}}
 
   .nav{display:flex;gap:8px;flex-wrap:wrap;padding:7px;background:#eee7dd;border-radius:16px;margin:0 0 18px}
@@ -474,7 +475,7 @@
 
   <div class="connection-banner">
     <span class="connection-state"><i class="connection-dot" id="networkDot"></i><span id="networkLabel">Đang kiểm tra kết nối…</span></span>
-    <span id="appVersionLabel">Study Streak Online · v1.0.9</span>
+    <span id="appVersionLabel">Study Streak Online · v1.0.10</span>
   </div>
   <div class="update-banner" id="updateBanner" role="status">
     <span>✨ Có phiên bản Study Streak mới. Dữ liệu học tập của bạn vẫn được giữ nguyên.</span>
@@ -839,7 +840,7 @@
   <div class="checkin-fx" id="checkinFx" aria-hidden="true"></div>
 
   <div class="schedule-toast" id="scheduleToast" role="alert" aria-live="assertive"><button type="button" id="closeScheduleToast" aria-label="Đóng">×</button><strong id="toastTitle">Đến giờ học rồi!</strong><span id="toastText"></span></div>
-  <footer class="footer"><span>Study Streak Online · v1.0.9 · PWA offline-first</span><span>Streak và lịch lưu cục bộ; đồng bộ đám mây là tùy chọn.</span></footer>
+  <footer class="footer"><span>Study Streak Online · v1.0.10 · PWA offline-first</span><span>Streak và lịch lưu cục bộ; đồng bộ đám mây là tùy chọn.</span></footer>
 </div>
 
 <script>
@@ -849,7 +850,7 @@
   const CLOUD_CONFIG_KEY = 'study-streak-cloud-config-v1';
   const CLOUD_SESSION_KEY = 'study-streak-cloud-session-v1';
   const CLOUD_LINKED_PREFIX = 'study-streak-cloud-linked-v1:';
-  const APP_VERSION = '1.0.9';
+  const APP_VERSION = '1.0.10';
   let cloudSession = null;
   let cloudConfig = null;
   let cloudReady = false;
